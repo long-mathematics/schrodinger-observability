@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Small planar deletions without a frequency loss\\under additional hypotheses}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate three cases in which frequency dependence
+can be avoided. The hypotheses concern the period of the mask, the
+angular distribution of the wave, or a tail of the area densities.
+We also give an equivalent local norm inequality for observing every
+wave from every sufficiently high-density detector. The unrestricted
+inequality remains open here.
+\end{abstract}
+
+\section{Fixed spatial period}
+Write $U(t)=e^{it\Delta}$ and
+$\mathcal O_T(E,f)=\int_0^T\norm{\ind_E U(t)f}_2^2\,dt$.
+For static deletions $E=D\setminus S$,
+$\mathcal O_T(S,f)\ge\mathcal O_T(D,f)-\mathcal O_T(E,f)$.
+
+\begin{thm}\label{period}
+Fix a full lattice $\Gamma$ in $\R^2$. For every measurable
+$\Gamma$-periodic set $E$ of area fraction $\kappa$,
+\[
+ \mathcal O_T(E,f)\le C(T,\Gamma)\sqrt\kappa\,\norm f_2^2 .
+\]
+One may take $C(T,\Gamma)\le C_T(1+1/s)$ where $s$ is the
+shortest nonzero dual length in radians.
+\end{thm}
+\begin{proof}
+Use Floquet decomposition as in \cite{LM,CS}. For any translated
+dual lattice, the number of ordered pairs of points in a shell
+$||p|^2-\lambda|\le W$ with any specified nonzero difference
+is at most $C(1+\sqrt W/s)^2$. Indeed rotate the difference to
+$(b,0)$, $b\ge s$. Its first endpoint lies in a strip of width
+$2W/b$ about $x=b/2$ and in the shell. When $b\ge\sqrt W$,
+$y^2=\lambda-b^2/4+O(W)$, so two boxes of side $C\sqrt W$
+suffice. For $s\le b<\sqrt W$ the strip can be wider. In this case
+the difference is a lattice vector. In any coset of the subgroup
+it generates, the intersection with the shell is contained in two
+segments of length $O(\sqrt W)$ along the line. We use the following
+direct area estimate to handle all such cosets together.
+
+Put disjoint disks of radius $s/3$ about the endpoints. Their union
+lies within the enlarged strip $|x|\le C W/b$ and the
+$s/3$-neighborhood of the shell. If $\lambda\le C_0W$ the whole
+region has area $O(W)$. Otherwise the original shell has area
+$O(W)$. The two bounding circles have total length $O(W/b)$
+inside the enlarged strip (enlarge again by $s$).
+Indeed the portion of a centered circle in $|x|\le a$ has length
+at most $2\pi a$ by the arcsine formula if the radius exceeds $a$,
+and the full circumference suffices otherwise. Cover these arcs by
+$O(1+W/(bs))$ disks of radius $2s$. Thus the extra area is
+$O(s^2+sW/b)=O(W)$. Packing proves the count.
+
+For a sum $v$ on the shell, Parseval on the probability cell and
+Cauchy--Schwarz at each nonzero difference give
+$\norm v_4^2\le C(1+\sqrt W/s)\norm v_2^2$.
+Consequently $\int_E|v|^2\le C\sqrt\kappa(1+\sqrt W/s)\norm v_2^2$
+in the cell. Choose a Schwartz $\chi$ with modulus at least one on
+$[0,T]$ and time Fourier support in $[-W,W]$, with $W$ fixed in
+terms of $T$. Such a cutoff follows by dilation of a band-limited
+bump nonzero at zero. For each time Fourier variable,
+the transform of $\chi(t)U(t)f$ in each fiber lies in one such
+shell. Integrate the estimate by Plancherel and then over fibers.
+\end{proof}
+
+In particular a union of a fixed number of such deletions costs at
+most the sum of their bounds. The lattices need not have a common
+period. For square periods $L\ge1$ the displayed estimate costs
+$O_T(L\sqrt\kappa)$, so it cannot simply be passed to $L=\infty$.
+For a fixed periodic detector of prescribed \emph{positive} area
+fraction, the lower bound of \cite{CS} is stronger in scope and
+uses a different argument.
+
+\section{An angular condition for arbitrary deletions}
+We use the planar decomposition in \cite{DD}. Suppose $g$ has spectrum
+on a quarter-arc of $||\xi|^2-R^2|\le W$, $R$ large relative to $W$.
+Use dyadic arcs of angular length $w_n=(\pi/2)2^{-n}$, stopping
+at $R2^{-n_1}\in[K,2K)$ for a sufficiently large fixed $K=K(W)$.
+Write $I\sim_n J$ at the first scale where their gap is at least
+$16w_n$. For the terminal arcs $k$ with center directions $e_k$ put
+\[
+ D_k=|g_k|^2* w_k,\quad
+ w_k(x)=R^{-1}(1+|x\cdot e_k^\perp|+|x\cdot e_k|/R)^{-10},
+ \quad D_I=\sum_{k\subset I}D_k,\quad D=\sum_k D_k .
+\]
+Here $g_k$ denotes Fourier projection and $\int D=C\norm g_2^2$.
+For nonzero $g$ let
+\[
+ b_n=\norm g_2^{-2}\int \sum_{I\sim_n J}\frac{D_ID_J}{D},\quad
+ B_j=\sum_{2^j\le n<2^{j+1}} b_n \quad (j\ge0).
+\]
+Each terminal pair occurs at most once, so $\sum b_n\le C$.
+
+\begin{thm}\label{angular}
+Let $\kappa_R$ be the supremum of the area fraction of $E$ over all
+$1\times R$ rectangles. Then
+\[
+ \int_E|g|^2\le C_W\sqrt{\kappa_R}
+ \left(1+\sum_{j\ge0}\sqrt{2^j B_j}\right)\norm g_2^2 .
+\]
+Thus a uniform bound on the sum removes the double logarithm.
+In particular $\sum_n (1+n)^{1+\epsilon} b_n\le C_\epsilon$
+suffices for any fixed $\epsilon>0$.
+\end{thm}
+\begin{proof}
+Write $V=\ind_E$, initially truncated to a ball. Recall the two
+estimates from the tile and weighted orthogonality lemmas of
+\cite{DD}. For a tile $T$ of width one and length $2^n$ along
+$I$, and every $x\in T$,
+\[
+ \int_T |g_I g_J|^2\le C |T|D_I(x)D_J(x).
+\]
+For the difference multipliers $P_I$ of that note we have
+$\int Vg_I\overline{g_J}=\int(P_I V)g_I\overline{g_J}$.
+If $\mathsf E_I$ averages over each tile and $k$ is fixed, then
+\[
+ \sum_{I:\ \sigma\le\max(1,2^n\angle(e_k,e_I))<2\sigma}
+ w_k*\mathsf E_I(|P_I V|^2)\le C\kappa_R
+\]
+for every dyadic $\sigma\ge1$, summing across all levels. This uses
+the bounded overlap of the difference multipliers on a quarter-arc
+and their weighted square estimate on $\sigma\times R$ rectangles.
+Only participating arcs are included.
+
+Restrict to levels $2^j\le n<2^{j+1}$. Apply Cauchy--Schwarz over
+tiles and pairs with weight $M_I(T)=|T|^{-1}\int_T D$.
+The first squared factor is at most
+\[
+ C\sum_I\int D\,\mathsf E_I(|P_I V|^2)
+ \le C\,2^j\kappa_R\norm g_2^2 ,
+\]
+since $\log_2\sigma\le 2^{j+1}+O(1)$, by expanding $D$ and moving
+the convolution to the other factor. Each arc has boundedly many
+partners. For the second squared factor use the pointwise tile
+bound and Jensen on $M_I(T)^{-1}$ to get
+\[
+ \sum_{I\sim_n J,T} M_I(T)^{-1}\int_T|g_I g_J|^2
+ \le C B_j\norm g_2^2
+\]
+over this block. Sum the resulting bounds. Close terminal pairs
+cost at most $C\kappa_R\norm g_2^2$ by the reproducing kernels
+of \cite{DD}. Remove the truncation by monotone convergence.
+The moment implication follows by Cauchy--Schwarz with
+$\sum_j2^{-j\epsilon}<\infty$.
+\end{proof}
+For instance if $D_I/D\le C2^{-\beta n}$ on every participating
+arc for some $\beta>0$, bounded partner count gives $b_n\le
+C'2^{-\beta n}$. This illustrates the difference between this
+argument and using a fixed mixture of two weights in \cite{DD}.
+The angular hypothesis is sufficient only. An isolated pair of
+nearby directions can violate the moment bound as $R$ grows.
+
+A unit-square fraction bound $\kappa$ gives $\kappa_R\le C\kappa$
+by covering. Thus the result passes to the time estimate whenever
+the quarter-arc pieces of the Fourier transform in time of
+$\chi U(t)f$ obey the hypothesis uniformly, or with a bounded
+energy-weighted average of the displayed factor. Low frequencies
+use a fixed Schwartz reproducing kernel. A different condition,
+on the detector alone, is the dyadic summability of its large-scale
+area fractions in \cite{SD}. That condition gives a positive
+observation comparison rather than a small upper bound on all
+mass lost to the deletion.
+
+\section{An exact test for the high-density question}
+Let $Q$ run through the unit lattice cells. The following reduction
+does not use the angular decomposition.
+\begin{thm}\label{weak}
+In any fixed dimension the following statements are equivalent.
+\begin{enumerate}
+\item For some $T,\kappa,c>0$, $\mathcal O_T(E^c,f)\ge c\norm f_2^2$
+for all data and every $E$ with $|E\cap Q|\le\kappa$ in each cell.
+\item There is $b>0$ such that for all real $\lambda$ and all $g$
+with $||\xi|^2-\lambda|\le1$ on the Fourier support,
+\[
+ \left(\sum_Q \norm g_{L^1(Q)}^2\right)^{1/2}
+ \ge b\norm g_2.
+\]
+\end{enumerate}
+If true, the first statement holds at each $T>0$ with constants
+allowed to depend on $T$.
+\end{thm}
+\begin{proof}
+Under the second statement, Minkowski and Cauchy--Schwarz give
+$\norm{\ind_{E^c}g}_2\ge(b-\sqrt\kappa)\norm g_2$.
+This is uniform for unit shell width. For width $W\ge1$ dilate
+space by $\sqrt W$ to obtain unit width. Each new cell comes from
+a cube meeting at most $2^d$ old cells, so take
+$2^d W^{d/2}\kappa\le b^2/4$.
+
+Fix $T>0$ and a nonzero smooth cutoff supported in $(0,T)$.
+Truncate its time Fourier transform at a sufficiently large $W$,
+obtaining a Schwartz cutoff $\chi$ by using smooth truncation.
+Normalize it in $L^2$ so that $\int_{\R\setminus[0,T]}|\chi|^2
+< b^2/8$. Time Plancherel applied to $\chi U(t)f$ gives an
+observed weighted integral on $E^c$ of at least
+$(b^2/4)\norm f_2^2$ by the shell inequality. Subtract the tails
+and divide by $\norm\chi_\infty^2$.
+
+Conversely take unit $g$ for which the left side in (2) is
+$\epsilon\to0$. On each cell let $E$ be where
+$|g|>\epsilon^{-1/2}\norm g_{L^2(Q)}$. Then $|E\cap Q|\le\epsilon$
+and $\int_{E^c}|g|^2\le\epsilon^{1/2}$ by summing the threshold
+times the cell $L^1$ norm. Dilate space by $a=\epsilon^{-1/(2d)}$
+and normalize by $a^{-d/2}$. The dilated set has cell fraction
+at most $2^d\sqrt\epsilon$, and the shell now has width $a^{-2}$.
+On $[0,T]$ the wave differs in norm from the dilated state times
+$e^{-it\lambda/a^2}$ by at most $Ta^{-2}$. This contradicts (1).
+\end{proof}
+
+For the stronger shell question, set $m_Q=\int_Q|g|^2$ and omit
+zero cells. For unit $g$, the probability law obtained by picking
+$Q$ with probability $m_Q$ and then $x$ uniformly in $Q$ gives
+$Z=|g(x)|^2/m_Q$ mean one. Uniform smallness of the mass on sets
+of cell fraction at most $\kappa$ as $\kappa\to0$ is equivalent
+to uniform integrability of these $Z$. Indeed $\{Z>K\}$ has cell
+fraction at most $1/K$, and the contribution of $Z\le K$ to any
+such set is at most $K\kappa$. The lower bound in
+Theorem~\ref{weak} by itself only excludes near-total concentration.
+
+\paragraph{Scope.}
+The reduction is elementary. The periodic upper bound is a direct
+fourth-moment estimate. The angular bound adapts the tile proof
+in \cite{DD}. No priority or general endpoint claim is made.
+ChatGPT generated the note and conducted internal checks. There
+has been no human verification or external peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{CS} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/convex-spectra.pdf}{Uniform observation of Fourier sums in convex position}, working manuscript (2026).
+\bibitem{SD} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/subquadratic-deletions.pdf}{Schr\"odinger observation after deletions of subquadratic volume growth}, working manuscript (2026).
+\bibitem{DD} \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/density-deletion.pdf}{Planar Schr\"odinger observation after deletions of small density}, working note (2026).
+\bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the Schr\"odinger equation in the plane with periodic bounded potentials from measurable sets, \href{https://arxiv.org/abs/2304.08050}{arXiv:2304.08050}.
+\end{thebibliography}
+\end{document}

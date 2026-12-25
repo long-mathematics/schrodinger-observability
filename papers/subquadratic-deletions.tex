@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Schrodinger observation after deletions of subquadratic volume growth},pdfauthor={Christopher D. Long}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\br}[1]{\langle #1\rangle}
+\title{Schr\"odinger observation after deletions\\of subquadratic volume growth}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the free Schr\"odinger equation in dimension at least two, a thick
+detector retains the observation time of a reference detector if the
+deleted volume in every cube of side $r\ge1$ is $O(r^{2-\epsilon})$.
+The comparison holds for individual states and uniformly for growing
+finite observation matrices. In the plane we also allow
+$O(r^2/\log^p(2+r))$ with $p>1$ by a square function refinement. We localize bilinear restriction
+to long boxes and use a tube intersection count to control the
+logarithm of the overlap along rays. This gives a way to use many
+Gaussian frequency windows at once. Whether thickness alone suffices
+remains open here.
+\end{abstract}
+
+\section{Statement}
+Write $U(t)=e^{it\Delta}$ and
+$\OO_I(S,f)=\int_I\norm{\ind_S U(t)f}_2^2\,dt$.
+The dimension is $d\ge2$. All detectors are measurable. We use Borel representatives, which preserve all space integrals.
+In Euclidean space assume $|S\cap Q_L|\ge\gamma L^d$ for
+every axis-parallel cube of fixed side $L$, with $\gamma>0$.
+In the finite version take a torus of integer side $N$, require
+$|S\cap Q|\ge\eta>0$ in every integer unit cell, and restrict to
+$p_j=2\pi j/N$, $|j|_\infty\le N^2$. The matrix representing
+$\OO_{[0,T]}$ in the orthonormal exponential basis is
+\[
+ M_N(S)_{jk}=N^{-d}\int_S e^{i(p_k-p_j)\cdot x}\,dx
+               \int_0^T e^{-it(|p_k|^2-|p_j|^2)}\,dt .
+\]
+Use periodic extensions for cube tests.
+
+\begin{thm}\label{main}
+Fix $T\ge b>0$, $A\ge1$. Suppose $E=D\setminus S$ satisfies
+\begin{equation}\label{growth}
+ |E\cap Q_r|\le Ar F(r),\quad
+ F(r)=r^\alpha,\quad 0\le\alpha<1,
+\end{equation}
+for every cube of side $r\ge1$, up to $N$ in the finite version.
+For every unit vector in the indicated space,
+\[
+ \OO_{[0,T]}(D,f)\ge b\quad\Longrightarrow\quad
+ \OO_{[0,T]}(S,f)\ge c(1+A)^{-C}.
+\]
+Constants depend only on $d,T,b,\alpha$ and the thickness parameters.
+In particular $M_N(D)\ge bI$ implies $M_N(S)\ge c(1+A)^{-C}I$.
+For $d=2$ one may instead use $F(r)=r/\log^p(2+r)$, $p>2$,
+with a positive lower bound depending also on $p,A$, uniform in $N$. Theorem~\ref{dini} below improves this to $p>1$.
+\end{thm}
+
+For example one can delete whole parallel strips of a common fixed positive width in
+the plane at heights $j^2$, $j\ge1$, from the full detector.
+Any interval of length $r\ge1$ meets $O(1+\sqrt r)$ such strips.
+The deleted area grows as $r^{3/2}$ on suitable squares.
+In Euclidean space, if $D$ is observable for all states at a given
+time, thickness of $S$ follows automatically. Test on translates of a
+normalized Gaussian, whose tails are uniformly small over the time
+interval and whose amplitude is bounded. This gives a positive lower
+density for $D$ in all sufficiently large cubes by tiling. The
+fraction deleted tends uniformly to zero.
+
+The slice paper \cite{IX} gives the finite reduction. The linear deletion theorem \cite{X}
+gives the linear case, using one carrier per spatial box of side $R$
+at spectral radius $R$. For larger deletions many different directions
+can contribute in that box. Our argument uses a family of long thin
+boxes and divides the boundary integral by its multiplicity.
+We use the bilinear restriction method of Tao \cite{Tao} in the form
+of Frank, Lieb and Sabin \cite[Theorem A.1]{FLS}. For related weighted
+extension estimates see \cite{CIW,Sh}. The planar density note
+\cite{density} treats different hypotheses, including a bound with a
+double logarithm for general deletions of small cell density.
+Green and Kleinhenz \cite[Question 1]{GK} ask about uniformly continuous
+weights. Here $S$ may have empty interior.
+
+\section{From a shell to tubes}
+Write $n=d-1$. Fix $B\ge1$, $\rho,\delta>0$ and take a Schwartz
+function $f$ of norm one such that
+\begin{equation}\label{state}
+ \norm{(-\Delta-\lambda)f}_2\le B,\quad
+ R=\sqrt{\max(1,\lambda)},\qquad \int_E|f|^2\ge\delta .
+\end{equation}
+We prove the lower bound of Theorem~\ref{main} for
+$e=\OO_{[-\rho,\rho]}(S,f)$ with constants also depending on
+$B,\rho,\delta$. We only need \eqref{growth} up to $R$.
+In the power case write $P$ for an upper bound of the form
+$C(1+A)^C$ which may increase at each use. In the logarithmic case
+$P$ denotes a finite constant depending also on $p,A$. We may impose
+finitely many lower thresholds $R\ge P$. Below these thresholds
+the linear deletion theorem \cite[Lemma 4, first bound]{X} gives $e\ge c(1+R)^{-C}$.
+Only this elementary one-carrier part of that lemma is needed.
+
+A cylinder of length $O(R)$ and radius $l$, $1\le l\le R$, meets
+$E$ in measure at most $CA R F(l)$ by covering with $O(R/l)$ cubes.
+Fixed dilations cost a constant. We shall use
+\begin{equation}\label{tails}
+ \sum_{l\ge H} F(l)/l=o(1),\qquad
+ \sum_{l\ge H} l^{-a} F(l)^{1-1/q}=o(1),\quad
+ a=(n+2)/q-n
+\end{equation}
+as $H\to\infty$, over dyadic scales or their translates in logarithmic
+coordinates. For powers choose $(n+3)/(n+1)<q<(n+2)/n$ sufficiently
+close to the lower endpoint that $a>\alpha(1-1/q)$.
+Both tails have power decay. In the plane take $q=2$, $a=1/2$,
+so the second logarithmic series has exponent $p/2$.
+
+Apply a smooth multiplier equal to one on
+$\big||\xi|^2-R^2\big|\le W$ and zero beyond $2W$ in the same
+variable. By \eqref{state} the error in norm is at most $B/W$.
+Fix $W$ large in terms of $B,\delta$. By a smooth finite partition of
+the sphere and the triangle inequality, one chart piece $g$ has
+$\int_E|g|^2\ge c>0$. Rotate the chart so that
+$\xi=(z,\sqrt{R^2-|z|^2}+v)$ with $|z|\le\epsilon R$,
+$|v|\le C_W/R$, for sufficiently small fixed $\epsilon$.
+
+\paragraph{Separated pairs.}
+Split $z$ into cubes of side $l$, refining dyadically starting at
+side $R$. Use a common translated grid. Write $g_Q$ for sharp
+restriction in $z$. For non-touching cubes with touching parents,
+\begin{equation}\label{bil}
+ \int_E |g_Q g_{Q'}|
+ \le C (AF(l))^{1-1/q} l^{-a}\norm{g_Q}_2\norm{g_{Q'}}_2
+ \qquad (l\ge H\ge C).
+\end{equation}
+Indeed the unweighted $L^q$ product bound has factor
+$C R^{1/q-1}l^{-a}$. At radius one the graph bound for each pair
+of vertical slices is $(l/R)^{-a}$ by \cite[Theorem A.1]{FLS}.
+Dilation with $L^2$-normalized tangential inputs costs $R^{n-d/q}$.
+Integration in the two independent vertical offsets by Minkowski and
+Cauchy--Schwarz costs $C_W/R$. Offsets only modulate each output.
+This estimate also holds for small enlargements with separation
+comparable to $l$. Indeed decompose the two supports using the
+standard unshifted grid of sides $R2^{-j}$ and pair at the first
+non-touching scale. All these scales are comparable to $l$ by
+separation and diameter, with boundedly many pairs. In the plane
+the $q=2$ bound follows directly by Plancherel on the product of
+the two curves. The sum map has Jacobian at least $cl/R$ by the
+slope difference and multiplicity at most two by strict curvature.
+
+Tile physical space by boxes of length $R$ along the central radius
+of $Q$ and transverse sides $l$. Multiply both inputs by the same
+Schwartz cutoff adapted to each box, bounded below there in modulus,
+with Fourier support in a small multiple of the dual box. Such
+cutoffs are translates of a rescaled band-limited bump nonzero near
+zero and their squared moduli have bounded sum. Frequency shifts cost
+$O(1/R)$ longitudinally and $O(1/l)$ transversely. Since both caps
+have transverse frequencies $O(l)$ relative to this axis, the change
+in squared radius is bounded. Separation persists. Apply the product
+bound to the localized inputs and H\"older on the part of $E$ in
+the box. The factor $(CAR F(l))^{1-1/q}$ cancels the power of $R$.
+Sum by Cauchy--Schwarz to obtain \eqref{bil}.
+
+\paragraph{Terminal projections.}
+Subdivide touching pairs, stopping at side $H_*\in[H,2H)$.
+At each scale each cube has boundedly many partners. By
+\eqref{tails} and \eqref{bil} choose $H\le P$ large enough that
+the separated terms in $|g|^2$ cost at most half the captured mass.
+Bounding the remaining cross terms by sums of squares gives
+$\sum_Q\int_E |g_Q|^2\ge c_0>0$ over terminal cubes.
+Taper each terminal indicator smoothly inside the cube in a boundary
+strip of relative width $\zeta$. Averaging the grid shift uniformly
+modulo $H_*$ bounds the expected sum of squared $L^2$ errors by
+$C\zeta$ by Plancherel. Fix small constant $\zeta$ and a good shift.
+Writing $P_Q f$ for the resulting smooth pieces, including the shell
+and chart cutoffs, gives
+\begin{equation}\label{pieces}
+ \sum_Q\int_E |P_Q f|^2\ge c_0/4 .
+\end{equation}
+
+Let $p_Q=R\omega_Q$ be the point of the sphere over the cube center.
+For $x$ write $|x|_Q=|\pi_{\omega_Q^\perp}x|+|x\cdot\omega_Q|/R$.
+For any fixed $m$ the kernel of $P_Q$ is bounded by
+$P R^{-1}(1+|x|_Q)^{-m}$. Indeed use frequency coordinates
+$p_Q+u+s\omega_Q/R$, $u\perp\omega_Q$. The support has
+$|u|\le CH$, $|s|\le C(W+H^2)$ and the squared radius difference is
+$2s+|u|^2+s^2/R^2$. All rescaled derivatives of each fixed order
+are bounded by $P$, so integration by parts gives the assertion.
+
+
+\section{Selecting directions and controlling overlaps}
+For each $Q$ tile space by rectangular tubes $J$ of length $R$
+parallel to $\omega_Q$ and transverse sides one. Write $c_J$ for
+the center. Keep $(Q,J)$ when $|J\cap E|\ge\nu R$ with
+$\nu=1/P$ small enough as specified below. The following count is
+uniform over all such tilings.
+
+\begin{lem}\label{count}
+For any cylinder of length $C_d R$ and radius $C_d l$, $1\le l\le R$,
+at most $P F(l)$ kept tubes are contained in it, counting their labels.
+Here $C_d$ may be any fixed sufficiently large dimensional constant.
+\end{lem}
+\begin{proof}
+Let $K$ be one plus the supremum over kept tubes $J$ of
+$R^{-1}\sum_{J'}|J\cap J'|$ over all kept tubes. For fixed $R$ this
+is finite since there are finitely many directions and each tiles.
+If a cylinder contains $M$ kept tubes, Cauchy--Schwarz applied on
+its intersection with $E$ yields
+\[
+ (\nu RM)^2\le CA R F(l)\, M R K .
+\]
+For a fixed $J$, group intersecting $J'$ by dyadic
+$l\le 1+R|\omega_Q-\omega_{Q'}|<2l$. They lie in one cylinder
+as above about $J$, enlarging the dimensional constant once.
+The chart is small, so $|J\cap J'|\le C R/l$ by projecting one
+axis perpendicular to the other, using the trivial bound at $l=1$.
+For $l\ge L_0$ the total normalized contribution is at most
+$CA\nu^{-2} K\sum_{l\ge L_0}F(l)/l$. Choose $L_0\le P$ making
+the coefficient below $1/2$. Smaller groups together have at most
+$C(1+L_0)^n$ directions by grid spacing. In each direction disjointness
+bounds the normalized contribution by one. Thus $K\le P$ and the
+first inequality finishes the proof. Changing fixed cylinder sizes
+afterwards only takes the same Cauchy--Schwarz
+estimate with the established $K$.
+\end{proof}
+
+Let $\br{v}=(1+|v|^2)^{1/2}$ and
+$B_Qx=\pi_{\omega_Q^\perp}x+R^{-1}(x\cdot\omega_Q)\omega_Q$.
+Fix $m=100(d+1)$, $M\ge1$ and use the weight
+\[
+ w(k,x)=\sum_{(Q,J)\ {\rm kept}}\br{k-p_Q}^{-m}
+                 \br{B_Q(x-c_J)/M}^{-m}.
+\]
+It is bounded by $C_M$ by summing translates in each tiling then
+using the separated centers $p_Q$. Also
+$|\Delta_k w|\le Cw$, $|\Delta_x w|\le CM^{-2}w$ and
+$|\nabla_x w|\le CM^{-1}w$.
+
+\begin{lem}\label{ray}
+Set $V(t,z)=1+\int w(k',z-2tk')\,dk'$.
+For $R/2\le|k|\le 2R$, all $x$, and $U\ge1$,
+\[
+ \int_{-U}^U V(t,x+2tk)\,dt\le P C_M (1+U)^{C_d}.
+\]
+Consequently its logarithm has average at most $\log P$ against
+any fixed Poisson density $\tau/(\pi(\tau^2+t^2))$, allowing
+dependence on $M,\tau$ in $P$.
+\end{lem}
+\begin{proof}
+Majorize each pair of weights by summing
+$C B^{-m}$ over dyadic $B\ge1$ for which
+$|k'-p_Q|\le B$ and $|B_Q(x+2tk-2tk'-c_J)|\le MB$.
+The ray $x+2tk$ must then lie within transverse distance
+$C(M+U)B$ and longitudinal distance $C(M+U)BR$ of $c_J$
+in the coordinates of $Q$. Group directions by dyadic
+$l\sim 1+R\sin\angle(k,\omega_Q)$ starting at one.
+For each such tube, the length of allowed times is at most
+$C(M+U)B/l$ by projection of the ray, using $2U$ at bounded $l$.
+All candidate tubes lie within a cylinder along $k$ of length
+$C(M+U)BR$ and radius $C(M+U)Bl$, since tilting a longitudinal
+segment of that length costs at most this radius. This works also
+for opposite orientations. Cover the centers by $C((M+U)B)^d$ cylinders of
+length $C_dR$ and radius $C_dl$ (use $R$ if $l>R$).
+Enlarge each covering cylinder by a fixed factor to contain all tubes
+assigned by their centers. The transverse extent of such a tube
+relative to $k$ is $O(1+R\sin\angle(k,\omega_Q))=O(l)$.
+Lemma~\ref{count} bounds the number per enlarged cylinder. Integration in
+$k'$ costs $C B^d$ per tube. Summing uses
+$\sum_l F(l)/l<\infty$ and $m>2d+2$.
+For the logarithm use Jensen on $[-1,1]$ and each dyadic time
+annulus. The resulting bounds are $\log P+O(1+j)$ on the annulus
+of size $2^j$, with Poisson mass $O_\tau(2^{-j})$.
+\end{proof}
+
+\section{Gaussian transport with a weight}
+Use $H_k=\exp(-\tau|D_x-k|^2)f$, $D_x=-i\nabla$.
+First fix $\tau,M$ sufficiently large depending only on thickness
+and dimension as specified below. We claim
+\begin{equation}\label{mass}
+ D_*=\iint w(k,x)|H_k(x)|^2\,dx\,dk\ge1/P.
+\end{equation}
+For each $Q$ choose $a_Q(k)$ a smooth cutoff to a ball of radius
+$C H$ about $p_Q$, equal to one on the unit neighborhood of the
+support of $P_Q$. Then $b_Q(\xi)=\int a_Q(k)e^{-\tau|\xi-k|^2}dk$
+is bounded below there on the support by a fixed positive number,
+and its derivatives of every fixed order are uniformly bounded.
+Consequently the multiplier $P_Q/b_Q$ has the same kernel estimate
+as $P_Q$, with adjusted constants. Apply it to $\int a_Q H_k\,dk$
+to recover $P_Q f$ exactly. Two applications of Cauchy--Schwarz give
+\[
+ |P_Q f(x)|^2\le P\int_{|k-p_Q|\le CH}
+ \int R^{-1}\br{B_Q(x-y)}^{-m}|H_k(y)|^2\,dy\,dk.
+\]
+On integrating $x$ over $E$ in the discarded tiles the convolution
+factor is at most $C\nu$ uniformly in $y$, by summing lattice tails.
+For the kept tiles it is at most
+$C\sum_{J\ {\rm kept\ for}\ Q}\br{B_Q(y-c_J)}^{-m}$.
+The carrier balls overlap boundedly, and
+$\iint |H_k|^2dx\,dk=(\pi/(2\tau))^{d/2}$.
+The left side of \eqref{pieces} is thus bounded above by
+$P_0(\nu+D_*)$ where $P_0$ is independent of $\nu$ (the carrier
+weight costs at most $(1+CH)^m$). Choose $\nu$ smaller than
+$c_0/(8P_0)$ to obtain \eqref{mass}.
+
+\paragraph{A differential identity.}
+For $u=|H_k|^2$, differentiation of the Gaussian gives
+\[
+ \Delta_k u=-4d\tau u+16\tau^2|(\nabla_x-ik)H_k|^2
+                         -4\tau^2\Delta_x u.
+\]
+Indeed $\partial_{k_j}H_k=2\tau(D_{x,j}-k_j)H_k$.
+Integrate against $w$ and transfer both Laplacians to $w$.
+Schwartz data justify integration by parts. The weight bounds give
+\[
+ \iint |\nabla_x(\sqrt w\,e^{-ik\cdot x}H_k)|^2\,dx\,dk
+ \le C(\tau^{-1}+\tau^{-2}+M^{-2})D_* .
+\]
+Averaging spatial translations over a centered cube of side $L$
+shows that any translate $S'$ of $S$ satisfies
+$\int_{S'}|v|^2\ge\gamma\norm v_2^2-\sqrt d L\norm v_2\norm{\nabla v}_2$
+by the fundamental theorem of calculus. Hence for all real $t$,
+\[
+ \iint w(k,x)\ind_S(x+2tk)|H_k(x)|^2\,dx\,dk\ge \gamma D_*/2
+\]
+on choosing $\tau,M$ large enough. Outside $\mathcal K=\{R/2\le|k|\le2R\}$
+the weight is $O_M(R^{d-m})$ by the tilings and the number of directions.
+Thus restricting this integral to $\mathcal K$ retains $\gamma D_*/4$
+for $R$ above a threshold $P$ by \eqref{mass}.
+
+\paragraph{Paying for overlap.}
+At fixed $x,k$ take the bounded holomorphic function on the lower
+half-plane $F(z)=(\exp(-iz|D_x-k|^2)f)(x)$. We have $F(-i\tau)=H_k(x)$
+and $|F(t)|=|U(t)f(x+2tk)|$. Let $d\mu$ be the Poisson probability
+measure of Lemma~\ref{ray},
+$a(t)=\ind_{[-\rho,\rho]}(t)\ind_S(x+2tk)$ and $\theta=\int a\,d\mu$.
+For $b_0>1$ the logarithmic submean inequality and Jensen give
+\[
+ |H_k(x)|^2 b_0^\theta
+ \exp\!\left(-\int\log V(t,x+2tk)\,d\mu\right)
+ \le\int\frac{|F(t)|^2 b_0^{a(t)}}{V(t,x+2tk)}\,d\mu .
+\]
+One may first apply submean on the disk to $\log(|F|^2+\epsilon)$
+and pass to the boundary before letting $\epsilon$ decrease to zero.
+For fixed $R$, $V$ is bounded by the total number of directions
+times a constant plus one. Integrate against $w\,dx\,dk$ for
+$k\in\mathcal K$. On the left Lemma~\ref{ray}, \eqref{mass} and
+Jensen with the normalized restricted weight $w|H_k|^2$ give a lower
+bound $P^{-1} b_0^{\gamma\mu([-\rho,\rho])/4}$.
+On the right change variables to $y=x+2tk$. The integral over $k$
+of $w(k,y-2tk)/V(t,y)$ is at most one by definition. We obtain
+\[
+ P^{-1} b_0^{\gamma\mu([-\rho,\rho])/4}\le 1+C_\tau b_0 e .
+\]
+Choose $b_0$ so the left side equals two. This proves $e\ge 1/P$.
+
+
+\section{Returning to the matrices}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For completeness we detail the time selection from \cite[Section 4]{X}.
+Write $v$ for the original unit state, $\epsilon=\OO_{[0,T]}(S,v)$.
+Assume $\epsilon<b/4$, so $E$ receives mass at least $3b/4$.
+With $\rho=b/32$ take a smooth norm-one time filter $\chi$ supported
+in $(-\rho,\rho)$ and form
+$v_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)v\,dt$.
+Under the probability law $\norm{v_\lambda}_2^2 d\lambda$ let
+$u_\lambda=v_\lambda/\norm{v_\lambda}_2$. Time Plancherel gives
+\[
+ \mathbb E\norm{(-\Delta-\lambda)u_\lambda}_2^2=\norm{\chi'}_2^2,\qquad
+ \mathbb E\OO_I(Y,u_\lambda)=\int|\chi(t)|^2\OO_{I+t}(Y,v)\,dt .
+\]
+The observation on $E$ over $[2\rho,T-2\rho]$ thus has expectation
+at least $b/2$ and is at least $b/4$ with probability at least $b/(4T)$.
+The observation on $S$ over $[\rho,T-\rho]$ has expectation at most
+$\epsilon$. By Markov choose a sample in the first event with residual
+at most a fixed $B$ and the latter observation at most $C\epsilon$.
+At some time $s$ in the inner interval $f=U(s)u_\lambda$ satisfies
+\eqref{state} with $\delta=b/(4T)$ and $e\le C\epsilon$.
+This proves the Euclidean case, initially on Schwartz data and then
+by density with $b/2$ in the constants.
+
+In the finite problem $R\le C_{d,B}N$ by the cutoff and residual.
+Cover cubes of side between $N$ and $R$ by boundedly many side-$N$
+cubes to extend \eqref{growth} as needed, changing $A$ by a constant.
+The periodic $S$ has thickness $(2,\eta/2^d)$. With $N$ fixed, normalize
+the chosen polynomial to mean square one and multiply by
+$g_j(x)=j^{-d/2}g(x/j)$ with $g$ Schwartz of norm one.
+Periodic averaging gives convergence of the norms and captured mass
+to their torus values, and of the residual norms by the product rule.
+For each mode $p$ the evolved envelope is $U(t)g_j(x-2tp)$,
+within $O_{p,\rho}(1/j)$ of $g_j$ in norm for $|t|\le\rho$.
+The finite sum therefore has convergent observations by periodic
+averaging and dominated convergence. Apply the Euclidean estimate
+for \eqref{state} to normalized products with $\delta/2,B+1$ and
+pass to the limit.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+In the plane a fixed positive deleted fraction at all large scales
+permits $F(l)=l$. Neither series in \eqref{tails} then converges.
+For example the full deletion set gives a positive fraction of an
+entire tiling in each of order $R$ directions in a planar chart,
+and the corresponding translated multiplicity can grow like $R$.
+Even a periodic vertical stripe pattern of positive width retains all
+tiles at directions bounded away from vertical for small enough $\nu$
+and large $R$, by averaging along each long segment. This is an
+obstruction to this proof, even when the remaining stripes contain
+uniformly distributed balls. The unrestricted infimum of the slice paper
+has not been determined.
+
+\section{A planar Dini condition on the deleted area}
+
+\begin{thm}\label{dini}
+In dimension two, the same-time comparison in Theorem~\ref{main}
+holds with a uniform positive lower bound if
+\[
+ |E\cap Q_r|\le A r^2 h(r),\qquad
+ \sum_{j\ge0}h(2^j)<\infty ,
+\]
+where $h$ is positive and nonincreasing on $[1,\infty)$ and
+$h(2r)\ge c_h h(r)$ with $c_h>0$. The area hypothesis is imposed
+up to $N$ in the finite problem. The bound may depend on $A,h$ and
+the fixed parameters of the comparison, but is independent of $N$.
+In particular $h(r)=\log^{-p}(2+r)$ works for every $p>1$.
+\end{thm}
+
+\begin{proof}
+Set $F(r)=rh(r)$. The first series in \eqref{tails} still has
+vanishing tails. The second series was used only for the passage to
+\eqref{pieces}. We replace that step by a square function argument
+adapted from the planar density note \cite{density}. The change is to
+average at a large transverse scale $H$ and to retain the area bound
+at each larger width separately. All implicit constants in this
+step are uniform in $R,H$ (allowing dependence on $c_h$), for $R$ sufficiently large compared
+with $H$ and $H$ sufficiently large in terms of $W$.
+
+Use the same small chart $g$ and translated dyadic grid as in
+Section~2. Let $I\sim J$ denote an ordered pair of intervals of
+length $l\ge H$ which do not touch but have touching parents.
+Write $e_I$ for the unit radius over the center of $I$, and
+$r_I=R/l$. We only use intervals meeting the projected support.
+For $V=\ind_{E\cap B(0,L')}$ we will show, uniformly in $L'$,
+\begin{equation}\label{dinitail}
+ \sum_{I\sim J}\left|\int Vg_I\overline{g_J}\right|
+ \le C\left(A\sum_{j\ge0} h(2^j H)\right)^{1/2}\norm{g}_2^2 .
+\end{equation}
+The sum includes all the indicated levels. Letting $L'\to\infty$
+and taking $H$ sufficiently large then gives the same terminal
+mass estimate as before, uniformly in the grid shift.
+
+\paragraph{A local product estimate.}
+Refine the same shifted grid to auxiliary intervals $k$ of a common length in
+$[1,2)$, writing $e_k$ for their directions. Define
+\[
+ w_{k,s}(y)=\frac1{sR}
+ \left(1+\frac{|y\cdot e_k^\perp|}{s}
+          +\frac{|y\cdot e_k|}{R}\right)^{-10},
+ \qquad D_k=w_{k,H}*|g_k|^2,\quad
+ D_I=\sum_{k\subset I}D_k,\quad D=\sum_k D_k .
+\]
+Thus $\int D\le C\norm{g}_2^2$. The spectrum over $k$ is contained
+in a translated rectangle of transverse width $O(1)$ and radial
+width $O_W(1/R)$. A smooth reproducing multiplier for this rectangle
+and Cauchy--Schwarz give $|g_k|^2\le C w_{k,1}*|g_k|^2$,
+where the exponent in this last kernel may be increased to $40$.
+
+For each $I$ tile the plane by rectangles $T$ of width $H$ and
+length $Hr_I\le R$ along $e_I$. We claim for every $x\in T$ that
+\begin{equation}\label{dinipt}
+ \int_T |g_I g_J|^2\le C |T| D_I(x)D_J(x).
+\end{equation}
+Take a Schwartz bump $\phi_T$ adapted to $T$, bounded below in modulus
+there, with spectrum in a small multiple of its dual rectangle
+centered at zero. Multiplication by $\phi_T$ increases the squared
+radius tolerance to $O_W(l/H)$ since transverse frequencies in
+both caps are $O(l)$ relative to $e_I$. Their angles remain
+separated by at least $cl/R$. For each fixed $\zeta$, the set of
+$\xi$ in the first enlarged cap with $\zeta-\xi$ in the second
+has area at most
+\[
+ C\frac{(l/H)^2}{Rl}=\frac C{|T|}.
+\]
+Indeed the map to $(|\xi|^2,|\zeta-\xi|^2)$ has multiplicity at
+most two there and absolute Jacobian at least $cRl$. Plancherel
+and Cauchy--Schwarz in the convolution therefore bound the left
+side of \eqref{dinipt} by
+$C|T|^{-1}\norm{\phi_Tg_I}_2^2\norm{\phi_Tg_J}_2^2$.
+
+The spectra of the $\phi_Tg_k$ overlap boundedly by their projected
+intervals. For $k$ in either cap the angle to $e_I$ is $O(1/r_I)$.
+Consequently
+\[
+ \norm{\phi_Tg_I}_2^2\le C\sum_{k\subset I}\int|\phi_T|^2 |g_k|^2
+ \le C |T| D_I(x)
+\]
+and likewise for $J$. For the last inequality convolve $|\phi_T|^2$
+with the reproducing kernel bound of exponent $40$.
+The result at $y$ is at most $C|T|w_{k,H}(x-y)$. Indeed the bump
+has widths $O(H),O(Hr_I)$ in the coordinates of $k$ and rapid tails
+at these scales. After reserving ten powers for decay at widths
+$H,R$, the transverse kernel integrates to a constant and the
+longitudinal integral costs at most $CHr_I/R= C|T|/(HR)$.
+This proves \eqref{dinipt}.
+
+\paragraph{Difference frequencies.}
+On the spectrum of $g_I\overline{g_J}$ the frequency $m$ satisfies
+\[
+ c l\le |m\cdot e_I^\perp|\le Cl,\qquad |m\cdot e_I|\le C l^2/R .
+\]
+Indeed the projected intervals are separated by at least $l$ and
+their union has diameter $O(l)$. The radial bound follows from the
+sagitta and the shell tolerance. The chart is small, so the radial
+bound together with projected separation gives the transverse lower
+bound. Choose an even smooth multiplier $L_I$ equal to one on this
+region and supported in a fixed enlargement keeping the transverse
+lower bound, with the corresponding rescaled derivative bounds.
+These supports have bounded overlap. The magnitude of $m$ determines
+$l$ up to fixed factors and then the direction of $m$ determines
+$e_I$ up to $O(l/R)$. We may use real symbols and replace $V$
+by $L_I V$ in the corresponding integrals.
+
+Let $M_I(T)$ be the average of $D$ on $T$ and $\mathsf E_I$ the
+operator of averaging on its tiling. By Cauchy--Schwarz, the left
+side of \eqref{dinitail} is at most $C(\mathcal A\mathcal B)^{1/2}$
+where
+\[
+ \mathcal A=\sum_I\int D\,\mathsf E_I(|L_I V|^2),
+ \qquad
+ \mathcal B=\sum_{I\sim J,T} M_I(T)^{-1}\int_T|g_Ig_J|^2 .
+\]
+Each $I$ has boundedly many partners. For nonzero $g$, $D$ is
+positive everywhere. Average the pointwise bound \eqref{dinipt}
+after dividing by $D(x)$ on $T$, and use Jensen's inequality
+$M_I(T)^{-1}\le |T|^{-1}\int_T D^{-1}$. This gives
+\[
+ \mathcal B\le C\int\sum_{I\sim J}\frac{D_ID_J}{D}
+ \le C\int D ,
+\]
+since each ordered pair of auxiliary intervals occurs at most once.
+
+\paragraph{Summing by transverse width.}
+Fix $k$ and group $I$ by dyadic size $\sigma\ge1$ of
+$\max(1,r_I\angle(e_k,e_I))$. Write $s=\sigma H\le C R$ and
+\[
+ \Omega(y)=\left(1+|y\cdot e_k^\perp/s|^2+
+                              |y\cdot e_k/R|^2\right)^{-2}.
+\]
+For each nonnegative $a$,
+\[
+ w_{k,H}*\mathsf E_I a\le \frac C{sR}\Omega*a .
+\]
+Indeed $\mathsf E_I a$ is bounded by four times the convolution
+of $a$ with the normalized indicator of a centered double tile. The normalized double
+tile projects across $e_k$ to a density bounded by $C/s$, since
+the larger projected side has length comparable to $s$. Its
+longitudinal extent is $O(R)$. Convolving with $w_{k,H}$ gives
+the claim by reserving four powers for decay at scales $s,R$.
+
+For this group and every $x$,
+\[
+ \int \Omega(x-y)\sum_I |L_I V(y)|^2\,dy
+ \le C\int\Omega(x-y)|V(y)|^2\,dy \le C A sR h(s).
+\]
+For the first inequality, translate $x$ to zero. Each signed sum
+of the symbols has bounded derivatives through order two in the
+scaled operators $s^{-1}\partial_{e_k^\perp},R^{-1}\partial_{e_k}$.
+Indeed the costs per derivative before division are at most
+$C(1/l+\angle(e_k,e_I)R/l^2)\le C\sigma/l$ and
+$C(1/l+R/l^2)$, respectively. Use bounded overlap.
+By Plancherel and the product rule the multiplier is bounded on
+$L^2(\Omega^{-1})$, since this norm uses just polynomial moments
+of degree at most two. Duality gives boundedness on $L^2(\Omega)$.
+Average over independent signs. For the second inequality, each
+$s$ by $R$ rectangle meets $E$ in area at most $C A sR h(s)$ by
+a cover with squares of side $s$ when $s\le R$. For $R<s\le CR$
+use squares of side $R$ and the doubling assumption. Sum over
+translated rectangles using the integrable tails.
+
+Expanding $D$ and using the even kernels, we obtain
+\[
+ \mathcal A=\sum_k\int |g_k|^2
+    \sum_I w_{k,H}*\mathsf E_I(|L_I V|^2)
+ \le C A\norm{g}_2^2\sum_{j\ge0}h(2^jH).
+\]
+This proves \eqref{dinitail}. The taper, tube count, ray estimate
+and Gaussian argument now apply unchanged with finite constants
+depending on $A,h$. In the finite case the extension from $N$ to
+$C_{d,B}N$ uses the doubling assumption a bounded number of times.
+\end{proof}
+
+\paragraph{Provenance.}
+ChatGPT generated this working manuscript and performed internal checks
+under the contributor's direction. No external review, formal proof or
+human verification is claimed.
+\begin{thebibliography}{10}
+\small
+\bibitem{CIW} A. Carbery, M. Iliopoulou and H. Wang, Some sharp inequalities
+of Mizohata--Takeuchi-type, \href{https://doi.org/10.4171/RMI/1463}{Rev. Mat. Iberoam. 40 (2024), 1387--1418}. \arx{2302.11877}.
+\bibitem{FLS} R. L. Frank, E. H. Lieb and J. Sabin, Maximizers for the
+Stein--Tomas inequality, \href{https://doi.org/10.1007/s00039-016-0380-9}{Geom. Funct. Anal. 26 (2016)}. \arx{1603.07658}, Appendix A.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of Schr\"odinger
+equations in Euclidean space, \arx{2604.11695v1}.
+\bibitem{IX} C. D. Long, Observing free Schr\"odinger waves through
+hyperplane slices, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/slices.pdf}{preprint}.
+\bibitem{X} C. D. Long, Schr\"odinger observation after deletions of
+linear volume growth, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/linear-deletions.pdf}{preprint}.
+\bibitem{density} Planar Schr\"odinger observation after deletions of small density,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/density-deletion.pdf}{working note}.
+\bibitem{Sh} B. Shayya, Fourier restriction in low fractal dimensions, \href{https://doi.org/10.1017/S0013091521000201}{Proc. Edinb. Math. Soc. 64 (2021), 373--407}. \arx{1905.09513}.
+\bibitem{Tao} T. Tao, A sharp bilinear restriction estimate for paraboloids, \href{https://doi.org/10.1007/s00039-003-0449-0}{Geom. Funct. Anal. 13 (2003), 1359--1384}. \arx{math/0210084}.
+\end{thebibliography}
+\end{document}

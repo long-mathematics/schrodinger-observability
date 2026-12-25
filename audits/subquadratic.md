@@ -1,0 +1,23 @@
+# Subquadratic deletions
+
+[Proof](../papers/subquadratic-deletions.pdf) · [Source](../papers/subquadratic-deletions.tex) · [Checks](../checks/check_subquadratic.py)
+
+Separate internal AI reviews examined the localization and overlap count, the weighted propagation and finite transfer, and the planar refinement. No blocking gap was found. The checks are neither external review nor formal verification.
+
+## Stress tests
+
+1. **Thin shells and thick boxes.** The separated product bound before localization has factor $R^{1/q-1}l^{-a}$ with $a=(n+2)/q-n$ and $n=d-1$. Both inputs are localized in the same tilted box. A shift of order $1/l$ transverse and $1/R$ along the central radius changes the squared energy by a bounded amount even on the other cap. The deleted volume in that box contributes the cancelling power of $R$. The exponent interval can be taken strictly between $(n+3)/(n+1)$ and $(n+2+\alpha)/(n+\alpha)$. For the planar argument at $q=2$ the direct Jacobian proof avoids the open endpoint of a quoted estimate.
+2. **Sharp cutoffs.** A common translated grid is used before taking separated pairs. Only the terminal projections are tapered. Averaging the loss in the boundary strips works because the separated-pair bound is uniform in the grid shift. Integration by parts then gives decay of the rescaled kernel. The constants for recovering the pieces are chosen before the retained-tile threshold.
+3. **Tube count.** The preliminary overlap supremum is finite for each radius. The large-angle tail is absorbed before the uniform count is used. Parallel tilings give a bounded contribution in each fixed direction. For the ray estimate one covers tube centers and enlarges covering cylinders to contain the full assigned tubes. The sine of the angle handles antiparallel carriers. Summability is used again in the time integral. Only the logarithm of the multiplicity is averaged against the Poisson kernel.
+4. **Heat and boundary terms.** Differentiating the complex sums directly gives the coefficients in the Gaussian identity. The translation estimate is used after integration in carrier space. On the boundary, the denominator is evaluated at the translated point. The integral of the shifted weights divided by one plus that integral is at most one. Skipping the denominator would introduce a frequency loss.
+5. **Transfer.** Time selection first obtains simultaneous small observation, bounded residual and positive deleted mass by Plancherel and Markov. For each fixed side length one takes the envelope limit before changing the side length. The frequency cutoff bounds the relevant radius by a constant times the side. Finite extension of the growth hypothesis costs only a fixed covering factor.
+6. **Planar refinement.** Auxiliary unit projections are distinct from terminal projections of size $H$. With transverse tile width $H$ and length $HR/l$, the enlarged shell tolerance is $O(l/H)$ and convolution overlap is $O(l/(RH^2))$. Smoothing the packet density costs exactly the compensating tile volume. Pair uniqueness controls the second factor. In the first, the weighted multiplier bound is summed at widths $2^jH$. The tail is taken before the square root. This improves the logarithmic range from $p>2$ to $p>1$.
+7. **Endpoint attack.** For fixed positive-density parallel stripes the retained multiplicity can grow linearly in the frequency even though the remaining detector contains regularly spaced open balls. The method breaks there. The example does not disprove observation. At $p=1$ the first dyadic series can diverge.
+
+## Prior work
+
+[Tao](https://doi.org/10.1007/s00039-003-0449-0) and [Frank, Lieb and Sabin, Appendix A](https://arxiv.org/pdf/1603.07658) are the sources for the bilinear input. Compare [Shayya](https://doi.org/10.1017/S0013091521000201) and [Carbery, Iliopoulou and Wang](https://doi.org/10.4171/RMI/1463) for weighted restriction. The proof uses the first, one-carrier bound of Lemma 4 of [the linear deletion paper](../papers/linear-deletions.pdf). The Dini refinement adapts [the density note](../notes/density-deletion.pdf), including its use of fat rectangles and the work of [Carbery and Seeger](https://doi.org/10.1093/qjmath/51.2.155).
+
+The candidate contribution is the same-time, individual-state comparison obtained by combining tube counting, multiplicity correction and simultaneous Gaussian windows. Searches in restriction theory and Schrödinger control did not locate the same comparison under this growth hypothesis. This does not establish priority.
+
+The script checks exponent arithmetic for the initial proof, the heat identity and a discrete model of boundary cancellation. It cannot certify the analytical estimates or the improved Dini threshold.

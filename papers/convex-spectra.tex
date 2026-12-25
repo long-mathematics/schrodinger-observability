@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Uniform observation of Fourier sums in convex position},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Uniform observation of Fourier sums in convex position}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the two-torus, any measurable set of prescribed positive area
+observes a uniform fraction of the squared norm of every Fourier sum
+whose frequencies are in convex position. The bound is independent
+of the polygon and of the set. In particular it holds for planar
+flat-torus eigenfunctions and for arbitrary moving detectors on the
+circle over a period. For every fixed planar lattice and every positive time, we also obtain a uniform bound for the free flow over all periodic static detectors of prescribed positive area fraction. We combine one-sided analytic translations,
+selection of a cap of least area and a fourth-moment argument.
+\end{abstract}
+
+\section{A uniform lower bound}
+Use probability measure on $\T^2=(\R/\Z)^2$ and write
+$e(s)=\exp(2\pi i s)$. A finite set is in convex position if
+every point is a vertex of its convex hull.
+\begin{thm}\label{main}
+Let $\Lambda\subset\Z^2$ be in convex position and
+$u(x)=\sum_{\xi\in\Lambda}c_\xi e(\xi\cdot x)$.
+For every measurable $A\subset\T^2$ of measure at least $\eta>0$,
+\[
+ \int_A|u|^2\ge c(\eta)\sum_{\xi}|c_\xi|^2,\qquad
+ c(\eta)=\exp\{-\exp(C/\eta)\}
+\]
+with an absolute $C$. The same bound holds for square-summable
+series if every finite subset of their spectrum is in convex position.
+\end{thm}
+The stated dependence is only a lower bound. By truncation it
+suffices to prove the finite case. Throughout the proof take
+$\sum|c_\xi|^2=1$. A measurable mask can be replaced by a Borel
+representative.
+
+\begin{lem}\label{diff}
+Each nonzero difference occurs for at most two ordered pairs of
+vertices. For multipliers $a_j$ on $\Lambda$, put
+$u_j=\sum_\xi c_\xi a_j(\xi)e(\xi\cdot x)$ and
+$Y=\sum_{j=1}^M|u_j|^2$. Then
+\[
+ \int |Y-\textstyle\int Y|^2
+ \le 2\sum_{\xi,\zeta}|c_\xi|^2|c_\zeta|^2
+        \left|\sum_j a_j(\xi)\overline{a_j(\zeta)}\right|^2 .
+\]
+\end{lem}
+\begin{proof}
+Rotate the geometry so that the difference is horizontal. A pair
+must be the two endpoints of a full horizontal section. The right
+endpoint is concave as a function of height and the left one convex.
+Three distinct heights of equal width force equality in both
+chord inequalities at the intermediate height. Its endpoints
+would not be extreme. The assertion is immediate for one or two
+vertices. Apply Parseval off the constant term
+and Cauchy--Schwarz over the representations of each difference.
+\end{proof}
+
+\begin{lem}\label{affine}
+Let $L$ be any real affine function nonnegative on $\Lambda$.
+Write $G_Lu=\sum_\xi e^{-L(\xi)}c_\xi e(\xi\cdot x)$.
+If $\epsilon=\int_A |u|^2$, then, for $0<d<1$ and $B>1$,
+\[
+ \int_A |G_Lu|^2\le \sqrt{6\pi d}+B^{-d}(1+B\epsilon).
+\]
+\end{lem}
+\begin{proof}
+Write $L(\xi)=2\pi(a+v\cdot\xi)$. The bounded holomorphic
+function $\sum_\xi c_\xi e(\xi\cdot x)e(z(a+v\cdot\xi))$ in
+the upper half-plane equals $G_Lu(x)$ at $i$ and has boundary
+modulus $|u(x+tv)|$. Write $P(t)=1/(\pi(1+t^2))$ and
+$\theta(x)=\int P(t)\ind_A(x+tv)\,dt$. Logarithmic submean and
+Jensen's inequality give
+\[
+ |G_Lu(x)|^2B^{\theta(x)}\le
+ \int P(t)|u(x+tv)|^2 B^{\ind_A(x+tv)}\,dt .
+\]
+One can regularize the logarithm of the squared modulus by adding a
+positive constant inside and then pass to the limit. The right side
+integrates to at most $1+B\epsilon$ by invariance.
+
+Put $H=A\cap\{\theta<d\}$. The triangular kernel
+$(1-|t|)_+$ is bounded by $2\pi P(t)$. Translation invariance gives
+\[
+ d|H|\ge\int_H\theta\ge \frac1{2\pi}
+ \int_{\T^2}\left(\int_0^1\ind_H(x+tv)\,dt\right)^2dx
+ \ge |H|^2/(2\pi).
+\]
+By Lemma~\ref{diff}, $\int |G_Lu|^4\le3$. Apply Cauchy--Schwarz
+on $H$ and the submean bound on the rest of $A$.
+\end{proof}
+
+The next selection uses one fixed polygon even when the masses of
+its vertices change.
+\begin{lem}\label{cap}
+Give the vertices masses $\mu_\xi\ge0$ of total mass between
+$1/2$ and $1$. For $0<q<1/16$ there is a nonnegative affine
+function on the vertices, with $g=e^{-L}$, such that
+\[
+ \sum \mu_\xi g(\xi)^2\ge e^{-2}q,\qquad
+ \sum \mu_\xi g(\xi)\le 64q
+\]
+provided every individual mass is at most $q/4$.
+\end{lem}
+\begin{proof}
+Among consecutive cyclic blocks with mass at least $q$ take one
+of least convex hull area $a$. There are at least four vertices
+in the block, so $a>0$. It is proper, since removing one vertex
+of the polygon leaves more than $q$ and reduces area. Its first
+and last vertices are nonadjacent in the polygon. The chord through
+them cuts off its hull. Normalize the affine height $L$ to be
+one on the chord and zero at its minimum on the polygon $K$,
+on the side containing the block. Thus $K\cap\{L\le1\}$ has area $a$.
+For $s\ge1$, contraction by $1/s$ about a point of minimum maps
+$K\cap\{L\le s\}$ inside this first cap. Hence its area is at most $s^2a$.
+
+The vertices at height at most $s$ are consecutive or comprise the
+whole polygon. Starting at one end (any vertex for the whole polygon),
+form successive disjoint blocks by stopping as soon as their mass
+reaches $q$. Each completed block has mass at most $5q/4$ and hull
+area at least $a$. Their hull interiors are disjoint by cyclic order,
+so there are at most $s^2$ completed blocks. The remainder has mass
+less than $q$. Thus $\mu\{L\le s\}\le q(1+5s^2/4)$.
+The unit cap gives the lower bound. For the upper bound sum
+$e^{-j}q(1+5(j+1)^2/4)$ for integers $j\ge0$.
+\end{proof}
+
+\section{Selecting many caps}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $p_\xi=|c_\xi|^2$, $h=e^{-2}/256$ and
+$q=\eta h^2/2048$. We first prove that some $L$ as in
+Lemma~\ref{affine} has
+\begin{equation}\label{found}
+ \int_A|G_Lu|^2\ge z,\qquad z=\exp(-C_0/\eta)
+\end{equation}
+for an absolute $C_0$ sufficiently large. If a vertex has mass
+greater than $q/4$, take a supporting affine function vanishing
+only there and multiply it by numbers tending to infinity.
+The observed mass tends to more than $\eta q/4$, as required.
+
+Otherwise start with $b_1=1$ on the vertices. While
+$\sum p_\xi b_j(\xi)^2\ge1/2$, apply Lemma~\ref{cap} to the masses
+$p_\xi b_j(\xi)^2$ and set
+\[
+ g_j=e^{-L_j},\qquad a_j=b_j g_j,\qquad b_{j+1}=b_j(1-g_j).
+\]
+The decrease in residual mass is between $e^{-2}q$ and $128q$,
+since $g_j^2\le 2g_j-g_j^2\le2g_j$. Thus the number $M$ of
+steps satisfies $1/(256q)\le M\le e^2/q$. With $u_j,Y$ as
+in Lemma~\ref{diff}, we have
+$\int Y=\sum_{j,\xi}p_\xi a_j(\xi)^2\ge h$.
+
+For $i\le j$ put $K_{ij}=\sum_\xi p_\xi a_i(\xi)a_j(\xi)$.
+Since $a_j\le b_i$, we have $0\le K_{ij}\le64q$. By symmetry
+this holds for all $i,j$. Moreover $\sum_{ij}K_{ij}\le1$ since
+$\sum_i a_i=1-b_{M+1}\le1$. Expanding the square in
+Lemma~\ref{diff} now gives
+\[
+ \int|Y-\textstyle\int Y|^2\le2\sum_{ij} K_{ij}^2\le128q,\qquad
+ \int_A Y\ge |A|h-\sqrt{128q|A|}\ge |A|h/2 .
+\]
+For some $j$ therefore $\int_A |u_j|^2\ge\eta h/(2M)$.
+Expand $g_j\prod_{i<j}(1-g_i)$ into at most $2^{M-1}$ signed
+terms. Each term up to sign is the exponential of minus an affine
+function nonnegative on the \emph{original} spectrum. The triangle
+inequality in $L^2(A)$ gives \eqref{found}, since
+$\eta h/(2M4^{M-1})\ge\exp(-C_0/\eta)$ for a suitable absolute $C_0$.
+
+Finally take $d=z^2/(96\pi)$ and $B=(8/z)^{1/d}$ in
+Lemma~\ref{affine}. If $\epsilon\le B^{-1}$ the upper bound is at
+most $z/2$, a contradiction. Since $\log B\le\exp(C/\eta)$
+for an absolute $C$, the proof is complete.
+\end{proof}
+
+\section{Moving detectors and eigenfunctions}
+\begin{cor}\label{period}
+Every measurable set $A\subset[0,1)^2$ of area at least $\eta$
+satisfies
+\[
+ \int_A\left|\sum_{n\in\Z}c_n e(nx-n^2t)\right|^2 dx\,dt
+ \ge c(\eta)\sum_n|c_n|^2.
+\]
+The constant is uniform over the set, with no assumption on its
+individual time slices. The same statement holds with $-n^2$
+replaced by any strictly convex or strictly concave integer sequence.
+\end{cor}
+\begin{proof}
+Every finite subset of the graph is in convex position.
+\end{proof}
+
+\begin{cor}
+Consider $e^{it\Delta}$ on the line and a measurable detector
+spatially periodic with period $L>0$ at almost every time. Put
+$P=L^2/(2\pi)$. If on an interval of length $P$ the active area
+per spatial period is at least $\eta LP$, the observed squared
+norm integrated in time is at least $P c(\eta)\norm{f}_2^2$.
+\end{cor}
+\begin{proof}
+Translate the initial time to zero. The transform
+\[
+ F_\beta(x)=\sqrt L\sum_{j\in\Z} f(L(x+j))e(-j\beta),\quad
+ 0\le x,\beta<1
+\]
+is an isometry by Parseval in $\beta$ and intertwines multiplication
+by periodic masks with multiplication on the cell. Its basis
+coefficients for $e((n+\beta)x)$ are
+$L^{-1/2}\widehat f((n+\beta)/L)$ in the cycles convention.
+At physical time $Pt$ they acquire factors $e(-(n+\beta)^2t)$.
+Up to a common phase, the wave is as in Corollary~\ref{period}
+with $x$ replaced by $x-2\beta t$. The shear preserves detector
+area on the time interval, with space taken modulo one. Integrate
+the resulting estimate over $\beta$ and undo the time scaling.
+These computations hold first for Schwartz data and then by density.
+\end{proof}
+For a time $0<T<P$ with active fraction $\eta$ one may extend
+the mask by zero, giving $P c(\eta T/P)$. This degenerates for
+$L\to\infty$ at fixed $T$. In particular no bound for arbitrary
+nonperiodic moving detectors follows.
+
+\begin{cor}
+Any measurable set on a flat two-torus of normalized area at least
+$\eta$ observes at least $c(\eta)$ of the squared norm of every
+Laplacian eigenfunction, uniformly over the eigenvalue, the set
+and the flat metric.
+\end{cor}
+\begin{proof}
+In linear torus coordinates each frequency shell is an ellipse
+or a singleton. Apply Theorem~\ref{main}.
+\end{proof}
+For the standard square torus this also gives the corresponding
+static-set estimate for the Schr\"odinger flow integrated over a
+full period, by orthogonality in time.
+
+\section{Uniformity over periodic planar detectors at every time}
+\begin{thm}\label{plane}
+Fix a full lattice in $\R^2$, $T>0$ and $\eta>0$. Every measurable
+static detector periodic under this lattice, occupying at least
+a fraction $\eta$ of a fundamental cell, satisfies
+\[
+ \int_0^T \norm{\ind_A e^{it\Delta}f}_2^2\,dt
+ \ge c(T,\eta,\text{lattice})\norm f_2^2
+\]
+on the plane with the same positive constant. The estimate on
+the quotient torus is uniform in the Floquet parameter.
+\end{thm}
+Le Balc'h and Martin \cite[Theorems 1.2 and 1.4]{LM} give
+observability for a fixed measurable periodic detector and allow
+potentials. Here the equation is free and the mask varies arbitrarily
+at fixed lattice and area fraction.
+\begin{proof}
+Use probability measure on the torus. Frequencies $p$ are in a
+translate of the dual lattice in radians, with phases
+$\exp(i(p\cdot x-t|p|^2))$. Quasiperiodic functions have periodic
+modulus and frequency differences belong to the dual lattice.
+Integrating the torus estimate in the Floquet parameter gives
+the plane result, as for the line using a lattice basis in place
+of $L$ (see also \cite[Section 2]{LM}).
+
+\paragraph{Two propagation facts.}
+First, affine filters preserve vanishing observed mass without
+any difference count. For finite spatial sums of norm at most one
+suppose $\int_A|u|^2=\epsilon\to0$, allowing all objects to vary.
+Then $\int_A|G_Lu|^2\to0$ uniformly for affine $L\ge0$ on the
+spectrum. Use Lemma~\ref{affine}'s proof with $L(p)=a+v\cdot p$
+in radians. On $H$ the unweighted submean bound costs at most
+$C d$. Indeed for every $x$, each unit interval meeting
+$\{t:x+tv\in H\}$ contains at most $2\pi d$ of that set, by
+evaluating $\theta$ at a point of intersection. Summing Poisson
+tails gives $\int P(t)\ind_H(x+tv)\,dt\le C d$. Integrate the
+submean bound on $H$ and change variables. On $A\setminus H$ the
+bound remains $B^{-d}(1+B\epsilon)$. Take the sequence limit, then
+$B\to\infty$ and $d\downarrow0$.
+
+Second, if unit states have vanishing observation for a fixed
+positive time interval and masks of measure at least $\eta$, their
+largest Fourier coefficient tends to zero. For a chosen frequency
+$p_0$, use the lower half-plane function with modes
+$\exp(i p\cdot x-i z|p-p_0|^2)$. Its boundary modulus at $t$ equals
+the wave modulus at $x+2tp_0$. At $-i\tau$ the coefficient of
+$p_0$ is unchanged and the other modes together are bounded
+pointwise by $(\sum_{v\ne0}e^{-2\tau |v|^2})^{1/2}$, summing over
+the fixed dual lattice by Cauchy--Schwarz. If the chosen coefficient
+has modulus at least $a_0>0$, fix $\tau$ so the bound is below
+$a_0/2$. Use the weighted submean argument with boundary exponent
+the indicator of the interval times $\ind_A(x+2tp_0)$ and integrate
+in $x$. The left side is at least
+$(a_0^2/4)\eta\,\mu_\tau(\text{interval})\log B$ by
+$B^\theta\ge\theta\log B$, with $\mu_\tau$ the Poisson probability
+at height $\tau$. The right side is at most one plus
+$B/(\pi\tau)$ times the observation. A fixed sufficiently large
+$B$ gives a contradiction. Finite sums suffice by approximation.
+
+\paragraph{Time selection.}
+Suppose uniformity fails and take finite unit sums with observation
+tending to zero. Denote their evolutions by $U(t)v$. Fix a smooth
+time function $\chi$ of norm one supported in $(0,T/4)$, and form
+\[
+ v_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)v\,dt .
+\]
+Under the probability measure $\norm{v_\lambda}_2^2d\lambda$ the
+normalized states have expected squared residual for $-\Delta-\lambda$
+equal to $\norm{\chi'}_2^2$. Their expected observation over $[0,T/2]$
+is at most the original one by time Plancherel and translation.
+Here the mask is static. Markov's inequality selects normalized
+states with residual norm at most a fixed $D$ and observation still
+tending to zero. At some time within this interval take a slice $u$
+with $\int_A|u|^2\to0$. Its coefficients $c_p$ satisfy
+\[
+ \sum|c_p|^2=1,\qquad
+ \sum (|p|^2-\lambda)^2|c_p|^2\le D^2,\qquad
+ \max_p |c_p|\to0
+\]
+by the second propagation fact, since evolution preserves coefficient
+moduli.
+
+\paragraph{A fixed inner shell.}
+On $||p|^2-\lambda|\le W$ the nonzero difference multiplicity is
+bounded by $K_W$ depending also on the lattice. Indeed rotate so
+the difference is $(b,0)$, $b\ge s$ with $s$ the lattice separation.
+If both $p=(x,y)$ and $p-(b,0)$ are in the shell,
+\[
+ x=b/2+O(W/b),\qquad y^2=\lambda-b^2/4+O(W+W^2/s^2).
+\]
+This confines $p$ to two boxes of bounded diameter. Apply packing.
+Thus Lemma~\ref{diff} holds here with $2$ replaced by $K_W$.
+
+Run the residual iteration on this inner shell, starting with mass
+at least $1-D^2/W^2\ge3/4$ and stopping below $1/2$. At each step
+choose a disk of least radius $r_j$ containing residual mass at
+least $q$, where $0<q<1/16$ will be fixed after $W$. All these
+radii tend uniformly to infinity along the sequence, since a disk of
+bounded radius has boundedly many points and the largest coefficient
+tends to zero. With center $z_j$ take
+\[
+ L_j(p)=\frac{\lambda+W+|z_j|^2-2z_j\cdot p}{r_j^2}.
+\]
+On the shell it lies between $|p-z_j|^2/r_j^2$ and that quantity
+plus $2W/r_j^2$. Thus the selected squared mass is at least
+$e^{-4}q$ eventually. The first moment of $g_j=e^{-L_j}$ against
+residual mass is at most $C_1 q$ with an absolute $C_1\ge1$.
+Cover the disk of radius $(k+1)r_j$ by $O((k+1)^2)$ disks of
+radius $r_j/2$ and sum with weights $e^{-k^2}$, $k\ge0$.
+
+With $a_j=b_jg_j$ as before, there are between $1/(8C_1q)$
+and $e^4/q$ steps. The sum $Y$ of the squared outputs restricted
+to this shell has mean at least $h_1=e^{-4}/(8C_1)$ and variance
+at most $K_W C_1q$ by the same Gram matrix calculation. Choose
+$W$ initially so large that $D^2/W^2<\min(1/4,\eta h_1/8)$,
+then $q$ so small that $K_W C_1q<\eta h_1^2/4$. We obtain
+$\int_A Y\ge\eta h_1/2$.
+
+\paragraph{Passing through a wider shell.}
+A sharp cutoff of fixed width need not preserve vanishing
+observation. Choose $W'\to\infty$ so slowly that
+$W'/\min_j r_j^2\to0$. On the shell of width $W'$ the original
+slice still has vanishing observation since the discarded norm
+is at most $D/W'$. Replace $L_j$ by
+$L'_j=L_j+(W'-W)/r_j^2$, now nonnegative on the wider shell.
+Form $a'_j$ by the same products with these shifted functions.
+Expanding each product and applying the first propagation fact
+shows that the sum of observed squared outputs on the wider shell
+tends to zero. The number of terms is bounded independently of
+the sequence. On the inner shell the multipliers differ uniformly
+from $a_j$ by $o(1)$. On the remaining part of the wider shell
+$\sum_j|a'_j|^2\le1$ by telescoping, so its total squared output
+is bounded by $D^2/W^2$. The triangle inequality in the direct sum
+of the observation spaces gives
+$\limsup\int_A Y\le D^2/W^2$, a contradiction.
+\end{proof}
+
+\section{Scope and prior work}
+Zygmund's fourth-moment estimate \cite{Z} is the classical input
+behind the difference count. A fourth moment by itself gives
+observation by large sets, with a threshold on their measure.
+The convex restriction results of Yudin, discussed by Fournier
+\cite[Theorem 1.1]{F}, give a global norm comparison under a
+one-sided support hypothesis. For a different geometry see the
+lacunary spectrum result of Saucedo and Tikhonov \cite{ST}.
+
+Burq and Zhu \cite[Theorem 1.2]{BZ} prove observability for fixed
+measurable space-time sets of positive measure in the circle case
+and allow potentials. For trace and observation on flat tori
+see Burq, Germain, Sorella and Zhu \cite{BGSZ}. Our point is a
+common constant for all masks of a given area and all polygons
+in Theorem~\ref{main}. The complex translation step is related
+to the moving windows of \cite{MW}. The cap selection and the
+variance bound avoid selecting a single frequency of large mass.
+The difference multiplicity bound is specific to the planar
+geometry here. It does not give Euclidean thin-shell estimates or
+settle the general thickness question.
+
+\paragraph{Provenance.}
+ChatGPT generated this working manuscript and carried out internal
+checks under the contributor's direction. There is no claim of
+human verification, formal verification or external peer review.
+\begin{thebibliography}{9}
+\small
+\bibitem{BGSZ} N. Burq, P. Germain, M. Sorella and H. Zhu,
+Trace and observability inequalities for Laplace eigenfunctions on
+the torus, \href{https://doi.org/10.1017/fms.2026.10199}{Forum Math. Sigma (2026)}.
+\bibitem{BZ} N. Burq and H. Zhu, Observability of Schr\"odinger propagators
+on tori in rough settings, \href{https://arxiv.org/abs/2509.23965v2}{arXiv:2509.23965v2}.
+\bibitem{F} J. J. F. Fournier, Discrete Fourier restriction theorems
+in two dimensions, \href{https://arxiv.org/abs/1407.3019}{arXiv:1407.3019}.
+\bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the Schr\"odinger equation in the plane with periodic bounded potentials from measurable sets, \href{https://arxiv.org/abs/2304.08050}{arXiv:2304.08050}.
+\bibitem{MW} C. D. Long, Moving windows and intermittent observation of
+the free Schr\"odinger equation, \href{https://hexagonmath.org/2612.07742v1}{Hexagon 2612.07742v1} (2026).
+\bibitem{ST} M. Saucedo and S. Tikhonov, A Logvinenko--Sereda theorem
+for lacunary spectra, \href{https://arxiv.org/abs/2603.21950}{arXiv:2603.21950}.
+\bibitem{Z} A. Zygmund, On Fourier coefficients and transforms of
+functions of two variables, \href{https://doi.org/10.4064/sm-50-2-189-201}{Studia Math. 50 (1974), 189--201}.
+\end{thebibliography}
+\end{document}
