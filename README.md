@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or how the wave occupies angular modes.
 
-[Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -19,7 +19,7 @@ The same bound has to work for arbitrarily high frequencies. **The general plana
 | Rings and shells | In every dimension from two upward, thickness characterizes observation from measurable radial sets at every positive time. The initial wave can have arbitrary angular dependence. |
 | A pattern repeating in one direction | A single period suffices in the plane. The bound uses an upper limit on its length. There is no condition of repetition in the other direction. |
 | Overlapping detectors | A finite union of radial or singly periodic components in the plane can be thick even if each component has arbitrarily large gaps. The components may have different centers, directions and periods. |
-| Arbitrary thick planar detector | Observation holds if a fixed fraction of the wave lies in suitable angular momentum windows. The remaining modes may interfere arbitrarily. |
+| Arbitrary thick planar detector | We can observe a wave with a positive fraction of its energy in a single angular window per energy interval, or with enough energy spread across angular momentum within narrow directions. The remaining modes may interfere arbitrarily. |
 | Moving detector on the circle | A lower bound depends only on the observed space-time area fraction over one period. Some time slices can be empty. The convex-spectrum proof is an alternative to a deduction from [Nazarov’s theorem](https://www.mathnet.ru/eng/aa397). |
 
 ### Why angular interference matters
@@ -29,6 +29,14 @@ Two angular modes can largely cancel where a detector is active. One example in 
 The main bound treats all interfering modes together. In each unit interval of squared frequency, we can choose a different origin and a different interval of angular indices. At frequency $R$, its width can grow proportionally to $1+R$. If the chosen windows together contain a fixed positive fraction of the squared norm, the **whole wave** has a uniform observation bound.
 
 A possible counterexample would have to spread its mass so widely that every such choice captures a vanishing fraction. The theorem also gives a polynomial cost as the relative window width increases. [Read the adversarial checks](audits/angular.md).
+
+### What if no angular window catches much?
+
+Two waves can both use a wide range of angular momenta for very different reasons. In one, even the part traveling nearly due east uses many angular momenta. In the other, each direction uses a narrow band, but the band changes as the direction turns.
+
+The [diffuse angular momentum paper](papers/diffuse.pdf) treats both examples. For the first, resolve directions to within roughly $1/R$ radians at frequency $R$ and group angular indices into blocks of length $R$. A block counts as light if it holds at most a fraction $H/R$ of its direction’s energy, for a fixed $H$. If the light blocks together hold a fixed positive share after localization, **the entire wave is observable**. The second example is handled by following a smooth curve of rays through the places where the rays meet.
+
+An important gap remains. For rough families of rays, the current estimate can charge the same amount at every scale. Section 7 gives a finite Cantor set example that explains why the tests need more work. It gives no counterexample to observation. [Read the proof checks and priority comparison](audits/diffuse.md).
 
 ### A detector without any period
 
@@ -50,6 +58,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| What if the angular momentum is spread out? | [Diffuse angular momentum and observation of planar Schrödinger waves](papers/diffuse.pdf) | [TeX](papers/diffuse.tex) · [Audit](audits/diffuse.md) |
 | Can other modes cancel the signal? | [Angular momentum windows for observation on the plane](papers/angular.pdf) | [TeX](papers/angular.tex) · [Audit](audits/angular.md) |
 | Can we control every angular momentum at once? | [Observation from radial sets and uniformity in the Bessel order](papers/radial.pdf) | [TeX](papers/radial.tex) · [Audit](audits/geometries.md) |
 | Can different patterns be combined? | [Observation of planar Schrödinger waves from unions of singly periodic sets](papers/cylinders.pdf) | [TeX](papers/cylinders.tex) · [Audit](audits/geometries.md) |

@@ -1,0 +1,1008 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Diffuse angular momentum and planar observation},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\light}{\mathcal L}
+\title{Diffuse angular momentum and observation\\of planar Schr\"odinger waves}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a collective lower bound for observation by any measurable
+thick subset of the plane. At frequency $R$, resolve direction on scale
+$1/R$ and measure angular momentum in blocks of $R$ indices within
+each direction. A positive fraction of energy in blocks carrying at
+most $H/R$ of their directional energy suffices, for fixed $H$.
+The rest of the wave is unrestricted. A square partition controls
+a mixed fourth moment by separating frequency differences.
+The near differences give a signed bandlimited function.
+We also study direction and transverse position together.
+The unrestricted planar conjecture remains open here.
+\end{abstract}
+
+\section{What is measured}
+Let $U(t)=e^{it\Delta}$ on $\R^2$, $\D=-i\nabla$ and
+$\Obs_T(A,f)=\int_0^T\norm{\ind_A U(t)f}_2^2dt$.
+Fix $T,L>0$, $0<\eta\le1$. The detector $A$ is measurable and
+occupies at least fraction $\eta$ of every axis-parallel square
+of side $L$. Norms use Lebesgue measure and the unitary Fourier transform
+with phase $-ix\cdot\xi$. All estimates are uniform over these detectors.
+
+For $R\ge1$ take $N=\lceil 10R\rceil$ equally spaced directions
+$e_k=(\cos\theta_k,\sin\theta_k)$, $p_k=Re_k$, and a real smooth
+partition $\sum_k b_k(\theta)^2=1$, supported within $2\pi/N$
+of the centers, with derivatives of order $j$ bounded by $C_j R^j$.
+Use normalized translates of a fixed bump positive on $[-1/2,1/2]$
+and supported in $(-1,1)$ in units of the spacing. Write $b_k$ also
+for the Fourier multiplier. In Fourier polar coordinates $(s,\theta)$,
+angular momentum is $-i\partial_\theta$. Let $P_a$ retain angular
+indices in $[aR,(a+1)R)$, $a\in\Z$. For a state $u$ define
+\[
+ \mu_k=\norm{b_k u}_2^2,\qquad
+ d_{ka}=\norm{P_a b_k u}_2^2,\qquad
+ \light_{R,H}(u)=\sum_{k,a:\ d_{ka}\le H\mu_k/R} d_{ka}.
+\]
+The order of the projections matters. We call the selected blocks
+light. In a direction of positive mass the other blocks number less
+than $R/H$. All these quantities are homogeneous of degree two.
+
+\begin{thm}[A single frequency range]\label{one}
+For fixed $B,H>0$, $0<\delta\le1$ there is $c>0$ such that
+$\Obs_T(A,u)\ge c\norm u_2^2$ whenever, for some $R\ge1$,
+\[
+ \norm{(\D^2-R^2)u}_2\le B\norm u_2,\qquad
+ \norm{|x|u}_2\le BR\norm u_2,\qquad
+ \light_{R,H}(u)\ge\delta\norm u_2^2 .
+\]
+One can translate the state before testing all three conditions.
+\end{thm}
+The spatial and energy bounds can be removed by testing localized
+states. Choose $\chi\in C_c^\infty(0,T/2)$ of norm one and a real
+$\phi\in C_c^\infty(\R^2)$ with $\sum_{j\in\Z^2}\phi(x-j)^2=1$.
+Set
+\begin{align*}
+ v_\lambda&=(2\pi)^{-1/2}\int \chi(t)e^{it\lambda} U(t)f\,dt,
+ & R&=\sqrt{\max(1,\lambda)},\\
+ u_{\lambda,j}(x)&=\phi(x/R)v_\lambda(x+Rj),
+ &\mathfrak L_H(f)&=\int_\R\sum_j\light_{R,H}(u_{\lambda,j})\,d\lambda .
+\end{align*}
+The total squared norm in this decomposition is $\norm f_2^2$.
+\begin{thm}[All frequencies]\label{all}
+For every fixed $H>0$, $0<\delta\le1$, there is $c>0$ depending
+only on $T,L,\eta,H,\delta$ and the fixed cutoffs such that
+\[
+ \mathfrak L_H(f)\ge\delta\norm f_2^2\quad\Longrightarrow\quad
+ \Obs_T(A,f)\ge c\norm f_2^2.
+\]
+\end{thm}
+Thus along any failing sequence of unit data, for each fixed $H$
+all but a vanishing fraction of the energy must lie in fewer than
+$R/H$ blocks per direction in each window, allowing an empty
+selection. One can take $H$ tending to infinity sufficiently slowly
+by a diagonal argument. This constraint concerns the joint distribution.
+\section{Selecting a localized state}
+
+We use only homogeneity of degree two and
+$0\le\light_{R,H}(v)\le\norm v_2^2$ in the selection from
+$\mathfrak L_H$. In the single-range case we also use invariance
+of the frequency masses under $U(t)$.
+
+\begin{lem}\label{selection}
+Suppose unit inputs have $\Obs_T(A,f)\to0$ on sets with common
+thickness parameters, and $\mathfrak L_H(f)\ge\delta>0$.
+After passing to a subsequence and translating the sets, there are
+unit states $u$, radii $R\to\infty$ and a fixed $B<\infty$ with
+\begin{equation}\label{selected}
+ \norm{\ind_A u}_2=o(1),\qquad
+ \norm{(\D^2-R^2)u}_2+R^{-1}\norm{|x|u}_2\le B,\qquad
+ \light_{R,H}(u)\ge\delta/2 .
+\end{equation}
+Moreover, for each fixed $a>0$,
+\begin{equation}\label{diskescape}
+ \sup_{z\in\R^2}\int_{|\xi-z|\le a}|\widehat u(\xi)|^2\,d\xi
+ \longrightarrow0 .
+\end{equation}
+The same conclusions hold if the original unit inputs already
+satisfy the two bounds involving $B$ and $\light$ in
+\eqref{selected}, with $\delta$ in place of $\delta/2$ and their
+own radii $R\ge1$. In that case $B$ may increase.
+\end{lem}
+
+\begin{proof}
+We recall the localized conclusion following the escape corollary
+in \cite{Lin}. Write $m(v)=\sup_z\norm{\widehat v}_{L^2(B(z,1))}$.
+For unit $v$ with $\norm{(\D^2-\lambda)v}_2$ uniformly bounded,
+$R=\sqrt{\max(1,\lambda)}$, and observation tending to zero on a
+fixed interval $[-\rho,\rho]$, one has
+\[
+ R\to\infty,\qquad
+ \sum_{j\in\Z^2}m\big(\phi(\cdot/R-j)v\big)^2\to0 .
+\]
+Here $\phi$ is the fixed smooth compactly supported window with
+$\sum_j\phi(\cdot-j)^2=1$. The same argument with one carrier
+and window identically one gives $m(v)\to0$ directly. Indeed a
+positive unit-ball mass would bound the maximal Gaussian mass
+below, contradicting the one-carrier transport estimate. The
+statements extend from Schwartz inputs by approximation in the
+graph norm. The square root of the displayed sum is Lipschitz
+in $L^2$ with constant one by the square partition. The bounds
+are uniform over the allowed sets.
+
+For the filtered selection, recall the definitions
+\[
+ v_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)f\,dt,
+ \qquad u_{\lambda,j}(x)=\phi(x/R)v_\lambda(x+Rj),
+ \qquad R=\sqrt{\max(1,\lambda)} .
+\]
+Choose $\rho>0$ so that every translate of $\supp\chi$ by
+$|s|\le\rho$ lies in $(0,T)$. Under the probability measure
+$\norm{v_\lambda}_2^2\,d\lambda$ let $v=v_\lambda/\norm{v_\lambda}_2$,
+omitting zeros. Plancherel and $\norm\chi_2=1$ give
+\[
+ \mathbb E\norm{(\D^2-\lambda)v}_2^2=\norm{\chi'}_2^2,\qquad
+ \mathbb E\left(\norm{\ind_Av}_2^2+
+ \int_{-\rho}^\rho\norm{\ind_A U(s)v}_2^2\,ds\right)=o(1).
+\]
+For the latter identity the integrals are bounded by
+$(\norm\chi_\infty^2+1)\Obs_T(A,f)$ after time translation.
+By definition the random variable
+\[
+ X=\frac{\sum_j\light_{R,H}(u_{\lambda,j})}
+          {\norm{v_\lambda}_2^2}
+\]
+lies in $[0,1]$ and has mean $\mathfrak L_H(f)\ge\delta$.
+The event $X\ge3\delta/4$ has probability at least $\delta/4$.
+Markov's inequality therefore selects $\lambda$ there with
+bounded residual and both observed quantities tending to zero.
+Apply the localized conclusion above to these $v$.
+
+Set $w_j(x)=\phi(x/R)v(x+Rj)$ and $A_j=A-Rj$. Then
+\[
+ \sum_j\norm{w_j}_2^2=1,\qquad
+ \sum_j\big(\norm{\ind_{A_j}w_j}_2^2+m(w_j)^2\big)=o(1),\qquad
+ \sum_j\norm{(\D^2-R^2)w_j}_2^2=O(1).
+\]
+The first two statements use translation invariance of Fourier
+moduli and the square partition. For the last, eventually
+$\lambda=R^2$, $\norm{\nabla v}_2=O(R)$, and the product rule
+costs $O(R^{-1})$ and $O(R^{-2})$ for the two derivative orders
+of the windows, with bounded overlap.
+Sample $j$ with probabilities $\norm{w_j}_2^2$ and divide $w_j$
+by its norm. The normalized light mass has mean $X$, so is at
+least $\delta/2$ with probability at least $\delta/4$.
+A second Markov selection gives bounded residual and vanishing
+observed norm and unit-ball mass there. The moment bound follows
+from compact support of $\phi$. Covering a fixed disk by finitely
+many unit balls gives \eqref{diskescape}.
+
+For inputs already satisfying the single-range assumptions choose
+$t\in[T/4,3T/4]$ with $\norm{\ind_A U(t)f}_2=o(1)$ and put
+$u=U(t)f$. Its observation on $[-T/4,T/4]$ vanishes in the limit.
+Its residual and light mass are unchanged, and
+\[
+ \norm{|x|u}_2\le\norm{|x|f}_2+2T\norm{\D f}_2=O(R)
+\]
+by differentiating the Fourier phase. Apply the one-carrier
+conclusion with $\lambda=R^2$ to finish.
+\end{proof}
+
+\section{A partition with small Gram matrix}
+
+Let $N=\lceil10R\rceil$, with equally spaced unit directions $e_k$
+and $p_k=Re_k$. We use real smooth angular multipliers $b_k$
+supported within angle $2\pi/N$ of $e_k$, with angular derivatives
+of order $j$ bounded by $C_jR^j$ and $\sum_k b_k^2=1$.
+Such a family is obtained by normalizing rotated copies of a
+smooth bump positive on the middle half of its supporting arc.
+Write $\mu_k=\norm{b_k(\D)u}_2^2$, so $\sum_k\mu_k=1$.
+For each fixed $a$ we have
+\begin{equation}\label{pointescape}
+ \sup_z\sum_{|p_k-z|\le a}\mu_k=o(1).
+\end{equation}
+In fact outside $\big||\xi|-R\big|\le1$ the squared mass is at
+most $B^2/R^2$ by \eqref{selected}. Inside, any contributing
+frequency is within an absolute distance of its $p_k$, so use
+\eqref{diskescape} and the square partition.
+
+\begin{lem}\label{partition}
+Fix $0<q<1$. There exist at most $1+1/q$ continuous functions
+$a_i:\R^2\to[0,1]$ with $\sum_i a_i^2=1$ everywhere, each
+varying by $o(1)$ on disks of any fixed radius, uniformly in the
+disk and index. Writing $K_{kl}=\sum_i a_i(p_k)a_i(p_l)$, one has
+\begin{equation}\label{gram}
+ \sum_{k,l}\mu_k\mu_l K_{kl}^2\le Cq
+\end{equation}
+with an absolute constant.
+\end{lem}
+\begin{proof}
+We adapt the least-radius construction of \cite{CS}.
+Start with $c_1=1$. While $\sum_k c_i(p_k)^2\mu_k>q$, take a
+closed disk $B_i$ with center $z_i$ of smallest radius $r_i$
+carrying at least $q$
+of this residual mass. Existence follows from finite support,
+and \eqref{pointescape} forces all chosen radii uniformly to
+infinity. For sufficiently large sequence indices, use a fixed
+continuous radial cutoff rescaled about the disk center to give
+$0\le s_i\le1$, equal to one on $B_i$ and zero outside $2B_i$.
+Put
+\[
+ a_i=c_i s_i,\qquad c_{i+1}=c_i\sqrt{1-s_i^2}.
+\]
+Each step removes at least $q$. Include the final residual $c_i$
+as the last $a_i$. The identity for the squares telescopes and
+the variation assertion follows from uniform continuity of the
+fixed profiles and the bounded number of factors.
+
+Write $G_{ij}=\sum_k\mu_k a_i(p_k)a_j(p_k)$. At each nonfinal
+step the residual mass of $2B_i$ is at most $Cq$, by covering
+with boundedly many disks of radius $r_i/2$ and using minimality.
+By Cauchy--Schwarz on $2B_i$ and $\sum_{j\ge i}a_j^2=c_i^2$,
+\[
+ \sum_{j\ge i}G_{ij}^2\le
+ \left(\sum_k\mu_k a_i(p_k)^2\right)
+ \sum_{p_k\in 2B_i}\mu_k c_i(p_k)^2\le Cq^2.
+\]
+The last diagonal entry has square at most $q^2$. Expanding
+the left side of \eqref{gram} gives $\sum_{i,j}G_{ij}^2$, so
+symmetry and the bound on the number of steps finish the proof.
+\end{proof}
+\section{A mixed estimate with unrestricted interference}
+To prove Theorems~\ref{one} and \ref{all} by contradiction, apply Lemmas~\ref{selection} and \ref{partition} to a failing sequence. Fix a lower
+bound $d>0$ for $\light_{R,H}(u)$ and an upper bound $B$ for both
+normalized moments. Constants may depend on these bounds. We write
+$u$ for the varying unit vector. All $o(1)$ terms are along the
+sequence with other parameters fixed.
+
+\paragraph{Transferring vanishing observation.}
+For each fixed $q$,
+\begin{equation}\label{inherit}
+ \sum_i\norm{\ind_A a_i(\D)u}_2^2=o(1).
+\end{equation}
+Here the detector also varies. To recall the affine propagation
+argument of \cite{Cyl}, suppose a bounded sequence $v$ is invisible,
+meaning $\norm{\ind_A v}_2=o(1)$, and $L(p)=a+w\cdot p\ge0$
+on its spectrum. For compact spectrum apply logarithmic submean at
+$i$ to the analytic extension with multiplier $e^{izL}$. With
+$P(t)=1/(\pi(1+t^2))$, $\theta(x)=\int P(t)\ind_A(x+tw)\,dt$,
+Jensen gives for $Q>1$
+\[
+ Q^{\theta(x)}|e^{-L(\D)}v(x)|^2
+ \le\int P(t) Q^{\ind_A(x+tw)} |v(x+tw)|^2dt .
+\]
+One may regularize the logarithm by adding a positive constant
+to the squared modulus and pass to zero. On $A\cap\{\theta\ge b\}$
+the integrated bound is $Q^{-b}(\norm v_2^2+Q\norm{\ind_A v}_2^2)$.
+On $F=A\cap\{\theta<b\}$ use $Q=1$. Every unit interval along
+an orbit spends time at most $2\pi b$ in $F$, by computing
+$\theta$ at any visit. Thus $\int P(t)\ind_F(x-tw)\,dt\le Cb$
+uniformly, giving a cost at most $Cb\norm v_2^2$.
+Send the sequence index to infinity, then $Q$ to infinity and $b$
+to zero. Approximation gives the general case. Polynomial approximation
+in $e^{-L}$ therefore passes invisibility through any fixed continuous
+function of $L$ on $[0,\infty]$, also through boundedly many products.
+
+Cut $u$ to $||p|^2-R^2|\le W'$ with $W'\to\infty$ so slowly that
+$W'/\min_i r_i^2\to0$ over the chosen disks. This costs at most
+$B/W'$ in norm. On this shell
+\[
+ 0\le \frac{R^2+W'+|z_i|^2-2z_i\cdot p}{r_i^2}
+       -\frac{|p-z_i|^2}{r_i^2}\le 2W'/r_i^2 .
+\]
+The first fraction is a nonnegative affine function there. Substitute
+it in the profiles and restore $u$ to prove \eqref{inherit}.
+Likewise every fixed continuous function of direction preserves
+invisibility, by polynomial approximation in $p_1/R,p_2/R$ on
+the annulus $R/2\le |p|\le2R$, where the affine coordinates can
+be shifted by $2$. Extend the function continuously from that
+closed annulus in scaled coordinates, or use Stone--Weierstrass
+there directly.
+
+\paragraph{An angular test vector.}
+Fix $W\ge1$, let $g$ be the projection of $u$ onto
+$||p|^2-R^2|\le W$, and let $\Pi_k$ be the sum of $P_a$ selected
+as light for $u$, without recomputing the selection for $g$.
+Use
+\[
+ G_k=b_k^2 g,\qquad h_k=b_k\Pi_k b_k g,\qquad h=\sum_k h_k .
+\]
+Here and below a multiplier applied to a vector denotes its action
+on the Fourier transform. Both $G_k,h_k$ retain the same shell
+and direction support, since the outer $b_k$ restores direction.
+Also $\sum G_k=g$, $\norm h_2\le1$ by the square partition,
+and, by radial commutation,
+\begin{equation}\label{pair}
+ \langle g,h\rangle=\sum_k\norm{\Pi_k b_k g}_2^2
+ \ge d-B^2/W^2 .
+\end{equation}
+We use the inner product linear in the first argument.
+
+We claim
+\begin{equation}\label{flat}
+ |h_k(x)|^2\le C_W H\mu_k R^{-2}(1+|x|/R)^4 .
+\end{equation}
+For fixed radius $s$ in the shell and $e(\theta)=(\cos\theta,\sin\theta)$,
+the angular integral against the normalized mode of index $m$
+has the bound
+\[
+ \left|\int b_k(\theta)e^{i(s x\cdot e(\theta)+m\theta)}
+                \frac{d\theta}{\sqrt{2\pi}}\right|
+ \le \frac C R(1+|x|/R)^2
+ \left(1+\frac{|m+s x\cdot e_k^\perp|}{R}\right)^{-2}.
+\]
+Indeed scale by $R$ about $\theta_k$, extract the linear phase,
+and integrate twice by parts. The first two derivatives of the
+remaining phase are $O(|x|/R)$ on the scaled support.
+Replace $s$ by $R$ in the center of the decay factor at a cost
+$C_W(1+|x|/R^2)^2$ if using this bound directly. To avoid that
+extra power, extract the linear term with $R$ in place of $s$
+from the outset. The error derivative is $O_W(|x|/R^2)$ and the
+same estimate holds with $R$ and constant $C_W$.
+In each selected block the $\ell^2$ norm of the integral coefficients
+is thus at most $C_W R^{-1/2}(1+|x|/R)^2$ times a summable translate
+of $(1+|a|)^{-2}$. The radial measure $s\,ds$ of the shell is $W$
+for large $R$. Apply Cauchy--Schwarz over that block and radius
+against coefficients of norm at most $\sqrt{H\mu_k/R}$ and sum
+the decays. This proves \eqref{flat}.
+
+\paragraph{The far differences.}
+Form the mixed density
+\[
+ Y=\sum_i (a_i(\D)g)\overline{a_i(\D)h},\qquad
+ Y_0=\sum_{k,l} K_{kl}G_k\overline{h_l}.
+\]
+Then $\norm{Y-Y_0}_1=o(1)$. Indeed on each terminal support replace
+$a_i$ by $a_i(p_k)$ with uniform $o(1)$ error. These
+supports are in fixed-radius disks and overlap boundedly.
+Sum the squared errors by Plancherel and apply Cauchy--Schwarz
+to the products, using $\sum_k\norm{h_k}_2^2\le1$.
+There are boundedly many $i$ for fixed $q$. In particular
+\begin{equation}\label{y}
+ \int Y=\langle g,h\rangle,\qquad
+ \int_A |Y|\le o(1)+B/W .
+\end{equation}
+The second bound follows from \eqref{inherit}, the exact square
+partition applied to $u-g$ and Cauchy--Schwarz. The remainder
+has been charged only once.
+
+Choose a Schwartz function $0\le\psi\le1$, $\psi(0)=1$, with
+Fourier support in the unit disk, for instance a normalized squared
+modulus using a nonnegative frequency bump in the half disk.
+Write $\Psi(x)=\psi(x/(MR))$ for $M\ge1$. Split $Y_0=Z+V$ at
+$|p_k-p_l|=10$, with equality assigned to the near sum $Z$.
+For $R$ large the Fourier support of each $G_k,h_k$ lies within
+two of $p_k$. Thus $\Psi^2 Z$ has Fourier support in a fixed
+disk of radius $16$, independently of $W$.
+
+The Fourier supports of the individual terms in $\Psi V$ overlap
+at most $C_W$ times. In fact, for an output frequency $\zeta$ one
+can absorb the shift of length at most $1/R$ into the first input,
+enlarging the squared-radius tolerance by at most four. The two
+input frequencies then differ by $\zeta$ with $b=|\zeta|\ge1$.
+In coordinates where $\zeta=(b,0)$, the first point $(v,w)$ satisfies
+\[
+ v=b/2+O((W+4)/b),\qquad w^2=R^2-b^2/4+O((W+4)^2).
+\]
+This confines the point to two disks of bounded radius depending
+only on $W$, even near tangency. The second point is determined
+by translation and each disk enlarged by three contains boundedly
+many centers by their uniform separation. By Plancherel,
+\eqref{flat} and \eqref{gram},
+\begin{align}
+ \norm{\Psi V}_2^2
+ &\le C_W\sum_{k,l} K_{kl}^2\norm{G_k}_2^2\norm{\Psi h_l}_\infty^2
+ \le C_{W,M}Hq/R^2,\nonumber\\
+ \norm{\Psi^2 V}_1&\le C_{W,M}\sqrt{Hq} . \label{far}
+\end{align}
+The last step uses $\norm\Psi_2=MR\norm\psi_2$.
+
+\paragraph{Recovering the low frequencies.}
+Because $Y$ uses a square partition we have
+\[
+ \left|\int (1-\Psi^2)Y\right|\le C B/M+B/W+o(1).
+\]
+Indeed replace $g$ by $u$ at cost $B/W$, and commute multiplication
+by $1-\Psi^2$ through each $a_i(\D)$. The commutator norm is
+$o(1)$ for fixed $q,M$, by Fourier convolution, the uniform modulus
+of variation on bounded disks and the fixed Fourier $L^1$ norm of
+$\Psi^2$. Now $\norm{(1-\Psi^2)u}_2\le C B/M$ by the moment bound.
+
+Kovrijkine's $L^1$ Logvinenko--Sereda inequality
+\cite[Theorem 3]{Kov} gives $\int_A|\Psi^2 Z|\ge c_0\norm{\Psi^2 Z}_1$
+with $c_0>0$ depending only on $L,\eta$. There is no positivity
+requirement on $Z$. Using \eqref{pair}--\eqref{far} and the absolute
+value of the full integral as a lower bound for the norm gives
+\[
+ c_0(d-B^2/W^2-C B/M-B/W-C_{W,M}\sqrt{Hq})
+ \le B/W+C_{W,M}\sqrt{Hq}+o(1).
+\]
+First take $W,M$ sufficiently large, then $q$ sufficiently small,
+then take the sequence limit. This contradiction proves
+Theorems~\ref{one} and \ref{all}.\qed
+\section{A criterion in direction and transverse position}\label{sec:lines}
+
+At frequency $R$ the ray through $x$ with direction $e$ has
+normalized signed offset $x\times e/R$. We give the space of
+oriented lines $\mathbb S^1\times\R$ the distance
+$|(e,a)-(e',a')|_* = |e-e'|+|a-a'|$ and write $B_*$ for its balls.
+With $g$ and the real square partition $b_k$ as above, put
+\[
+ v_k=b_k(\D)g,\qquad
+ \sigma_k=(x\mapsto x\times e_k/R)_*(|v_k(x)|^2\,dx),\qquad
+ \sigma=\sum_k\delta_{e_k}\otimes\sigma_k .
+\]
+Thus $\sigma$ has mass $\norm g_2^2\le1$. The offset is measured
+separately in each direction. No absolute continuity in the
+direction variable is assumed.
+
+\begin{thm}\label{thm:line-packing}
+Let $u$ be a sequence of unit states with
+$\norm{|x|u}_2\le BR$, $\norm{(\D^2-R^2)u}_2\le B$,
+$R\to\infty$, and $\norm{\ind_A u}_2\to0$ on uniformly thick
+sets $A$. The directional propagation above applies automatically. Fix $0<\delta\le1$.
+For every fixed $W$ sufficiently large in terms of $B,\delta$
+and the thickness parameters, there cannot be, along a subsequence,
+measures $0\le\nu\le\sigma$ of mass at least $\delta$ satisfying
+\begin{equation}\label{eq:line-growth}
+ \nu(B_*((e,a),r))\le C_0 r^{1+\beta}
+ \quad (R^{-1}\le r\le1,\ (e,a)\in\mathbb S^1\times\R)
+\end{equation}
+for any fixed $\beta>0$, $C_0<\infty$.
+\end{thm}
+
+\begin{proof}
+We use $C_{\rm LS}\ge1$ such that
+$\norm F_1\le C_{\rm LS}\norm{\ind_A F}_1$ for Fourier support
+in the ball of radius $20$, by the $L^1$ Logvinenko--Sereda
+inequality. Take
+\[
+ W\ge\max\{1,8 C_{\rm LS}B/\delta\}.
+\]
+We may decrease $\beta$ to at most one. Throughout the proof
+$W$ is fixed and $R$ is sufficiently large compared with $W$.
+
+\paragraph{A test function from the retained mass.}
+Write $\nu=\sum_k\delta_{e_k}\otimes\nu_k$ and
+$F_k(x)=(d\nu_k/d\sigma_k)(x\times e_k/R)$, using representatives
+in $[0,1]$. Let $\rho$ be smooth, supported in $[-2,2]$,
+equal to one on $[-1,1]$, and valued in $[0,1]$. Set
+\[
+ T_k=b_k(\D)\rho((\D^2-R^2)/W),\qquad
+ G_k=T_k v_k,\quad H_k=T_k(F_k v_k),\qquad h=\sum_k H_k .
+\]
+Then $\sum_k G_k=g$, $\norm h_2\le1$, and
+\begin{equation}\label{eq:line-pairing}
+ \langle g,h\rangle=\sum_k\int F_k |v_k|^2\ge\delta .
+\end{equation}
+Indeed $T_k g=v_k$ and the synthesis map $(w_k)\mapsto
+\sum_k T_k w_k$ is contractive from the Hilbert direct sum by
+Cauchy--Schwarz in frequency. Only the test function is pruned.
+
+\paragraph{A finite partition of the directions.}
+Choose $0<q<1/20$, to be fixed independently of $R$.
+Take a finite smooth real square partition $\sum_j m_j^2=1$
+on $\mathbb S^1$ with each support of diameter at most $q$.
+Put
+\[
+ G^{(j)}=\sum_k m_j(e_k)G_k,\quad
+ H^{(j)}=\sum_k m_j(e_k)H_k,\quad
+ Y=\sum_j G^{(j)}\overline{H^{(j)}},\qquad
+ c_{kl}=\sum_j m_j(e_k)m_j(e_l).
+\]
+Both families have summed squared norm at most one, by the
+synthesis bound for each $j$ followed by summation. Also
+$|c_{kl}|\le1$ and $c_{kl}=0$ for $|e_k-e_l|>q$.
+Throughout, $o(1)$ refers to $R\to\infty$ with $q$ fixed.
+Replacing $m_j(e_k)$ by $m_j(\xi/|\xi|)$ in each synthesis
+costs $o(1)$ in the direct sum norm, since the symbols differ
+by $O_q(R^{-1})$ on the support of $b_k$. Thus
+$\int Y=\langle g,h\rangle+o(1)$, and
+\begin{equation}\label{eq:line-hidden}
+ \int_A |Y|\le B/W+o(1).
+\end{equation}
+For the latter assertion the angular partition on $u$ has
+vanishing summed observation and $\norm{g-u}_2\le B/W$.
+
+Take a bandlimited Schwartz function $0\le\psi\le1$ with
+$\psi(0)=1$ and write $\Psi(x)=\psi(x/(MR))$, $M\ge1$.
+There is a constant $C_\psi$ with $1-\Psi^2\le C_\psi |x|/(MR)$.
+We have
+\[
+ \left(\sum_j\norm{(1-\Psi^2)G^{(j)}}_2^2\right)^{1/2}
+ \le B/W+C_\psi B/M+o(1).
+\]
+Indeed extend the angular multipliers to smooth symbols by a
+common cutoff in $|\xi|/R$ supported in $(1/2,2)$, bounded by
+one, and equal to one near $1$. Replacing $g$ by $u$ in these
+multipliers costs at most $B/W$ in the direct sum. Commuting
+$x$ across them costs $O_q(1/R)$ by frequency differentiation,
+and the direct sum norm after applying them to $xu$ is at most
+$BR$. Fix $M$ with $C_\psi B/M\le\delta/8$. We obtain
+\begin{equation}\label{eq:line-visible}
+ \left|\int\Psi^2Y\right|\ge \delta-B/W-\delta/8-o(1).
+\end{equation}
+
+\paragraph{The cost of a pair of directions.}
+Write $\langle t\rangle=(1+t^2)^{1/2}$.
+The kernels of $T_k$ obey, for every integer $P>0$,
+\[
+ |T_k(x)|\le C_{P,W}R^{-1}
+ (1+|x\times e_k|+|x\cdot e_k|/R)^{-P},
+\]
+where $T_k(x)$ here denotes the convolution kernel. In the
+coordinates $\xi=p_k+v e_k^\perp+(w/R)e_k$, the symbols have
+uniformly bounded support and derivatives depending on $W$.
+Indeed $|\xi|^2-R^2=2w+v^2+w^2/R^2$ and the angular deviation
+is $\arctan(v/(R+w/R))$ there. Integration by parts proves
+the bound. Cauchy--Schwarz with the absolute kernel gives
+\[
+ |G_k(x)|^2\le \frac{C_{P,W}}R
+ \int\langle x\times e_k-Ra\rangle^{-P}\,d\sigma_k(a).
+\]
+The same estimate holds for $H_k$ with $\nu_k$, since $F_k^2\le F_k$.
+
+For $10/R<\alpha=|e_k-e_l|\le q$ it follows that
+\begin{equation}\label{eq:line-cross}
+ R^2\norm{\Psi G_k\overline{H_l}}_2^2
+ \le \frac{C_{W,M}}{\alpha}
+ \iint\left\langle\frac{a-b}{\alpha}\right\rangle^{-5}
+       d\sigma_k(a)\,d\nu_l(b).
+\end{equation}
+In fact, put $v=x\times e_k-Ra$, $w=x\times e_l-Rb$.
+Then $|a-b|/\alpha\le |x|/R+(|v|+|w|)/(R\alpha)$.
+The decay of $\Psi$ and the kernel bounds with $P=10$
+absorb the fifth power of the bracket on the right of
+\eqref{eq:line-cross}, leaving integrable decay in $v,w$.
+The Jacobian of this change of variables is
+$|e_k\times e_l|\asymp\alpha$.
+
+\paragraph{Summing the high differences.}
+Let $Y_{\rm hi}$ be the sum of $c_{kl}G_k\overline{H_l}$ with
+$|p_k-p_l|>10$, and $Y_{\rm lo}=Y-Y_{\rm hi}$.
+The Fourier supports of the terms in $\Psi Y_{\rm hi}$ have
+overlap bounded in terms of $W$ only. To check this, each
+frequency in the support of $T_k$ lies within distance $2$ of
+$p_k$ for all sufficiently large $R$. The convolution by
+$\widehat\Psi$ can be absorbed into the first frequency,
+enlarging its shell width by $O_\psi(1)$ and its distance from
+$p_k$ by at most one. A resulting difference $\zeta$ satisfies
+$5\le|\zeta|\le R/2$. Rotate to $\zeta=(d,0)$. Its first
+endpoint $(s,t)$ lies in
+\[
+ s=d/2+O_W(1/d),\qquad s^2+t^2=R^2+O_W(1).
+\]
+Hence $t^2=R^2-d^2/4+O_W(1)$, so the endpoint lies in two
+bounded boxes of size depending only on $W$. The other endpoint
+is determined by subtraction. The $p_k$ have uniform positive
+spacing, proving the overlap assertion.
+
+By Plancherel and \eqref{eq:line-cross}, for each dyadic range
+$r/2<\alpha\le r$ with $r=q2^{-j}$, $j\ge0$, $r>10/R$,
+the sum of $R^2$ times the squared norms of its terms is at most
+\[
+ \frac{C_{W,M}}r\sum_k\int
+ \left[\sum_{n\ge0}2^{-5n}
+       \nu(B_*((e_k,a),4\cdot2^n r))\right]\,d\sigma_k(a)
+ \le C_{W,M,C_0} r^\beta .
+\]
+Here we split $|a-b|$ at $r,2r,4r,\ldots$ and use
+\eqref{eq:line-growth}, extended to radii above one by
+$\nu(\mathbb S^1\times\R)\le1$. Summing over the ranges gives
+\[
+ R^2\norm{\Psi Y_{\rm hi}}_2^2\le C_{W,M,C_0,\beta}q^\beta,
+ \qquad
+ \norm{\Psi^2Y_{\rm hi}}_1
+ \le \norm{\Psi}_2\norm{\Psi Y_{\rm hi}}_2
+ \le C'_{W,M,C_0,\beta}q^{\beta/2}.
+\]
+The constants in these two estimates are independent of $q$.
+
+Finally, $\Psi^2Y_{\rm lo}$ has Fourier support in the ball
+of radius $20$ by the same endpoint bounds. No sign condition is
+needed. Choose $q$ so that the last error is at most
+$\delta/(8C_{\rm LS})$. By \eqref{eq:line-visible},
+$\norm{\Psi^2Y_{\rm lo}}_1\ge5\delta/8-o(1)$.
+By \eqref{eq:line-hidden} and Logvinenko--Sereda this norm is
+at most $\delta/4+o(1)$, a contradiction.
+\end{proof}
+
+\paragraph{A logarithmic refinement.}
+Theorem~\ref{thm:line-packing} holds with $C_0r^{1+\beta}$
+replaced by $C_0r h(r)$ for any fixed nonnegative nondecreasing
+$h$ on $(0,1]$ with $\sum_{j\ge0} h(2^{-j})<\infty$.
+Extend $h$ above one by $\max(1,h(1))$ and increase $C_0$ to
+at least one. The same sum over angles and offsets now bounds
+$R^2\norm{\Psi Y_{\rm hi}}_2^2$ by a fixed multiple of
+\[
+ \sum_{n\ge0}2^{-4n}\sum_{j\ge0}h(4\cdot2^n q2^{-j}).
+\]
+For each $n$ the inner sum tends to zero with $q$ and is bounded
+by $C_h(1+n)$, by shifting the dyadic index. Dominated convergence
+therefore gives the required small error. This includes
+$h(r)=(\log(e/r))^{-p}$ for every $p>1$.
+\section{One-dimensional families of rays}
+The power in \eqref{eq:line-growth} is important. At exponent
+one the preceding argument can charge a constant at each scale.
+Here is a different test at that exponent. For $s=|z|>0$ and
+$e=z/s=e(\theta)$ write
+\[
+ H_z=(2\tau/\pi)^{1/2}e^{-\tau|\D-z|^2},\qquad
+ d\gamma_f(x,z)=|H_z f(x)|^2\,dx\,dz .
+\]
+Use $\tau\ge1$. By Plancherel and Gaussian integration, for unit $f$
+\begin{equation}\label{fr}
+ \iint d\gamma_f=1,\qquad
+ \int\norm{(\D-z)H_z f}_2^2\,dz=1/(2\tau).
+\end{equation}
+
+\begin{thm}\label{graph}
+Fix $0<d\le1$ and take $\tau$ sufficiently large in terms of
+$d,L,\eta$. Let $C\ge1$, $0<\alpha\le1$, and let $m$ be any
+real function on the circle with $\norm m_{C^{1,\alpha}}\le C$.
+If for a unit vector $f$ and some $R\ge1$
+\begin{equation}\label{captureG}
+ \gamma_f\{ |s-R|\le C,\ |x|\le CR,\
+            |x\times e-Rm(\theta)|\le C\}\ge d ,
+\end{equation}
+then $\Obs_T(A,f)\ge c>0$ uniformly in $R,m,f,A$ for the fixed
+parameters. A common translation of the spatial coordinates is allowed.
+\end{thm}
+
+\begin{proof}
+Restrict $e$ to one of eight equal arcs retaining mass at least
+$d/8$. Enlarge the spatial section at each $z$ to the union of
+grid squares of side $L$ meeting it, obtaining a measurable set
+$E$ (closed cells may be used). This increases the two spatial
+tolerances by at most $\sqrt2 L$. Put
+\[
+ N(t,y)=\int\ind_E(y-2tz',z')\,dz'.
+\]
+We prove, with $P_\tau(t)=\tau/(\pi(\tau^2+t^2))$,
+\begin{equation}\label{logoverlap}
+ \sup_{(x,z)\in E}\int P_\tau(t)
+          \log(1+N(t,x+2tz))\,dt\le C_* .
+\end{equation}
+The case $R\le 2C+2$ follows by area. Otherwise frequencies
+with $|\theta'-\theta|\le1/R$ have area $O_C(1)$.
+Group the others by $r/2<|\theta'-\theta|\le r$ for
+$r=1,1/2,\ldots$ with $r\ge1/R$. Denote their contributions
+by $N_r(t)$, along the indicated trajectory. For any competitor
+\[
+ |x\times e(\theta')+2ts\sin(\theta'-\theta)-R m(\theta')|
+ \le C+\sqrt2 L .
+\]
+Thus the permitted time interval for a given competitor has length
+$O_{C,L}(1/(Rr))$. There is area $O_C(Rr)$ at that scale,
+so $\int N_r(t)\,dt=O_{C,L}(1)$. Crucially the intervals all lie in
+\[
+ \left|t-\frac{R m'(\theta)-x\cdot e}{2s}\right|
+ \le C_{C,L}\left(r^\alpha+\frac1{Rr}\right).
+\]
+Indeed expand the two angular functions to first order, use the
+constraint at $\theta$, and divide by $2s\sin(\theta'-\theta)$.
+The error from replacing the sine by its argument is $O_{C,L}(r^2)$
+in the central time since $|x|=O_{C,L}(R)$. By
+$\log(1+b)\le 2\sqrt b$ and Cauchy--Schwarz,
+\[
+ \int P_\tau\log(1+N_r)\le
+ C_{C,L,\tau}\left(r^{\alpha/2}+(Rr)^{-1/2}\right).
+\]
+Both sums are geometric. Subadditivity of $\log(1+b)$ on
+nonnegative sums proves \eqref{logoverlap}.
+
+Set $\omega(x,z)=\int_0^T P_\tau(t)\ind_A(x+2tz)\,dt$,
+$\beta=\int_0^T P_\tau(t)\,dt$. As in \cite{Ang,MW} apply
+logarithmic submean at $-i\tau$ to the multiplier
+$e^{-i\zeta|\D-z|^2}$ in the lower half-plane.
+Its boundary modulus is $|U(t)f(x+2tz)|$. Add the log of
+$Q^{\ind_{[0,T]}(t)\ind_A(x+2tz)}/(1+N(t,x+2tz))$ inside
+the Poisson average, using \eqref{logoverlap} to pay for the
+denominator. Jensen and integration yield, for $Q>1$,
+\[
+ \iint_E Q^{\omega(x,z)}d\gamma_f(x,z)
+ \le C'\big(1+Q\Obs_T(A,f)\big).
+\]
+Indeed after the change to $y=x+2tz$ the integral of the weight
+in $z$ is $N/(1+N)\le1$. Use compact Fourier support first,
+regularizing the logarithm of the squared modulus as before, then
+pass by \eqref{fr} to arbitrary $f$ with $E$ fixed.
+
+On each retained square the average of $\omega$ is at least
+$\eta\beta$. Replace $|H_z f|$ by its cell mean. The joint
+$L^2$ error is at most $C' L/\sqrt\tau$ by Poincar\'e and
+\eqref{fr} after demodulation by $e^{-ix\cdot z}$. As
+$0\le\omega\le\beta$, Cauchy--Schwarz gives
+$\int_E\omega\,d\gamma_f\ge\beta(\eta\gamma_f(E)-C''L/\sqrt\tau)$.
+Here $C''$ is absolute. Take $\tau$ large enough that the error in parentheses is at
+most $\eta d/16$. Jensen now bounds the left side of the preceding
+display below by $(d/8)Q^{\eta\beta/2}$. Fixing a sufficiently
+large $Q$ proves the theorem.
+\end{proof}
+
+\begin{cor}\label{graphcor}
+Let $f,v$ be unit vectors with $|\langle f,v\rangle|\ge\delta>0$
+and suppose for some $R\ge1$
+\[
+ \norm{|x|v}_2\le BR,\quad \norm{(\D^2-R^2)v}_2\le B,\quad
+ \norm{(\J_0-R M(\D))v}_2\le BR,\qquad
+ M(\xi)=|\xi|m(\arg\xi).
+\]
+Here $\J_0=x\times\D$ and $m$ has a fixed $C^{1,\alpha}$ bound,
+$\alpha>0$. Then $f$ satisfies a uniform positive observation
+bound for fixed parameters.
+\end{cor}
+\begin{proof}
+Set $M(0)=0$. This is a Lipschitz function by homogeneity and
+bounded first angular derivative. Fix $\tau$ as in
+Theorem~\ref{graph} for $d=\delta^2/4$. Write $G=H_zv$ and use
+joint $L^2(dx\,dz)$ norms. The norms of $(s-R)G$ and $|x|G/R$
+are bounded in terms of the fixed parameters, by Gaussian moments
+and differentiation in frequency. In the latter calculation the
+term differentiating $\widehat v$ costs $\norm{|x|v}_2$, and
+the term differentiating the Gaussian costs $O_\tau(1)$.
+In addition,
+\[
+ \norm{(x\times z-RM(z))G}_{L^2(dx\,dz)}\le C'R .
+\]
+Indeed expand using $H_z(\J_0-RM(\D))v$. The rotation commutator
+has symbol bounded by $2\tau|\xi||\xi-z|H_z(\xi)$, costing
+$O_\tau(\norm{\D v}_2)=O_{\tau,B}(R)$, and the $M$ difference
+costs $O(R)$ by Lipschitz continuity. For the remaining term
+$x\times(\D-z)G$ differentiate $(\xi-z)H_z(\xi)\widehat v(\xi)$.
+The Gaussian moments give a bound $C_\tau(1+\norm{|x|v}_2)$.
+All differentiations are valid weakly.
+On $s\ge R/2$ divide the resulting bound by $s$ pointwise.
+For sufficiently large $R$, these estimates make the joint norm
+of $G$ outside the region in \eqref{captureG} smaller than
+$\delta/2$ on choosing $C$ sufficiently large.
+For bounded $R$ the two moment estimates alone suffice since
+$|x\times e-Rm|\le |x|+R\norm m_\infty$.
+The full frame inner product is $\langle f,v\rangle$.
+Cauchy--Schwarz therefore gives the claimed capture for $f$.
+\end{proof}
+
+
+\paragraph{Weaker regularity and a limitation.}
+Theorem~\ref{graph} and Corollary~\ref{graphcor} also hold with
+a fixed $C^1$ bound and a nondecreasing common modulus of continuity
+$\omega$ of the derivative satisfying
+\[
+ \sum_{j=1}^\infty \omega(2^{-j})/j<\infty.
+\]
+For $r=2^{-j}$ set $J=\lfloor\log_2 R\rfloor$ and
+$l=\min(j,J-j)$. The same expansion puts the supporting time
+interval within distance
+$\rho_l=C'(\omega(2^{-l})+2^{-l})$ of the same tangent time $t_*$.
+The $2^{-l}$ term handles the trigonometric remainder and
+$1/(Rr)$. Set
+\[
+ F(t)=1+\sup_{0\le l\le J}(l+1)^2\ind_{\{|t-t_*|\le\rho_l\}}.
+\]
+Nestedness and telescoping the increments of $\log(1+(l+1)^2)$
+give $\int P_\tau\log F\le C_\tau\sum_l\rho_l/(l+1)$.
+As each $l$ occurs at most twice and $\int N_r\le C'$,
+$\sum_r\int P_\tau N_r/F\le C''_\tau\sum_l(l+1)^{-2}$.
+Use $\log(1+\sum_r N_r)\le\log F+\sum_r N_r/F$.
+In particular any modulus $O((\log(e/r))^{-p})$, $p>0$, suffices.
+
+For general $C^1$ profiles even the uniform trajectory estimate
+\eqref{logoverlap} can fail on an arc. Near $h=0$ on its positive
+side set
+\[
+ m(h)=\sin h\,(\log\log(e^e/h))^{-1/2}\sin(\log h).
+\]
+Extend by zero on the other side and cut off smoothly away from
+zero. The function and its derivative tend to zero at the join.
+Use the entire set in \eqref{captureG} on a small arc containing
+zero, with a fixed sufficiently large tolerance. At $x=0$,
+$z=Re(0)$, for $|t|\le c(\log\log R)^{-1/2}$ each complete
+logarithmic period in $R^{-1/2}<h<h_0$ gives a root of
+$m(h)=2t\sin h$ by the intermediate value theorem.
+Use alternate periods to separate roots. Bounded derivatives
+allow intervals of length $c'/R$ about each root with
+$R|m(h)-2t\sin h|\le1$. All radii $s'\in[R,R+1]$ then
+contribute since $|2tz-2tz'|\le CR$ and
+$(2tz-2tz')\times e(h)=2tR\sin h$. Each interval costs
+a fixed positive frequency area, so $N\gtrsim\log R$ on the
+indicated time interval. Its Poisson logarithmic integral grows
+at least as $\sqrt{\log\log R}$. This concerns a supremum over
+trajectories and does not give a wave with small observation.
+
+\begin{cor}[A packing test]\label{packing}
+Let $\tau$ be as in Theorem~\ref{graph}. For a unit state let
+$\gamma_f$ give mass at least $d$ to the union over a finite list
+of $(e_i,b_i)\in\mathbb S^1\times\R$ of
+\[
+ |x|\le CR,\qquad |z-Re_i|\le C,\qquad |x\times e_i-b_i|\le C .
+\]
+Suppose every ball of radius $D\ge1$ in the coordinates $(Re_i,b_i)$
+contains at most $C D/\log^p(e+D)$ labels, for fixed $p>1$.
+Then there is a uniform positive observation bound. In particular
+the packing bound $C D^s$ suffices for any fixed $0\le s<1$.
+\end{cor}
+\begin{proof}
+Restrict the labels to an arc of length $\pi/4$ retaining at least
+$d/8$ of frame mass and enlarge spatial sections to grid squares as
+before. It suffices to prove \eqref{logoverlap}. Fix a retained
+point $(x,z)$ and one corresponding label $i$. For $|t|\le H$,
+$H\ge1$, any contributing competitor $j$ satisfies
+\[
+ |(x+2tz)\times e_j-b_j|\le C'(1+H),\qquad
+ |b_i-b_j|\le C''H(1+R|e_i-e_j|).
+\]
+Indeed the competing vector $z'$ is within $C$ of $Re_j$.
+Group by dyadic $D$ with $D\le R|e_i-e_j|<2D$ above a large
+constant depending on $C$. The number of labels in the group is
+at most $C''' HD/\log^p(e+D)$. For each, $|z\times e_j|\gtrsim D$
+by the arc restriction, so the first inequality allows time of
+length at most $C'''H/D$. Each competitor has bounded frequency
+area. The remaining group of bounded directional distances
+has $O(H)$ labels and costs $O(H^2)$ in the time integral.
+Summing gives
+\[
+ \int_{-H}^H N(t,x+2tz)\,dt\le C_p' H^2 .
+\]
+On $H/2<|t|\le H$ use Jensen for the logarithm and
+$P_\tau(t)\le C_\tau/H^2$, giving cost $O_\tau(\log(2+H)/H)$.
+Sum over dyadic $H\ge2$ and handle $[-1,1]$ directly.
+\end{proof}
+\section{Two diffuse examples}\label{examples}
+Take integer $R\to\infty$ and a smooth radial factor
+$A(|\xi|^2-R^2)$ supported in one unit energy interval
+$[R^2,R^2+1)$, normalized in $L^2$. Multiplying it by either
+of the following angular functions preserves the norm. Both
+examples have $\norm{|x|f}_2=O(R)$ by frequency differentiation.
+
+\paragraph{A wave spread inside the directions.}
+Set $F_R(\theta)=\exp(iR P(R\theta))$, where $P(t)=t^2/2$
+on $[-\pi,\pi]$ and is extended periodically. The phase is
+continuous across the seams. Each $b_k F_R$ has angular Fourier
+coefficients bounded by $C R^{-3/2}$ uniformly in the index.
+Indeed change variables to $t=R\theta$ and on each of the boundedly
+many smooth pieces use the second-derivative van der Corput estimate
+with curvature $R$ and a cutoff of bounded variation.
+The change of variables contributes $R^{-1}$. Hence
+$d_{ka}\le C/R^2$ while $\mu_k=1/N$ by rotation of the partition.
+All blocks are light for a sufficiently large fixed $H$.
+
+\paragraph{A wave near a graph.}
+Set $F_R(\theta)=\exp(iR^2\cos(2\theta))$. Corollary~\ref{graphcor}
+applies with $v=f$ and $m=-2\sin(2\theta)$, since
+$R||\xi|-R|\le1$ on the shell. In contrast
+$\light_{R,H}(f)\to0$ for every fixed $H$. Indeed
+$\norm{(\J_0-R^2m(\theta_k))b_k f}_2^2\le C R^2\mu_k$
+by the derivative and support bounds. The fraction outside distance
+$DR$ of this center is at most $C/D^2$, while at most $2D+3$
+blocks intersect the interval and their light fraction is at most
+$(2D+3)H/R$. First send $R$ to infinity, then $D$ to infinity.
+
+\paragraph{Changing the origin does not recover a single band.}
+In both examples any interval of angular indices of length $O(R)$
+has mass $o(1)$ uniformly over its location and the spatial origin.
+Let the origin vary as $c_R$ and put $D_R=\max(R^2,R|c_R|)$.
+Pass to a subsequence along which
+$R^2/D_R\to b$ and $Rc_R/D_R\to v$, so $\max(b,|v|)=1$.
+Changing origin multiplies the Fourier transform by
+$\exp(i s c_R\cdot e(\theta))$ in one choice of convention.
+The distribution of the angular index divided by $D_R$ converges
+weakly, respectively, to the law of
+\[
+ b\,U+v\cdot e^\perp(\Theta),\qquad
+ -2b\sin(2\Theta)+v\cdot e^\perp(\Theta),
+\]
+where $U,\Theta$ are independent and uniform on $[-\pi,\pi]$.
+Indeed the characteristic function at $t$ is the angular translation
+correlation at displacement $t/D_R$, integrated over the radial
+probability law. Taylor expansion of the phase has error
+$O_t((R^3+R|c_R|)/D_R^2)=o(1)$ off seams, and the arcs crossing a
+seam have total length $O_t(R/D_R)$. The radial factor $s/R$
+tends uniformly to one. In the first example the joint angular
+averages of $\theta$ and $R\theta$ modulo $2\pi$ converge to
+product measure by subdivision into $R$ periods, also for bounded
+functions continuous except on the seams. This proves the two limits
+by the continuity theorem for characteristic functions.
+Both laws have no atoms, by conditioning for the first when $b>0$
+and by nonconstancy of the trigonometric polynomials otherwise.
+Weak convergence to a nonatomic probability forces the maximal
+mass in intervals of vanishing length to tend to zero, by tightness
+and a convergent subsequence of centers. Hence neither example
+is covered by the single-band mass theorem of \cite{Ang}.
+
+\paragraph{A finite test of the remaining gap.}
+Put $R=4^n$ and let $C_n$ consist of the $2^n$ numbers with
+$n$ base-four digits after the radix point, all zero or three.
+Give each of the $R$ labels
+\[
+ (e(\theta),a),\qquad \theta\in C_n/2,\quad a\in C_n
+\]
+mass $1/R$. For $R^{-1}\le r\le1$ a radius-$r$ ball centered
+at a label has mass comparable to $r$. Indeed at generation $j$
+with $4^{-j}\asymp r$ each product square has mass $4^{-j}$,
+a ball meets boundedly many such squares, and a square a fixed
+number of generations deeper around the center fits in the ball
+(or the label alone suffices). The angle map on this arc is
+bi-Lipschitz. In particular any submeasure with ball bound $Crh(r)$,
+$h(r)\to0$, has total mass at most $Ch(1/R)$ by counting the
+smallest balls. A subfamily satisfying the packing corollary in
+scaled coordinates has mass $O(1/\log^p R)$ by taking $D=3R$.
+Any fixed number of graphs $a=m(\theta)$ with tolerance $C/R$ covers
+mass $O_C(R^{-1/2})$ per graph, since each direction has $\sqrt R$
+separated offsets. This example only distinguishes the geometric
+hypotheses on the same discrete labels. We have not constructed
+an invisible state, or shown that the labels model all the
+decompositions of a single wave.
+
+\section{Scope and prior work}
+Kovrijkine's sampling estimate \cite{Kov} is applied to a product
+after summation. The planar separation of nonzero frequency
+differences is related to the fourth-moment mechanism of Zygmund
+\cite{Z} and the bounded-difference setting of Nazarov \cite{Naz}.
+The latter setting does not hold for a full Euclidean shell.
+Cap selection, affine propagation and moving Gaussian windows
+have precedents in \cite{CS,Cyl,MW,Lin,Ang}. The issues addressed
+here are the conditional angular selection with an unrestricted
+remainder, the mixed variance on the continuum shell and
+logarithmic overlap for a curved family of rays.
+The incidence calculation uses the elementary planar intersection
+Jacobian. For weighted extension estimates with other hypotheses
+see \cite{CIW}. Green and Kleinhenz \cite{GK} use geometric control,
+and Le Balc'h and Yu \cite{LY} use shrinking spatial scales.
+Here all detectors have a fixed coverage scale, and additional
+assumptions concern the state.
+
+The estimates leave a gap. In \eqref{eq:line-growth} a bound by
+$C_0r$ alone gives a constant at each dyadic scale in the proof,
+with no summable decay. The approximation of each ray family by
+a common first-order expansion in Theorem~\ref{graph} need not
+be available for such measures. Moreover the failure of the
+power bound does not imply any uniform dimension or regularity.
+We have neither a general lower bound nor an invisible sequence.
+
+\paragraph{Provenance.}
+ChatGPT generated this working manuscript and performed internal
+AI checks under the contributor's direction. No human verification,
+formal certification, external peer review or claim of priority is intended.
+
+\begin{thebibliography}{99}\small
+\bibitem{Kov} O. Kovrijkine, Some results related to the
+Logvinenko--Sereda theorem, \href{https://doi.org/10.1090/S0002-9939-01-05926-3}{Proc. Amer. Math. Soc. 129 (2001), 3037--3047}.
+\href{https://arxiv.org/abs/math/0012186}{Preprint}.
+\bibitem{Ang} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/angular.pdf}{Angular momentum windows for observation on the plane}, working manuscript (2026).
+\bibitem{CS} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/convex-spectra.pdf}{Uniform observation of Fourier sums in convex position}, working manuscript (2026).
+\bibitem{Lin} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/linear-deletions.pdf}{Schr\"odinger observation after deletions of linear volume growth}, working manuscript (2026).
+\bibitem{Cyl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.pdf}{Observation of planar Schr\"odinger waves from unions of singly periodic sets}, working manuscript (2026).
+\bibitem{MW} C. D. Long, Moving windows and intermittent observation of
+the free Schr\"odinger equation, \href{https://hexagonmath.org/2612.07742v1}{Hexagon 2612.07742v1} (2026).
+\bibitem{Naz} F. L. Nazarov, Local estimates for exponential
+polynomials and their applications to inequalities of the uncertainty
+principle type, \href{https://www.mathnet.ru/eng/aa397}{Algebra i
+Analiz 5 (1993), no.~4, 3--66}, English translation, St. Petersburg
+Math. J. 5 (1994), 663--717.
+\bibitem{Z} A. Zygmund, On Fourier coefficients and transforms of
+functions of two variables, \href{https://doi.org/10.4064/sm-50-2-189-201}{Studia Math. 50 (1974), 189--201}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of
+Schr\"odinger equations in Euclidean space,
+\href{https://arxiv.org/abs/2604.11695}{arXiv:2604.11695}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty principles
+for decaying densities to the observability of the Schr\"odinger equation,
+\href{https://doi.org/10.1007/s00041-026-10286-8}{J. Fourier Anal. Appl. 32 (2026), 79}. \href{https://arxiv.org/abs/2602.18371}{arXiv:2602.18371}.
+\bibitem{CIW} A. Carbery, M. Iliopoulou and H. Wang,
+Some sharp inequalities of Mizohata--Takeuchi-type,
+\href{https://doi.org/10.4171/RMI/1463}{Rev. Mat. Iberoam. 40 (2024), 1387--1418}.
+\end{thebibliography}
+\end{document}
