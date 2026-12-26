@@ -1,0 +1,1297 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Planar observation at the scale of ray intersections},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Planar observation at the scale of ray intersections}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planar wave on a thin spectral shell we form the sum $D$
+of local directional energy densities. We prove a collective
+interference estimate by stopping a randomly shifted angular tree
+according to the local mass at each node. The squared error is
+linear in the stopping threshold with no logarithmic factor.
+For a unit wave, a positive fraction of its energy on unit cells of
+total area $O(1/\int D^2)$ suffices for uniform observation from
+every thick set. A directional version gives separate tests for observation and small deletions. We treat critical four-corner arrays with independent packet phases.
+The spatial concentration hypothesis remains a restriction in the
+general thickness problem.
+\end{abstract}
+
+\section{Statement}
+Use the unitary Fourier transform with phase $-ix\cdot\xi$ and
+write $\D=-i\nabla$. A measurable set $A\subset\R^2$ is thick with
+parameters $L,\eta$ if every axis-parallel square of side $L$
+contains at least $\eta L^2$ of its area in $A$. All estimates
+below are uniform for fixed $L>0$, $0<\eta\le1$.
+Take $\norm u_2=1$ with Fourier support in
+\begin{equation}\label{sector}
+ \{\,\xi:\ \big||\xi|^2-R^2\big|\le W,\quad
+       \xi_x>0,\quad |\xi_y|\le R/4\,\},
+ \qquad W\ge1,\qquad R\ge 10(W+1).
+\end{equation}
+A finite number of rotated charts cover the shell. One can
+work in each chart since on larger squares thickness persists
+after a rotation, with adjusted parameters. Passing to a chart
+in a contradiction argument is discussed below.
+
+Fix a nonnegative smooth $\psi$ supported in $(-1,1)$ with
+$\sum_{k\in\Z}\psi(v-k)=1$. Write
+\[
+ u_k=\psi(\D_y-k)u,\quad e_k=(\sqrt{1-(k/R)^2},k/R),\quad p_k=Re_k,
+ \qquad u_I=\sum_{k\in I}u_k .
+\]
+Use only indices $|k|\le R/4+1$, setting all other pieces to zero.
+With $x\times e=x_1e_2-x_2e_1$, set
+\begin{align*}
+ w_k(x)&=R^{-1}(1+|x\times e_k|^2+|x\cdot e_k|^2/R^2)^{-10},\\
+ D_k&=w_k*|u_k|^2,\qquad D_I=\sum_{k\in I}D_k,\qquad
+ D=\sum_k D_k,\qquad M=\int_{\R^2}D^2 .
+\end{align*}
+The scale $M$ measures intersections of the directional pieces.
+We have $\int D\asymp1$. The wave and its density are unrelated
+to the choice of detector.
+
+\begin{thm}\label{main}
+For fixed $W,C>0$ with $W\ge1$ and $0<\delta\le1$, suppose
+some union $E$ of unit lattice squares has
+\[
+ |E|\le C/M,\qquad \int_E|u|^2\ge\delta.
+\]
+Then $\int_A|u|^2\ge c(W,C,\delta,L,\eta,\psi)>0$.
+\end{thm}
+
+On a sequence violating observation, for every
+fixed $C$ the most energetic $\lfloor C/M\rfloor$ cells together
+carry vanishing mass. No separation or regularity of the active
+directions is required.
+
+The argument has two parts. If observation vanishes, it still
+vanishes for a positive sum $Y$ of squared partial waves chosen
+using the local densities. On the other hand, for $t=qM$,
+$0<q<1$, the difference between $Y$ and the fixed-bandwidth
+part $U$ defined in Section~3 is the sum of a term of squared
+$L^2$ norm $O_W(t)$ and a term tending to zero in $L^1$
+for fixed $q$. This is the collective estimate \eqref{variance}.
+The area bound then lets us sample $U$ at a cost independent
+of frequency. Section~\ref{adaptive} gives another test, which
+allows the density scale to vary between rays.
+\paragraph{Local estimates.}
+We have $\sum_k\norm{u_k}_2^2\le1$, $\int D\le C$, and
+\begin{equation}\label{var-reproduce}
+ |u_k|^2\le C_W D_k .
+\end{equation}
+Indeed each frequency support lies in a rectangle about $Re_k$
+with widths $O_W(1/R)$ along $e_k$ and $O(1)$ across it.
+Reproduce with a smooth cutoff on a slightly larger rectangle
+and use Cauchy--Schwarz with its absolute convolution kernel,
+which is bounded by $C_Ww_k$ and has bounded integral.
+
+The kernel gives
+\begin{equation}\label{mod}
+ D_k(x+y)\le C(1+|y\times e_k|+|y\cdot e_k|/R)^{20}D_k(x).
+\end{equation}
+Derivatives of orders $a$ transverse and $b$ longitudinal are
+bounded by $C_{a,b}R^{-b}D_k$.
+
+Call $w$ moderate if $w(x+y)\le C(1+|y|)^Cw(x)$ with uniform
+constants. For any such nonnegative weight and pieces $v_l$
+with vertical frequencies in $[l-1,l+1]$,
+\begin{equation}\label{bessel}
+ \int w\left|\sum_l v_l\right|^2\le C'\sum_l\int w|v_l|^2.
+\end{equation}
+Multiply by a translate of a fixed bandlimited Schwartz function
+of modulus at least one on the unit square. Use bounded overlap
+in the vertical frequency and Plancherel, then sum over lattice
+translates weighted at their centers, using rapid decay.
+The same local estimate with \eqref{mod} and \eqref{var-reproduce}
+gives, for unit squares $Q$,
+\begin{equation}\label{cube}
+ \int_Q |u|^2\le C_W\inf_Q D,\qquad \int D|u|^2\le C_W M.
+\end{equation}
+For moderate bounded $w$, $p=1,2$, and $f\in L^p$ supported
+in frequency in a ball of fixed radius with arbitrary center,
+\begin{equation}\label{wls}
+ \int w|f|^p\le C'\int_A w|f|^p .
+\end{equation}
+Apply the Logvinenko--Sereda inequality \cite[Theorem 3]{Kov}
+to $f$ times the translated Schwartz function after demodulation,
+then integrate the translation against $w$. The convolution with
+the $p$th power of its modulus is comparable to $w$.
+
+\section{Weighted propagation along affine flows}
+
+We work along a sequence, suppressing the sequence index. The family
+$(v_i)$ may change at each step and its cardinality need not be bounded.
+Each $v_i\in L^2(\R^2)$ has compact Fourier support, and
+\[
+ L_i(\xi)=c_i+V_i\cdot\xi\ge0\quad\text{on }\supp\widehat v_i .
+\]
+Let $w_i$ be nonnegative measurable weights, individually bounded,
+such that for a common $C\ge1$
+\begin{equation}\label{orbitweight}
+ w_i(x+tV_i)\le C(1+|t|)^C w_i(x)\qquad(t\in\R).
+\end{equation}
+We use Borel representatives. Write
+\[
+ \|v\|_{w,E}^2=\sum_i\int_E w_i(x)|v_i(x)|^2\,dx,\qquad
+ \|v\|_w=\|v\|_{w,\R^2}.
+\]
+Call a family invisible if $\|v\|_w=O(1)$ and
+$\|v\|_{w,A}=o(1)$, with the measurable set $A$ allowed to vary.
+All arguments permit extra passive variables integrated against a
+positive measure. Write $U_{i,r}=e^{-rL_i(\D)}v_i$ and
+$U_r=(U_{i,r})_i$.
+
+\begin{lem}[Weighted affine propagation]\label{weighted}
+If $v$ is invisible, then so is $U_r$ for each fixed $r>0$.
+Moreover $\|U_r\|_w\le C_b\|v\|_w$ uniformly for $0<r\le b<\infty$.
+Invisibility passes to $(f_i(L_i(\D))v_i)_i$ when the $f_i$ range
+over a fixed family of smooth functions supported in a common compact
+interval with uniform derivative bounds of every order. The same is
+true for products of a bounded number of such multipliers, allowing
+different affine functions satisfying the hypotheses at each step.
+\end{lem}
+
+\begin{proof}
+Choose an integer $N$ with $2N>C+1$. For each $i,x$ use the
+holomorphic function on the upper half-plane
+\[
+ F_{i,x}(z)=(1-iz)^{-N}\big(e^{izL_i(\D)}v_i\big)(x).
+\]
+The Fourier integral is bounded there for each $i$ by compact
+support and nonnegativity. In particular
+\begin{equation}\label{orbittrace}
+ F_{i,x}(t+ir)=(1+r-it)^{-N}e^{itc_i}
+                 U_{i,r}(x+tV_i),\qquad r\ge0,
+\end{equation}
+where $U_{i,0}=v_i$. These are analytic extensions of $L^2(dt)$
+boundary values with nonnegative frequencies. Indeed
+$(1-iz)^{-N}$ is the integral of $e^{izs}$ against
+$s^{N-1}e^{-s}\,ds/(N-1)!$ on $s>0$. Convolution with the finite
+spectral measure of the other factor gives the assertion, with
+height $r$ acting by the multiplier $e^{-r\xi}$ on the line.
+
+Give $(i,x,t)$ the measure $d\mathfrak m$ obtained by summing
+$w_i(x)\,dx\,dt$ in $i$, and put
+$\widetilde E=\{(i,x,t):x+tV_i\in E\}$. For $0\le r\le b$,
+writing $F_r(i,x,t)=F_{i,x}(t+ir)$, we have
+\begin{equation}\label{orbitnorm}
+ c_b\|U_r\|_{w,E}^2
+ \le\int_{\widetilde E\cap\{|t|\le1\}} |F_r|^2\,d\mathfrak m
+ \le\int_{\widetilde E}|F_r|^2\,d\mathfrak m
+ \le C_b\|U_r\|_{w,E}^2 .
+\end{equation}
+In fact, after $y=x+tV_i$ the weight becomes $w_i(y-tV_i)$.
+Use \eqref{orbitweight} in both directions for $|t|\le1$ and
+integrate $C(1+|t|)^C(1+t^2)^{-N}$ for the upper bound.
+The height multipliers are contractions on $L^2(dt)$, which proves
+the stated uniform norm bound.
+
+For completeness, fix $r>0$ and set $P_r(t)=r/(\pi(r^2+t^2))$,
+$\theta=P_r*_{t}\ind_{\widetilde A}$. The logarithmic submean
+inequality and Jensen's inequality on each line give
+\[
+ Q^\theta |F_r|^2\le
+ P_r*_{t}\big(Q^{\ind_{\widetilde A}}|F_0|^2\big),\qquad Q>1 .
+\]
+One may first add a positive constant inside the logarithm of
+the squared modulus and then let it decrease to zero.
+On $\widetilde A\cap\{\theta\ge d\}$ the integral of $|F_r|^2$
+is at most
+$Q^{-d}(\|F_0\|_{L^2(d\mathfrak m)}^2+
+ Q\|\ind_{\widetilde A}F_0\|_{L^2(d\mathfrak m)}^2)$.
+On $S=\widetilde A\cap\{\theta<d\}$ use the bound with $Q=1$.
+Every interval of length $r$ on a line contains at most $2\pi rd$
+of $S$, by evaluating $\theta$ at a point of $S$ in that interval
+when one exists. Summing the Poisson tails gives
+$P_r*_{t}\ind_S\le C' d$. Thus the cost on $S$ is at most
+$C'd\|F_0\|_{L^2(d\mathfrak m)}^2$. By \eqref{orbitnorm}, taking
+the sequence limit, then $Q\to\infty$ and $d\downarrow0$ proves
+invisibility at height $r$.
+
+To justify smooth functional calculus in these weights, take an
+integer $m>1+C/2$. For $f$ in the stated family, the functions
+$g(y)=f(-\log y)/y$ on $0<y\le e$, extended by zero near $0$,
+are precompact in $C^m([0,e])$. For any $\epsilon>0$ approximate
+them there to within $\epsilon$ by members of a fixed finite list
+of polynomials $p$. This follows by approximating the highest
+derivative uniformly and integrating, followed by a finite cover.
+On $s\ge0$ the error $f(s)-e^{-s}p(e^{-s})$ agrees with the
+Schwartz function
+\[
+ E_p(s)=\chi_0(s)e^{-s}\big(g(e^{-s})-p(e^{-s})\big),
+\]
+defined to be zero for $s\le-1$, with a smooth cutoff $\chi_0$
+zero there and one on $[0,\infty)$. Its derivatives through order
+$m$ have $L^1$ norms $O_m(\epsilon)$ by the chain rule. Hence
+$|\widehat E_p(t)|\le C_m\epsilon(1+|t|)^{-m}$. Fourier inversion
+and \eqref{orbitweight} bound the corresponding multiplier error
+in the weighted norm by
+\[
+ C_m'\epsilon\int_\R (1+|t|)^{-m+C/2}\,dt\,\|v\|_w ,
+\]
+since $e^{itL_i(\D)}$ is a translation times a phase.
+The polynomial approximants use finitely many positive integer
+heights with uniformly bounded coefficients for each fixed
+$\epsilon$. Taking the sequence limit and then letting
+$\epsilon\downarrow0$ proves the claim. The uniform norm bound
+for the smooth multipliers follows already by fixing $\epsilon=1$.
+Iteration is valid because no multiplier enlarges Fourier support.
+\end{proof}
+
+\begin{lem}[Weighted simultaneous dyadic propagation]\label{maxsq}
+Under the same hypotheses, if $v$ is invisible, then
+\[
+ \sum_{d=1,2,4,\ldots}\|U_{1/d^2}-U_{4/d^2}\|_{w,A}^2=o(1),
+ \qquad
+ \sum_{d=1,2,4,\ldots}\|U_{1/d^2}-U_{4/d^2}\|_w^2
+       \le C'\|v\|_w^2 .
+\]
+\end{lem}
+
+\begin{proof}
+Use the preceding analytic extensions, with $(i,x)$ passive.
+The simultaneous dyadic propagation lemma of \cite{Cyl} on the
+line gives
+\[
+ \sum_{j\in\Z}\int_{\widetilde A}|F_{2^j}-F_{2^{j+1}}|^2
+                \,d\mathfrak m=o(1).
+\]
+Indeed its bound for $0<\epsilon<1$, $Q>1$ is
+\[
+ C'\epsilon\|F_0\|_{L^2(d\mathfrak m)}^2+
+ C'Q^{-\epsilon}\big(\|F_0\|_{L^2(d\mathfrak m)}^2+
+ Q^2\|\ind_{\widetilde A}F_0\|_{L^2(d\mathfrak m)}^2\big).
+\]
+Use \eqref{orbitnorm} and take the limits in the order above.
+Without the restriction, the sum is bounded by
+$\|F_0\|_{L^2(d\mathfrak m)}^2$ by Plancherel, since the nonnegative
+differences of the exponentials telescope and their sum is at
+most one. Each difference between heights $r=4^{-k}$ and $4r$,
+$k\ge0$, uses two adjacent dyadic differences.
+
+For $|t|\le1$ and these $r$, both reciprocals of the cutoff
+factors in \eqref{orbittrace} are bounded, and the factors differ
+by at most $C_N r$. Subtracting \eqref{orbittrace} at the two
+heights and integrating on $\widetilde E\cap\{|t|\le1\}$ gives
+\[
+ \|U_r-U_{4r}\|_{w,E}^2
+ \le C'\int_{\widetilde E}|F_r-F_{4r}|^2\,d\mathfrak m
+       +C'r^2\|U_{4r}\|_{w,E}^2 .
+\]
+Here the lower comparison for the translated difference follows
+by the same change of variables as in \eqref{orbitnorm}.
+For $E=A$ the final terms have vanishing sum by
+Lemma~\ref{weighted} and dominated convergence, using
+$\sum_{k\ge0}4^{-2k}<\infty$. For $E=\R^2$ their sum is bounded
+by $C'\|v\|_w^2$ by the uniform height estimate. This proves both
+claims.
+\end{proof}
+
+\section{Observation of the stopped sum}
+
+Suppose Theorem~\ref{main} fails along a sequence with
+$\int_A|u|^2=o(1)$. By \cite{Kov} we may take $R\to\infty$.
+Choose $H\to\infty$ slowly enough that $H\int_A|u|^2=o(1)$,
+and set
+\[
+ A_* = A\cap\{D\le HM\},\qquad t=qM,\qquad 0<q<1.
+\]
+All limits are first for fixed $q$. We use the preceding lemmas
+with observation set $A_*$, which need not be thick, and
+index $k$ with weights $D_k/M$. The family consisting of a copy
+of $u$ at each $k$ is invisible by \eqref{cube} and the choice of $H$.
+
+\paragraph{Nearby indices.}
+On the shell the affine function
+\[
+ L_k(\xi)=2R^2+W-2p_k\cdot\xi
+         =|\xi-p_k|^2+R^2+W-|\xi|^2
+\]
+is nonnegative. On \eqref{sector} it is at most
+$C_W(1+|\xi_y-k|^2)$, by the bounded derivative of the horizontal
+graph. Its velocity $-2p_k$ satisfies \eqref{orbitweight} by
+\eqref{mod}. For fixed integer $j$, first apply a smooth cutoff
+of $L_k$, equal to one wherever $|\xi_y-k-j|\le1$ on the chart.
+Then $\xi_y-k$ is bounded on the remaining support.
+Add a fixed constant to make it nonnegative there and apply
+the multiplier $\psi(\xi_y-k-j)$ using Lemma~\ref{weighted} again.
+Thus $\sum_k\int_{A_*} D_k|u_{k+j}|^2=o(M)$. It follows for
+each fixed $C$ that
+\begin{equation}\label{var-local}
+ \sum_k\sum_{|j-k|\le C}\int\min(1,D_k/t)|u_j|^2=o(1).
+\end{equation}
+Indeed \eqref{wls} applies to each piece with the indicated
+moderate weight. On $A_*$ use the preceding bound divided by $t$,
+and on $A\setminus A_*$ use \eqref{var-reproduce} and
+$\int_{D>HM}D\le1/H$ after summation.
+
+\paragraph{The random tree.}
+Take a power of two $4R\le P\le8R$. Shift the nested dyadic
+partitions of $\Z$ of sizes $1,2,\ldots,P$ by the same integer
+chosen uniformly from $0,\ldots,P-1$. If two top intervals meet
+the active range, join them into a root of size $2P$.
+Let $I(k,l)$ denote the least common ancestor and let $\mathbb E$
+average over the shifts. Fix a smooth nonincreasing $F$ equal to
+one on $[0,1]$ and zero on $[2,\infty)$. Put
+\[
+ Y=\sum_k|u_k|^2+
+ \sum_{k\ne l}\mathbb E\big[F(D_{I(k,l)}/t)\big]u_k\overline{u_l},
+ \qquad
+ U=\sum_{|k-l|\le10}u_k\overline{u_l}.
+\]
+
+Let $J_d(k)$ be the sibling of the size-$d$ interval containing $k$,
+empty if there is no sibling. Here $d$ ranges over powers of two
+from $1$ to $P$. For $d=P$ use the adjacent interval across the
+unique top boundary in the active range, if any. We claim
+\begin{equation}\label{sibling}
+ \mathbb E\sum_k\sum_d\int_{A_*}D_k|u_{J_d(k)}|^2=o(M).
+\end{equation}
+Bounded $d$ follow from the nearby-index estimate. For larger
+$d$, fix $0<\epsilon<1/20$ and take $d\ge 100/\epsilon$.
+Replace the symbol $\sum_{l\in J_d(k)}\psi(\xi_y-l)$ by
+$\rho_{k,d}((\xi_y-k)/d)$ as follows. Enlarge the integer
+interval to its union of unit cells centered at its indices,
+map it by $y\mapsto(y-k)/d$, and smooth its indicator with a
+nonnegative smooth mollifier of integral one supported in
+$[-\epsilon,\epsilon]$. Multiply by a smooth cutoff vanishing
+on $|v|\le\epsilon$ and one on $|v|\ge2\epsilon$.
+Use zero for an empty interval. The functions are supported in
+$\epsilon\le|v|\le 4$, with all derivative bounds uniform for
+fixed $\epsilon$.
+
+For the replacement use Lemma~\ref{maxsq} with $L_k$ on the
+original copies of $u$. The resulting family, now indexed also
+by $d$ and the passive random shift, has multiplier
+$e^{-s}-e^{-4s}$ where $s=L_k/d^2$, and is invisible.
+Where $\rho_{k,d}$ contributes on the chart,
+$\epsilon^2\le s\le C_W$. Multiply by a smooth compactly supported
+function of $s$ agreeing there with $(e^{-s}-e^{-4s})^{-1}$,
+supported away from zero. Then $(\xi_y-k)/d$ is bounded, so
+after the same constant-shift device we may apply $\rho_{k,d}$.
+Both steps use Lemma~\ref{weighted}, since the two velocities
+are $-2p_k/d^2$ and $(0,1/d)$, respectively. This proves
+\eqref{sibling} for the replacements.
+
+\paragraph{Error from smoothing.}
+Apply the difference of the two symbols to each $u_l$.
+On $|\xi_y-l|\le1$ the difference vanishes unless
+$|l-k|\le 4d$ and one of the following happens.
+\begin{itemize}
+\item $l$ lies within $2\epsilon d+3$ of an endpoint of the
+sibling.
+\item $l$ belongs to the sibling and $|l-k|\le 2\epsilon d+3$.
+\end{itemize}
+In the first case the probability is $O(\epsilon+1/d)$
+by uniform boundary residues modulo $d$. In the second, separation
+at size $d$ has probability at most $|l-k|/d$.
+For $d>4(|l-k|+2)/\epsilon$ the replacement is zero on this
+frequency interval. The original can contribute only if some
+index within two of $l$ is separated from $k$, with probability
+$O((|l-k|+2)/d)$. The sum of these probabilities in this last
+range is $O(\epsilon)$. The remaining relevant range contains
+$O(\log(2/\epsilon))$ dyadic levels, each costing $O(\epsilon)$.
+
+
+The difference acting on $u_l$ has $L^2(D_k\,dx)$ operator norm
+bounded independently of $\epsilon$ on that band. Insert a fixed
+smooth frequency cutoff translated to $l$ in the vertical
+coordinate. All derivatives of the resulting symbol in $\xi_y$
+are bounded uniformly because $\epsilon d\ge100$, so the
+one-dimensional kernel decays rapidly and \eqref{mod} applies.
+Use \eqref{bessel} for the sum in $l$ and then the probability
+bounds. The total squared error with weights $D_k$ on the
+whole plane is at most
+\[
+ C\epsilon\log(2/\epsilon)\sum_{k,l}\int D_k|u_l|^2
+ \le C_W\epsilon\log(2/\epsilon)M .
+\]
+Taking the sequence limit before $\epsilon\downarrow0$ proves
+\eqref{sibling}.
+
+\paragraph{Positivity.}
+Set $h_I=F(D_I/t)$ and use zero for the parent of the root.
+Expanding the squares and telescoping up the common ancestors gives
+\[
+ Y=\mathbb E\left[\sum_I(h_I-h_{\mathrm{parent}(I)})|u_I|^2+
+       \sum_k(1-h_{\{k\}})|u_k|^2\right]\ge0.
+\]
+For nonroot $I$ the coefficient is at most $C D_{I'}/t$
+where $I'$ is the sibling of $I$. Sum first in $k\in I'$ and
+use \eqref{sibling}. For the leaves use \eqref{var-local} and
+for the root use the original assumption. Thus
+\begin{equation}\label{smallY}
+ \int_{A_*}Y=o(1).
+\end{equation}
+\section{A bound for the high differences}
+
+We prove the decomposition
+\begin{equation}\label{variance}
+ Y=U+V+\mathcal E,\qquad
+ \norm V_2^2\le C_W t,\qquad \norm{\mathcal E}_1=o(1).
+\end{equation}
+The bound for $V$ is independent of $q$. The limit in the error
+is for fixed $q$.
+
+\paragraph{The shift and the near terms.}
+For dyadic $m\le|k-l|<2m$ and $s=|I(k,l)|$ one has $s\ge m$ and
+\begin{equation}\label{var-prob}
+ \mathbb P\{|I(k,l)|=s\}\le 4m/s .
+\end{equation}
+Indeed the points must be separated at size $s/2$, whose boundary
+residues are uniform, including when $s=2P$.
+For $0<|k-l|\le10$ the cost in $L^1$ of replacing the coefficient
+by one tends to zero. For bounded $s$ this follows from
+\[
+ 1-F(D_I/t)\le\min(1,D_I/t)
+ \le\sum_{j\in I}\min(1,D_j/t),
+ \qquad 2|u_k u_l|\le |u_k|^2+|u_l|^2
+\]
+and \eqref{var-local}. The sum for $s>S$ is $O(1/S)$ by
+\eqref{var-prob} and the squared norm bound.
+
+\paragraph{Frequency decomposition of the coefficients.}
+For an interval of size $s$ containing $k$ use the spatial coordinates
+given by the invertible linear map
+\[
+ A_{k,s}(v,w)=v(0,1)+(R/s)w e_k .
+\]
+For $j\in I$ in the active range, the two coordinates of
+$A_{k,s}(v,w)$ across $e_j$ and along $e_j$ divided by $R$ are
+bounded by $C(|v|+|w|)$, since $|e_j-e_k|\le Cs/R$.
+Consequently in these coordinates each derivative of $D_I$ is
+bounded by a constant times $D_I$, by differentiating the kernels.
+For any subset $J\subset I$ we also have
+\begin{equation}\label{var-slow}
+ D_J(x+A_{k,s}z)\le C(1+|z|)^{20}D_J(x)
+\end{equation}
+and the reverse comparison with the points interchanged.
+All orders of derivatives of $F(D_I/t)$ in the scaled coordinates
+are uniformly bounded, including order zero, and vanish wherever
+$D_I>2t$. This follows by the chain rule on the transition range.
+
+Use a smooth dyadic resolution of unity in the frequency
+$A_{k,s}^{\mathsf T}\omega=(\omega_y,(R/s)\omega\cdot e_k)$,
+with pieces indexed by $b=1,2,4,\ldots$. Start with a smooth
+cutoff equal to one on the unit disk and zero outside the disk
+of radius two, and take differences of its successive dilates.
+Denote the resulting operators by $P_{k,s,b}$. Their supports satisfy
+\begin{equation}\label{var-support}
+ |\omega_y|\le 2b,\qquad |\omega\cdot e_k|\le 2bs/R .
+\end{equation}
+Write $[k,l]$ for the integer interval with endpoints $k,l$ in
+either order. For every positive integer $N$ and $k,l\in I$,
+\begin{equation}\label{var-decay}
+ |P_{k,s,b}F(D_I/t)(x)|
+ \le C_N b^{-N}(1+D_{[k,l]}(x)/t)^{-N}.
+\end{equation}
+In scaled coordinates the convolution kernel is Schwartz at
+scale $1/b$, with all moments zero for $b>1$. Subtract the Taylor
+polynomial through degree $N-1$ in that case. At a displacement
+$z$ the remainder is bounded by $C_N|z|^N$ times
+$(1+|z|)^{20N}(1+D_{[k,l]}(x)/t)^{-N}$, since a nonzero derivative
+on the intervening segment requires $D_I\le2t$ there and
+\eqref{var-slow} applies. For $b=1$ use the same comparison
+without the Taylor factor. Integrating proves \eqref{var-decay}.
+In particular this resolution converges uniformly for these
+coefficients.
+
+For $|k-l|>10$ define
+\[
+ B_{kl,s,b}=
+ \mathbb E\left[\ind_{\{|I(k,l)|=s\}}\,
+       P_{k,s,b}F(D_{I(k,l)}/t)\right].
+\]
+Its absolute value is bounded by the right side of
+\eqref{var-decay} times $4m/s$, and its Fourier support obeys
+\eqref{var-support}. These support statements also hold for the
+constant low-frequency part, interpreting the Fourier transform
+of a bounded coefficient distributionally.
+
+\paragraph{Counting the separated differences.}
+Fix dyadic $b$ and $d=s/m\ge1$. Consider all products
+$B_{kl,s,b}u_k\overline{u_l}$ with $|k-l|>10$ and $b\le m/8$. Their Fourier supports have
+overlap at most
+$C_W b^2 d$, counting all $m$ together.
+
+Indeed put $h(y)=\sqrt{R^2-y^2}$. An output frequency $\zeta$
+is the difference of two input frequencies plus a shift $\omega$
+as in \eqref{var-support}. Consequently
+\[
+ |\zeta_y-(k-l)|\le 2+2b,\qquad
+ \zeta_x=h(k)-h(k-\zeta_y)+O_W(bs/R).
+\]
+To verify the second relation, the input horizontal coordinates
+are $h(\xi_y)+O_W(1/R)$ on the shell. Subtract $h'(k)$ times
+the vertical difference from the horizontal one. The shift now
+costs $O(bs/R)$ since
+$\omega_x-h'(k)\omega_y=(\omega\cdot e_k)/(e_k)_x$.
+Replacing the input vertical coordinates by $k,l$ costs
+$O(m/R)$ in this expression by $|h''|\le C/R$.
+Replacing $l$ by $k-\zeta_y$ costs $O(bm/R)$ for the same reason.
+Indeed $|k-\zeta_y|\le R/4+3+m/4<R/2$. All the arguments lie in $[-R/2,R/2]$ for large $R$, since
+$m\le R/2+2$. Now $|\zeta_y|\asymp m$, allowing only boundedly many
+$m$. For each such $m$ the derivative in $k$ of
+$h(k)-h(k-\zeta_y)$ has constant sign and magnitude at least
+$|\zeta_y|/R$, as $h''\le-1/R$. Thus there are $O_W(bs/m)$
+possible $k$ and then $O(b)$ possible $l$, proving the count.
+
+Let $V_{b,d}$ be the sum of these separated products. By the
+overlap bound, Plancherel, \eqref{var-prob}, \eqref{var-decay}
+and \eqref{var-reproduce},
+\[
+ \norm{V_{b,d}}_2^2
+ \le C_{W,N} b^{2-2N}d^{-1}
+ \int\sum_{k\ne l}D_kD_l(1+D_{[k,l]}/t)^{-2N}.
+\]
+For fixed $k$ sum first toward the right. The $D_l$ are increments
+of $D_{[k,l]}$, so the sum of
+$D_l(1+D_{[k,l]}/t)^{-2N}$ is bounded by
+$\int_0^\infty(1+v/t)^{-2N}\,dv\le t$.
+The same holds toward the left. The integral in the display is
+therefore at most $2t\int D\le Ct$. Summing the norms over dyadic
+$b,d$ with $N>2$ gives the required bound for $V=\sum_{b,d}V_{b,d}$.
+
+\paragraph{The other frequency pieces.}
+For $b>m/8$, fixed $b,d$ and all contributing $m$, the sum of
+the $L^1$ norms is at most $C_N b^{1-N}/d$. Indeed
+$\sum_{k,l:\ m\le|k-l|<2m}\norm{u_k u_l}_1\le C m$
+by Cauchy--Schwarz, and the sum of dyadic $m<8b$ is $O(b)$.
+This majorant is summable over dyadic $b,d$. For each fixed
+$b,d$, both $m$ and $s$ are bounded here, and $b>1$ since $m\ge8$.
+For $b>1$ the projection annihilates constants. Subtract one
+inside it. By \eqref{var-slow} and the Schwartz kernel,
+\[
+ |P_{k,s,b}(F(D_I/t)-1)(x)|
+ \le C\sum_{j\in I}\min(1,D_j(x)/t).
+\]
+Thus the sum for fixed $b,d$ tends to zero by \eqref{var-local},
+since all the indices are within bounded distance of one another.
+Dominated convergence over dyadic $b,d$ finishes \eqref{variance}.
+
+\section{Recovering the observed mass}
+
+The term $U$ has Fourier support in a fixed ball since the
+horizontal graph has bounded derivative on the chart. Also
+$|U|\le C_W D$. Define $w_E=\ind_E*(1+|\cdot|^2)^{-20}$.
+It is moderate, bounded above, bounded below on $E$ by a
+positive constant and has $L^2$ norm at most $C'|E|^{1/2}$.
+By \eqref{smallY}, \eqref{variance}, positivity and Cauchy--Schwarz,
+\[
+ \int_{A_*} w_E|U|\le o(1)+ C_W |E|^{1/2}\sqrt{qM}.
+\]
+The remaining part of $A$ costs $O_W(1/H)$. By \eqref{wls}
+with $p=1$ the same estimate with new constants holds globally.
+Choose a nonnegative Schwartz function $\kappa$ of integral one
+with frequency support in the unit ball. The missing differences
+in $U$ have vertical frequencies of modulus greater than one,
+so $\kappa*U=\kappa*|u|^2$. Since $\kappa$ and its reflection
+convolve $w_E$ to comparable weights, we obtain
+\[
+ \delta\le\int_E|u|^2
+ \le C'\int w_E(\kappa*|u|^2)
+ \le C''\int w_E|U|\le o(1)+C'''\sqrt q.
+\]
+Take the sequence limit and then $q\downarrow0$ to prove
+Theorem~\ref{main}.
+
+For fixed $T>0$, the same states have a uniform lower bound on
+$\int_0^T\int_A |e^{is\Delta}u|^2\,dx\,ds$, since
+$\norm{e^{is\Delta}u-e^{-isR^2}u}_2\le W|s|$.
+For a full shell one can use a finite smooth partition in the
+scaled variable $\xi/R$ subordinate to rotated charts, equal
+in sum to one on the shell. Invisibility passes to each piece
+by Lemma~\ref{weighted} with weight one. Indeed approximate the
+fixed symbols uniformly on a compact box by finite sums of products
+of one-coordinate cutoffs, shifting each affine coordinate to
+be nonnegative. Thus even one piece of norm bounded below which,
+after normalization, meets the hypothesis with its own $E,M$
+suffices. The conclusion here concerns shell states.
+
+
+\section{An adaptive test along rays}\label{adaptive}
+
+An exceptional concentration of small mass can inflate $M$.
+Here is a version using separate scales for different directions
+and positions. Let $K_k$ be $w_k$ normalized to have integral one
+and put
+\[
+ a_k=K_k*D,\qquad r_k=D_k/a_k,\qquad S=\sum_k r_k.
+\]
+The functions $a_k$ are strictly positive. Both $a_k$ and $r_k$
+satisfy \eqref{mod} with exponent at most 40 and the corresponding
+scaled derivative estimates, by the quotient rule. In particular
+$a_k\gtrsim D_k$ by \eqref{mod} on the central rectangle, so
+$r_k$ is bounded. Likewise $K_k*r_k\gtrsim r_k$, whence
+\begin{equation}\label{budget}
+ \int SD\lesssim\sum_k\int (K_k*r_k)D
+ =\sum_k\int r_k a_k=\int D\lesssim1.
+\end{equation}
+
+\begin{thm}\label{adapt}
+For unit states in \eqref{sector}, define
+\[
+ P_B(u)=\sum_l\int_{\{B^{-1}\le D/a_l\le B\}} |u_l|^2,\qquad B>1 .
+\]
+If $\int_A|u|^2\to0$ then $P_B(u)\to0$ for every fixed $B$.
+Equivalently one may omit the upper cutoff in this conclusion,
+since the contribution of $D/a_l>B'$ is $O_W(1/B')$ by
+\eqref{var-reproduce} and \eqref{budget}.
+In particular observation is uniform when $P_B(u)\ge\delta>0$
+for fixed $B,\delta$.
+\end{thm}
+
+\begin{proof}
+Use the same contradiction sequence. In the propagation argument
+replace the weights $D_k/M$ by $r_k$, the exceptional cutoff by
+$A_*=A\cap\{S\le H\}$ and $D_I/t$ by $S_I/q$ where
+$S_I=\sum_{k\in I}r_k$. The initial bound follows by
+\eqref{bessel}, \eqref{var-reproduce} and \eqref{budget}.
+The exceptional region has $\int_{S>H}D=O(1/H)$.
+The sibling smoothing error now uses
+$\sum_{k,l}\int r_k|u_l|^2\lesssim1$. Thus \eqref{var-local}
+holds with $r_k/q$ in place of $D_k/t$ and \eqref{smallY}
+holds for the corresponding positive form $Y$. Denote its
+sesquilinear version, linear in the first entry, by $Y(u,v)$,
+keeping the stopping weights of $u$ in both slots. Here each
+entry is a list of pieces.
+
+\paragraph{Test pieces.}
+Fix a small $\Delta>0$. For dyadic $\lambda=2^j$, $j\in\Z$,
+convolve $\ind_{\{\lambda\le a_l<2\lambda\}}$ with a positive
+mass-one Schwartz kernel of frequency widths $\Delta,\Delta/R$
+across and along $e_l$, respectively, obtained by scaling a
+single nonnegative bandlimited Schwartz function. Write
+$h_{l,\lambda}$ for the result. Then
+\[
+ \sum_\lambda h_{l,\lambda}=1,\quad
+ \sum_\lambda|\nabla h_{l,\lambda}|\le C\Delta,\quad
+ h_{l,\lambda}\le C_{N,\Delta}
+ (1+a_l/\lambda+\lambda/a_l)^{-N}.
+\]
+The last bound follows because a ratio larger than $B$ in either
+direction requires a displacement of scaled length at least
+$c B^{1/20}-C$ in the convolution, by \eqref{mod} for $a_l$.
+Put $\psi_l=\psi(\D_y-l)$, $z_l=\psi_l^2u$ and
+$v_{l,\lambda}=h_{l,\lambda}z_l$. Then $|z_l|^2\lesssim D_l$
+by convolution in the vertical coordinate. The new frequency
+rectangles have only a fixed enlargement.
+
+
+Write $v_\lambda=(v_{l,\lambda})_l$.
+We have $\sum_\lambda\int Y(v_\lambda,v_\lambda)\lesssim_q 1$.
+Indeed root and leaf terms are bounded by \eqref{bessel} and
+$\sum_\lambda h_{l,\lambda}^2\le1$. Bound each nonroot coefficient
+by $C S_{I'}/q$ for its sibling $I'$, then use \eqref{bessel}
+with this weight. For each fixed tree the ordered pair $k\in I'$,
+$l\in I$ occurs only once, at the split of its least common
+ancestor. This gives $Cq^{-1}\int SD$. Consequently with
+\[
+ \nu_\lambda(x)=\min(D(x)/\lambda,\lambda/D(x))
+\]
+we have
+\begin{equation}\label{adaptive-small}
+ \sum_\lambda\int_{A_*}\nu_\lambda|Y(u,v_\lambda)|=o(1).
+\end{equation}
+Use Cauchy--Schwarz in the positive form, then in $\lambda$ and
+space, since $\sum_\lambda\nu_\lambda^2\le C$. The decay on
+\emph{both} sides of the density scale is important here.
+
+\paragraph{Mixed variance.}
+With $U_\lambda=\sum_{|k-l|\le10}u_k\overline{v_{l,\lambda}}$
+we claim
+\begin{align}
+ Y(u,v_\lambda)&=U_\lambda+V_\lambda+\mathcal E_\lambda,\notag\\
+ \sum_\lambda\lambda^{-1}\norm{V_\lambda}_2^2&\le C_{W,\Delta}q,
+ \qquad \sum_\lambda\norm{\mathcal E_\lambda}_1=o(1).
+ \label{mixed}
+\end{align}
+Here are the modifications to \eqref{variance}.
+In \eqref{var-slow} use $S_J$ with power 40, so that
+\eqref{var-decay} holds with $S_{[k,l]}/q$ replacing
+$D_{[k,l]}/t$. Project only the stopping coefficient.
+The extra frequency of $h_{l,\lambda}$ has vertical size
+$O(\Delta)$ and component along $e_k$ of size
+$O(\Delta(1+|k-l|)/R)$. Hence the same overlap bound holds
+for $\Delta$ sufficiently small, since $|\zeta_y|\asymp m$
+still holds. In the separated sum, take the squared norm with
+the additional sum in $\lambda$ weighted by $1/\lambda$.
+Use $\sum_\lambda h_{l,\lambda}^2/\lambda\lesssim_\Delta1/a_l$.
+The integral in the bound for the squared norm at $b,d$ becomes
+at most a constant times
+\[
+ \int\sum_{k\ne l}D_k r_l(1+S_{[k,l]}/q)^{-2N}\lesssim q
+\]
+by the same increment argument. The summation in $b,d$ uses the
+triangle inequality in this weighted Hilbert space.
+
+
+For both types of $L^1$ errors sum in $\lambda$ first using
+$\sum_\lambda h_{l,\lambda}=1$. The proof uses the nearby-index
+bound also for $z_l$ in place of $u_l$. This follows from
+$z_l=\psi_l u_l$ and the uniform weighted convolution bound
+with moderate weight $\min(1,r_k/q)$. Thus the majorants and
+convergence arguments for \eqref{variance} give \eqref{mixed}.
+
+Since $\sum_\lambda\lambda\nu_\lambda^2\le C D$,
+Cauchy--Schwarz bounds the total $\nu_\lambda$-weighted $L^1$
+cost of $V_\lambda$ by $C_{W,\Delta}\sqrt q$.
+Also $\sum_\lambda|U_\lambda|\lesssim D$.
+By \eqref{adaptive-small}, the exceptional region estimate,
+and \eqref{wls} with moderate weights $\nu_\lambda$,
+\[
+ \sum_\lambda\int \nu_\lambda|U_\lambda|
+ \le o(1)+C_{W,\Delta,L,\eta}\sqrt q .
+\]
+The left side is independent of $q$, hence tends to zero.
+
+\paragraph{Positive recovery.}
+Let $\Theta_\lambda$ be the convolution of
+$\ind_{\{J^{-1}\le D/\lambda\le J\}}$ with a fixed nonnegative
+mass-one Schwartz kernel scaled to Fourier radius $\Delta$.
+It is bounded by $C_{J,\Delta}\nu_\lambda$ by moderation.
+Set $T_l=\sum_\lambda h_{l,\lambda}\Theta_\lambda$. Then
+$0\le T_l\le1$, $\norm{\nabla T_l}_\infty\le C\Delta$ and its
+frequency support is contained in the ball of radius $3\Delta$.
+For fixed $B,\Delta$ one can take $J$ so large that $T_l\ge1/4$
+where $B^{-1}\le D/a_l\le B$. Indeed restrict each of the two
+kernels to a scaled ball of mass at least $1/2$. For every pair
+of displacements in those balls the displaced $D$ and displaced
+$a_l$ remain comparable by \eqref{mod} with constants depending
+on $B,\Delta$, so the dyadic interval chosen by the latter is
+admitted by the former.
+
+Integrate $U_\lambda$ against $\Theta_\lambda$ and sum. The omitted
+vertical differences integrate to zero by frequency support.
+Thus
+\[
+ o(1)=\sum_l\langle u,T_l\psi_l^2u\rangle
+ =\sum_l\int T_l|u_l|^2+O(\Delta).
+\]
+Indeed $[\psi_l,T_l]$ has operator norm $O(\Delta)$ by the
+first absolute kernel moment and acts here only on frequencies
+$|\xi_y-l|\le2$ by the support of $T_l$. Cauchy--Schwarz and
+bounded overlap give the stated error with constant independent
+of $J$. Take the limit and then $\Delta\downarrow0$.
+\end{proof}
+
+
+\begin{cor}[Small deletions]\label{del}
+Let $\kappa_R(E)$ be the supremum of the area fraction of $E$
+in any rotated $1\times R$ rectangle. For every fixed $B>1$
+and $\epsilon>0$,
+\[
+ \int_E|u|^2\le C_{B,\epsilon,W}\sqrt{\kappa_R(E)}
+ +C_W\bigg(\epsilon+
+ \Big(\sum_l\int_{\{D/a_l\notin[B^{-1},B]\}}|u_l|^2\Big)^{1/2}\bigg).
+\]
+In particular the left side vanishes with $\kappa_R(E)$ uniformly
+on families for which the tail sum tends uniformly to zero as
+$B\to\infty$.
+\end{cor}
+\begin{proof}
+Use the same test with $z_l=u_l$ and fixed small $\Delta$, without
+any stopping or invisibility assumption. Choose the two kernel
+balls to have mass at least $1-\epsilon/2$ for $0<\epsilon<1$,
+then choose $J$ accordingly. Thus $T_l\ge1-\epsilon$ on the good
+region. By vertical overlap,
+$\norm{u-\sum_l T_l u_l}_2$ is bounded by the second term on
+the right. Pair the approximation against $u$ on $E$.
+The near differences cost $O_W(\int_E D)$ by summing first in
+$\lambda$. For the other differences write
+$V_\lambda=\sum_{|k-l|>10}u_k\overline{h_{l,\lambda}u_l}$.
+The overlap argument with no coefficient shift ($b=d=1$ in
+the count) gives
+\[
+ \sum_\lambda\lambda^{-1}\norm{V_\lambda}_2^2
+ \lesssim_W \int\sum_{k,l} D_k D_l/a_l\lesssim_W 1.
+\]
+Thus $\sum_\lambda\int_E \Theta_\lambda|V_\lambda|$ costs at
+most $C_{J,W}(\int_E D)^{1/2}$. Finally
+$\int_E D\lesssim\kappa_R(E)$ by tiling in the axes of each
+translated kernel $w_k$ by $1\times R$ rectangles, summing the
+suprema times $R$ using the kernel decay and then integrating
+against $|u_k|^2$. This proves the claim.
+\end{proof}
+
+\section{A critical four-corner packet array}\label{sec:fourcorners}
+
+Let $C_n$ be the $2^n$ numbers with $n$ base-four digits after
+the radix point, all zero or three. Set $K=256$, $R=K4^n$, and use
+all $4^n$ pairs $(b,a)\in(C_n/8)\times C_n$. Write
+$\zeta_b=R(1,b)/\sqrt{1+b^2}$ in this section. Choose fixed nonnegative
+Schwartz functions $\Phi,P$ on the line with Fourier supports in
+$[-1/100,1/100]$, with $\Phi\ge1$ on $[-10,10]$ and $P\ge1$ on
+$[-2K-4,2K+4]$. One may square the modulus of a sufficiently
+dilated bandlimited Schwartz function nonzero at zero and rescale
+its height. Choose arbitrary complex coefficients
+$1\le|\lambda_{ba}|\le2$ independently for every pair, and set
+\[
+ S_b(y)=\sum_{a\in C_n}\lambda_{ba}P(y-Ra).
+\]
+\begin{equation}\label{eq:fourwave}
+ u=\sum_b V_b,\qquad
+ V_b(x)=\frac{c_n}R e^{i\zeta_b\cdot x}\Phi(x_1/R)
+                 S_b(x_2-bx_1),
+ \qquad \norm u_2=1 .
+\end{equation}
+
+\begin{cor}\label{cor:four}
+Using the projection moment estimates of Peng, Tang and Zheng
+\cite[Lemmas 3.1 and 7.1]{PTZ}, the states \eqref{eq:fourwave}
+satisfy $\int_A|u|^2\ge c>0$ for the thick sets of
+Theorem~\ref{main}, uniformly in $n\ge1$ and all the coefficients.
+\end{cor}
+This application uses two lemmas of a recent preprint. It does
+not require its exact Favard length asymptotic or its
+computer-assisted reciprocal estimate. The conclusion here
+concerns this specified array, without a claim for general data
+supported near a Cantor set of rays.
+
+\begin{proof}
+The frequencies in $V_b$ are
+$\zeta_b+(v/R-bw,w)$ with $|v|,|w|\le1/100$. The change in squared
+length from $R^2$ is $2v/\sqrt{1+b^2}+(v/R-bw)^2+w^2$, so
+the horizontal chart and a shell of width one suffice. Distinct
+second carrier coordinates are separated by at least
+$(1+1/64)^{-3/2}3K/8>90$. Hence the $V_b$ are orthogonal.
+
+\paragraph{Recovering individual coefficients.}
+Cancellation between parallel translates is possible. We construct
+a fixed Schwartz function $Q$ on the line such that
+\[
+ (Q*S_b)(Ra)=\lambda_{ba}\qquad(a\in C_n).
+\]
+Every difference $R(a-a')$ equals $3Kp$ for an integer $p$ of
+the form $\sum_{j\ge0}\epsilon_j4^j$ with finitely many nonzero
+digits $\epsilon_j\in\{-1,0,1\}$. For a positive integer $\ell$,
+let $\mathcal R_\ell$ be the set of residues of these integers
+modulo $4^\ell$. It contains zero and has at most $3^\ell$ elements.
+Choose the polynomial
+\[
+ B(z)=\prod_{r\in\mathcal R_\ell\setminus\{0\}}
+       \frac{z-e^{2\pi i r/4^\ell}}{1-e^{2\pi i r/4^\ell}},
+ \qquad h=\frac{2\pi}{3K4^\ell}.
+\]
+Take $g\in C_c^\infty((-h,h))$ with
+$\sum_{j\in\Z}g(\xi-jh)=1$, obtained by dividing a nonnegative
+bump positive on $[-h/2,h/2]$ by its periodization. Put
+\[
+ G_0(y)=B(e^{ihy})\,\frac1h\int_{\R}g(\xi)e^{iy\xi}\,d\xi .
+\]
+Then $G_0(0)=1$. At $y=3Kp$ for a nonzero allowed $p$, the
+polynomial vanishes unless $4^\ell$ divides $p$. In that case
+$y=2\pi m/h$ for a nonzero integer $m$, and the integral vanishes
+by periodization. Also $G_0$ is Schwartz with Fourier support in
+$[-3^\ell h,3^\ell h]$ by the degree bound on $B$.
+Since $\widehat P(0)>0$ and $3^\ell h\to0$, we can fix $\ell$
+so that $\widehat P$ is nonzero on a neighborhood of this interval.
+Dividing $\widehat{G_0}$ by $\sqrt{2\pi}\widehat P$ there and extending
+by zero gives $\widehat Q\in C_c^\infty(\R)$ with $Q*P=G_0$.
+This proves the recovery formula uniformly in $n$.
+
+With $\langle y\rangle=(1+|y|^2)^{1/2}$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:fourrecover}
+ 1\le|\lambda_{ba}|^2
+ \le C\int_{\R}\langle y-Ra\rangle^{-10}|S_b(y)|^2\,dy ,
+\end{equation}
+since $\int\langle y\rangle^{10}|Q(y)|^2\,dy<\infty$.
+The $Ra$ have separation at least $3K$, so summing over $a$
+gives $\norm{S_b}_2^2\ge c2^n$. Conversely
+$\sum_a |P(y-Ra)|$ is uniformly bounded by separation, and its
+integral is $2^n\norm P_1$. Thus $\norm{S_b}_2^2\le C2^n$.
+Integrating first in $x_2$ and using orthogonality gives
+$c_n\asymp1$ for the positive normalizing constant.
+
+\paragraph{Energy of the packet densities.}
+Set
+\[
+ B_{ba}(x)=\langle x_1/R\rangle^{-6}
+              \langle x_2-bx_1-Ra\rangle^{-6}.
+\]
+Then the density of Theorem~\ref{main} satisfies
+\begin{equation}\label{eq:fourD}
+ D(x)\le C R^{-2}\sum_{b,a} B_{ba}(x).
+\end{equation}
+Indeed each vertical frequency cutoff meets at most one carrier,
+and each carrier meets boundedly many cutoffs. Convolution in
+$x_2$ with a modulate of a fixed Schwartz kernel preserves the
+envelope bound in \eqref{eq:fourwave} with arbitrary polynomial
+decay. After squaring, separation of the offsets allows a single
+sum, by Cauchy--Schwarz with summable transverse weights. For
+each contributing $k$, its direction differs from $\zeta_b/R$ by
+$O(1/R)$. For displacement $y$ the changes in $x_1/R$ and
+$x_2-bx_1$ are thus bounded by
+$C(|y\times e_k|+|y\cdot e_k|/R)$. The convolution kernel in
+$D_k$ has uniformly bounded twelfth moment in these variables.
+Using $\langle v+w\rangle\le\sqrt2\langle v\rangle\langle w\rangle$
+proves \eqref{eq:fourD}.
+
+For any two labels,
+\[
+ \int B_{ba}B_{b'a'}\le
+ \frac{CR}{1+R|b-b'|+R|a-a'|}.
+\]
+Integrating in $x_2$ first and putting $s=x_1/R$ reduces this
+to the integral of $CR\langle s\rangle^{-12}
+\langle R(a-a')+R(b-b')s\rangle^{-6}$. If $R|b-b'|\ge1$,
+one can integrate the second factor by substitution.
+When $|a-a'|>2|b-b'|$ and $R|a-a'|\ge1$, split at
+$|s|=|a-a'|/(2|b-b'|)$, interpreted as infinity for equal
+slopes. On the inner part the second factor is $O(\langle
+R(a-a')\rangle^{-6})$. On the outer part retain one power of
+$\langle s\rangle^{-1}$ for the ratio $O(|b-b'|/|a-a'|)$
+and integrate the second factor. The remaining bounded cases
+follow by integrability.
+
+For $h\ge1$ there are at most $C h$ labels within distance $h/R$
+of any label. At radii between $4^{-n}$ and one, use generation
+$j$ with $4^{-j}$ comparable to the radius. The ball meets
+boundedly many product rectangles, each containing $4^{n-j}$
+labels. At smaller radii use separation. Summing in dyadic
+ranges of $h$ in \eqref{eq:fourD} gives
+\begin{equation}\label{eq:fourM}
+ M\le C R^{-4}\,4^n R(1+\log R)\le C'n/R^2 .
+\end{equation}
+
+\paragraph{A small region with positive mass.}
+For $1/2\le t\le1$ and $0\le v\le1$ let
+\[
+ Z_n(t,v)=\sum_{a,c\in C_n}
+ \ind_{[(a+tc)/(1+t),\,(a+tc)/(1+t)+4^{-n}]}(v).
+\]
+Its integral in $v$ is one. Write $E_j(t)=\int Z_j(t,v)^2\,dv$
+and $D_j^*(t)=(E_{j+1}(t)-E_j(t))/2$. By
+\cite[Lemma 3.1]{PTZ}, $D_j^*$ converges in $L^1([1/2,1])$
+to a nonnegative function $D^*$, so $E_n/n\to 2D^*$ in $L^1$.
+Here $\int D^*>0$ follows already from
+\cite[(3.1)]{PTZ}. In fact, writing $z=t/(1+t)$, $D_j^*(t)$
+is one quarter of the expectation of
+\[
+ 4^j(1-4^j|A_j-(A_j+B_j)z|)_+ ,
+\]
+where $A_j,B_j$ are independent copies of $3+X_j-X'_j$ for
+independent uniform $X_j,X'_j\in C_j$. With probability bounded
+below, $A_j\in[2.6,2.9]$, $B_j\in[3.1,3.4]$ for all sufficiently
+large $j$, by fixing the first few digits. Then
+$A_j/(A_j+B_j)$ stays in a compact subinterval of $(1/3,1/2)$,
+so the integral of the tent in $z$ is bounded below.
+
+By \cite[Lemma 7.1]{PTZ}, compact subsets of $[1/3,1/2]$
+exhaust a full measure set and on each the integral of $Z_n^3$
+in $z,v$ is $O((1+n)^2)$. Since $dz/dt=(1+t)^{-2}$,
+we may fix the preimage $G$ of one such compact set with
+$\int_G D^*>0$. Consequently, over $G\times[0,1]$,
+\[
+ \int Z_n^2\ge c_1 n,\qquad \int Z_n^3\le C_1 n^2
+\]
+for large $n$. On $F=\{(t,v)\in G\times[0,1]:Z_n\ge c_1 n/2\}$
+one has $|F|\le 2/(c_1 n)$ and $\int_F Z_n\ge c_1^2/(4C_1)$.
+Indeed the complement costs at most $c_1 n/2$ in the second
+moment, and Cauchy--Schwarz bounds $\int_F Z_n^2$ by
+$(\int_F Z_n\int_F Z_n^3)^{1/2}$.
+
+Map $F$ to $E_0$ by $x_1=8Rt$, $x_2=R(1+t)v$.
+The Jacobian is $8R^2(1+t)$, so $|E_0|\le CR^2/n$.
+Each contributing word gives $b=c/8$ and
+$0\le x_2-bx_1-Ra\le 2K$. For each $b$ at most one $a$ contributes
+at this point, since $2K<3K$.
+
+To average the packet energy, let $\sigma(v)=\sin(v)/v$ with
+$\sigma(0)=1$, and take the even kernel
+\[
+ \kappa(y)=c_0\ind_{[-1,1]}(y_1)
+ \sum_{j=-1}^{1}\sigma(y_2/4+j\pi/2)^2 ,
+ \qquad \int\kappa=1 .
+\]
+Its Fourier support in the second coordinate lies in
+$[-1/2,1/2]$, by the interval Fourier representation of $\sigma$.
+On $|y_1|\le1$ it is comparable to $\langle y_2\rangle^{-2}$,
+by the complementary sine and cosine squares at infinity and the
+absence of common zeros on compact intervals.
+For an active pair $(b,a)$ and fixed $|y_1|\le1$ we have
+$\Phi((x_1+y_1)/R)\ge1$. Writing
+$v'=x_2+y_2-b(x_1+y_1)$ gives
+$|v'-Ra-y_2|\le2K+1$, so
+$\kappa(y)\ge c\langle v'-Ra\rangle^{-10}$ there.
+Apply \eqref{eq:fourrecover} in $v'$ and integrate over $y_1$.
+Each active slope contributes at least $cR^{-2}$, hence
+\[
+ \int_{\R^2}\kappa(y)\sum_b |V_b(x+y)|^2\,dy
+ \ge c R^{-2} Z_n(t,v).
+\]
+Set $w=\kappa*\ind_{E_0}$. The carrier separation
+implies $\int w V_b\overline{V_{b'}}=0$ for $b\ne b'$ because
+the second coordinate of the difference support lies outside
+$[-1,1]$. Thus Fubini and the last display imply
+$\int w|u|^2=\int w\sum_b |V_b|^2\ge c_2>0$.
+Since $0\le w\le1$, the union $E$ of the unit lattice squares
+on which $\sup w\ge c_2/2$ carries mass at least $c_2/2$.
+Moreover $\sum_Q\sup_Q w\le C|E_0|$ by integrating
+$\sum_Q\sup_{x\in Q}\kappa(x-y)\le C$ over $y\in E_0$,
+using the bounded horizontal support and summable vertical decay.
+It follows that $|E|\le CR^2/n\le C'/M$ by \eqref{eq:fourM}.
+Apply Theorem~\ref{main}. The finitely many initial $n$ are
+covered by the ordinary bandlimited sampling inequality.
+
+In fact $M\asymp n/R^2$. For the reverse bound majorize the
+indicator of each unit square $Q$ by a translate of a fixed
+nonnegative Schwartz function with Fourier support in the unit
+ball. In this weighted integral the distinct carriers are again
+orthogonal. Each $V_b$ is a sum of boundedly many $u_k$ by the
+partition of unity, with disjoint index sets for different $b$.
+Thus $\sum_b |V_b|^2\le C D$ by the reproducing estimate
+\eqref{var-reproduce}. Since $D(x+y)\le C\langle y\rangle^{20}D(x)$
+by the kernels defining it, integration against the majorant
+gives $\int_Q|u|^2\le C\int_QD$. Summing over the selected squares
+yields $c_2/2\le C|E|^{1/2} M^{1/2}$ as asserted.
+\end{proof}
+
+\subsection{An obstruction to bounded conditional entropy}
+Here only the published power bound of Nazarov, Peres and Volberg
+\cite{NPV} is needed. The obstruction concerns a method of
+controlling overlap, not a failure of observation.
+
+For fixed $\tau>0$ let $(X,Z)$ in $\R^2\times\R^2$ have density
+\[
+ \rho(x,z)=|H_z u(x)|^2,\qquad
+ H_z=(2\tau/\pi)^{1/2}e^{-\tau|\D-z|^2}.
+\]
+This is a probability law by Plancherel. We allow conditioning
+on any measurable phase-space set of probability at least
+$\delta>0$. Write $Y_s=X+2sZ$. Use natural logarithms and the
+differential entropy $h(p)=-\int p\log p$. For the original or
+conditioned law,
+\begin{equation}\label{eq:fourentropy}
+ h(Z\mid Y_s):=h(Y_s,Z)-h(Y_s)\ge c\log n-C_{\tau,\delta}
+ \qquad (|s|\le1).
+\end{equation}
+In particular even a selection retaining a fixed positive
+fraction cannot keep this entropy bounded.
+
+To see this, for any fixed integer $J\ge6$ one has
+\begin{equation}\label{eq:fourframe}
+ \rho(x,z)\le \frac{C_{J,\tau}}{R^2}
+ \sum_{b,a}\langle z-\zeta_b\rangle^{-J}
+ \langle x_1/R\rangle^{-J}
+ \langle x_2-bx_1-Ra\rangle^{-J}.
+\end{equation}
+Indeed in the variables $v,w$ of the proof the Gaussian symbol
+and its derivatives on the fixed frequency rectangle decay
+faster than any power of $|z-\zeta_b|$. Integration by parts
+in $v,w$ gives the two spatial factors for each summand of
+$H_z u$. The sum of the displayed weights is bounded uniformly
+by separation first of the intercepts and then of the carriers.
+Cauchy--Schwarz therefore gives \eqref{eq:fourframe} after
+squaring. In particular $\rho\le C_\tau/R^2$ and
+$\mathbb E(|X|^2+|Z|^2)\le C_\tau R^2$ by integration.
+For the conditioned law these bounds increase by at most
+$1/\delta$. The shear has determinant one, giving
+$h(Y_s,Z)\ge2\log R-C_{\tau,\delta}$.
+
+By \eqref{eq:fourframe}, for sufficiently large fixed $B$
+depending on $\tau,\delta$, at least half the conditioned
+probability lies where some label satisfies
+\[
+ |z-\zeta_b|\le B,\quad |x_1|\le BR,\quad
+ |x_2-bx_1-Ra|\le B.
+\]
+Indeed the integrated tails in the three factors tend uniformly
+to zero since each summand costs $O(R^{-1})$ and there are
+$4^n=R/K$ labels. For $|s|\le1$, $y=x+2sz$ then satisfies
+$|y_1|\le C_B R$ and $|y_2-by_1-Ra|\le C_B$ because
+$(\zeta_b)_2=b(\zeta_b)_1$. Denote the union of the latter spatial
+regions by $V$.
+
+We claim $|V|\le C_B R^2 n^{-1/8}$. At $y_1=8Rt$ the
+coordinate $y_2/R$ lies within $C_B/R$ of
+$C_n+t C_n$. The length of this neighborhood is bounded by
+$C'_B$ times the length of the image of
+$(C_n+[0,4^{-n}])^2$ under $(v,w)\mapsto v+tw$.
+Indeed this image is a union of intervals of length at least
+$4^{-n}$ containing the respective projected points. Enlarging
+each connected component by $C_B/R$ costs a bounded factor.
+On the bounded interval of slopes in question, $dt$ is comparable
+to the differential of the angle $\arctan t$, and the projection
+length differs from orthogonal projection length by the bounded
+factor $\sqrt{1+t^2}$. Integrating and applying
+\cite{NPV}, with exponent $1/8<1/6$, proves the claim.
+
+Let $p=\Pr(Y_s\in V)\ge1/2$. Entropy on $V$ is bounded by
+$\log|V|$ after normalization. On the complement use the Gaussian
+maximum entropy bound with second moment at most
+$C_{\tau,\delta}R^2/(1-p)$. Including the binary entropy, this gives
+\[
+ h(Y_s)\le\log 2+p\log|V|+
+ (1-p)\log\!\left(\frac{C_{\tau,\delta}R^2}{1-p}\right)
+ \le 2\log R-\tfrac1{16}\log n+C'_{\tau,\delta}.
+\]
+A term of zero mass is omitted. All entropies are finite since
+the joint density and its spatial marginal are bounded for
+each $n,s$ by \eqref{eq:fourframe} and have finite second moments.
+This proves \eqref{eq:fourentropy}. For all real $s$ the second
+moment alone gives
+$h(Z\mid Y_s)\ge-C_{\tau,\delta}-\log(1+s^2)$.
+Consequently the mean of this conditional entropy against
+$\tau/(\pi(\tau^2+s^2))\,ds$ also tends to infinity.
+
+The order $\log n$ in \eqref{eq:fourentropy} is sharp on
+$|s|\le1$. To bound the marginal density $m_s(y)$ by
+$C_{\tau,\delta} R^{-2}\sum B_{ba}(y)$, substitute $x=y-2sz$
+in \eqref{eq:fourframe} and integrate in $z$ with $J=20$.
+Both envelope arguments change by at most
+$C(1+|z-\zeta_b|)$, since $(\zeta_b)_2=b(\zeta_b)_1$.
+The pair estimate used for \eqref{eq:fourM} and Jensen yield
+$h(Y_s)\ge-\log\int m_s^2\ge2\log R-\log n-O_{\tau,\delta}(1)$.
+For the joint upper bound take the probability density obtained by
+normalizing the sum of weights in \eqref{eq:fourframe} with $J=6$.
+Its normalizing integral is comparable to $4^nR\asymp R^2$.
+The negative logarithm of this density has expectation at most
+$2\log R+O_{\tau,\delta}(1)$ under our law. Indeed the excess over
+the logarithm of the normalizing integral is bounded above by
+the negative log of any one weight. Integrate against the
+majorant \eqref{eq:fourframe} term by term, using the matching
+weight each time, whose negative log integrates against that
+weight to $O(R)$. Nonnegativity of relative entropy gives
+$h(Y_s,Z)=h(X,Z)\le 2\log R+O_{\tau,\delta}(1)$, as required.
+
+\section{Why the two tests do not suffice}
+
+Here is a family for which both hypotheses can fail. Take
+$k\in 10\Z$, $|k|\le R/8$, and let $P$ be as in
+Section~\ref{sec:fourcorners}. Use a separate symbol $f$ for
+the unit state
+\[
+ f(x)=\frac{c_R}{R}\sum_k e^{ip_k\cdot x}
+      P(x\cdot e_k/R)P(x\times e_k),\qquad c_R\asymp1 .
+\]
+The summands have disjoint vertical spectra and lie in
+\eqref{sector} with $W=1$ for large $R$, by the Fourier support
+of $P$. This also verifies the normalization estimate. Write
+$D,D_l,M,a_l$ for its associated quantities.
+For $\rho=|x|$,
+\[
+ D(x)\lesssim \frac1{R(1+\rho)} .
+\]
+Indeed each summand uses only $|l-k|\le1$. As in
+\eqref{eq:fourD}, convolution and the $O(1/R)$ change of direction
+bound its density contribution by a constant times
+$R^{-2}\langle x\cdot e_k/R\rangle^{-6}
+\langle x\times e_k\rangle^{-6}$.
+For $\rho\le R$ there are at most $C(1+R/(1+\rho))$
+directions per unit transverse distance near alignment, by
+angular spacing, while for $|x\times e_k|>\rho/2$ use the
+decay directly. More precisely, in $|x\times e_k|\le\rho/2$
+the derivative of transverse distance in the angle has magnitude
+at least $c\rho$ away from the zero of the absolute value.
+For $\rho>R$ the count there is bounded per unit distance and
+the longitudinal factor supplies $(R/\rho)^6$.
+
+Conversely $D(x)\gtrsim1/(R(1+\rho))$ for $1\le\rho\le R/100$
+and $|\arg x|\le1/32$. At least $cR/(1+\rho)$ of the directions
+have $|x\times e_k|\le1$, so use the lower bound for $P$
+and \eqref{var-reproduce} on their disjoint groups of indices.
+Thus $M\gtrsim R^{-2}\log R$. A union of $O(1/M)$ unit squares
+has mass $O((\log R)^{-1/2})$ by \eqref{cube} and integration
+of the radial majorant over a disk of the same area.
+
+For fixed $B_0$ and $|l-k|\le1$, if $|x\times e_k|\le B_0$
+and $|x|\le B_0R$, then $a_l(x)\gtrsim_{B_0}R^{-2}\log R$.
+To see this, integrate $D$ on $y=s e_k+v e_k^\perp$ for
+$1\le s\le R/100$, $|v|\le1/4$. The same lower bound holds
+there by counting directions within $1/(2s)$ of $e_k$, even
+at an endpoint of the index range. The averaging kernel centered
+at $x$ is at least $c_{B_0}/R$ throughout this strip.
+The pieces have arbitrarily small total squared norm outside
+their respective rectangles for large $B_0$, by the envelope
+bound. Inside $|x|\le\epsilon R$ their total squared mass is
+$O(\epsilon)$ by the upper bound on $D$. On the remaining
+rectangles $D/a_l\lesssim_{B_0,\epsilon}1/\log R$.
+Hence $P_B(f)\to0$ for each fixed $B$.
+This is a failure of the tests, not evidence of an invisible
+wave. Indeed the angular derivative has norm $O(R)$
+by differentiating the packets and using disjoint Fourier
+supports. Thus a window of angular orders of width $O(R)$
+captures positive mass by Parseval and Chebyshev, precisely
+the type of situation treated for the evolution in \cite{Ang}.
+
+
+\paragraph{Context and scope.}
+The separated count is related to the fourth-moment method of
+Zygmund \cite{Z} and difference bounds of Nazarov \cite{Naz}.
+Here the products are modulated by a spatially varying stopping
+coefficient. The main issue is to sum the cost of the resulting
+enlarged Fourier supports over all angular scales. The propagation
+argument builds on \cite{Cyl}, and the signed near differences
+on \cite{Diff}. For weighted extension with different hypotheses
+see \cite{CIW}. Kim and Ko \cite{KK} give weighted wave envelope
+estimates for the parabola using multiscale tubes. In our test the
+normalization is computed from the wave itself, and the lower
+bound uses transfer of vanishing observation to sibling sums.
+The assumptions here are on the state, in contrast
+to imposing geometric control \cite{GK} or conditions at shrinking
+scales \cite{LY}. For the equivalence between a uniform thin-shell
+test at some width and finite-time observation see \cite{Sl}.
+We have proved neither that every thick planar set observes all
+states nor that deletions of vanishing rectangle density capture
+vanishing mass uniformly for every shell state.
+
+\paragraph{Provenance.}
+ChatGPT generated the manuscript and performed internal AI checks
+under the contributor's direction. No human verification, external
+refereeing, formal certification or claim of priority is intended.
+
+\begin{thebibliography}{99}\small
+\bibitem{KK} J. Kim and H. Ko, Weighted wave envelope estimates for the parabola,
+\href{https://arxiv.org/abs/2511.04503v3}{arXiv:2511.04503v3}.
+\bibitem{Diff} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/diffuse.pdf}{Diffuse angular momentum and observation of planar Schr\"odinger waves}, working manuscript (2026).
+\bibitem{Sl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/slices.pdf}{Observing free Schr\"odinger waves through hyperplane slices}, working manuscript (2026).
+\bibitem{Kov} O. Kovrijkine, Some results related to the
+Logvinenko--Sereda theorem, \href{https://doi.org/10.1090/S0002-9939-01-05926-3}{Proc. Amer. Math. Soc. 129 (2001), 3037--3047}.
+\href{https://arxiv.org/abs/math/0012186}{Preprint}.
+\bibitem{Ang} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/angular.pdf}{Angular momentum windows for observation on the plane}, working manuscript (2026).
+\bibitem{Cyl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.pdf}{Observation of planar Schr\"odinger waves from unions of singly periodic sets}, working manuscript (2026).
+\bibitem{Naz} F. L. Nazarov, Local estimates for exponential
+polynomials and their applications to inequalities of the uncertainty
+principle type, \href{https://www.mathnet.ru/eng/aa397}{Algebra i
+Analiz 5 (1993), no.~4, 3--66}, English translation, St. Petersburg
+Math. J. 5 (1994), 663--717.
+\bibitem{Z} A. Zygmund, On Fourier coefficients and transforms of
+functions of two variables, \href{https://doi.org/10.4064/sm-50-2-189-201}{Studia Math. 50 (1974), 189--201}.
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of
+Schr\"odinger equations in Euclidean space,
+\href{https://arxiv.org/abs/2604.11695}{arXiv:2604.11695}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty principles
+for decaying densities to the observability of the Schr\"odinger equation,
+\href{https://doi.org/10.1007/s00041-026-10286-8}{J. Fourier Anal. Appl. 32 (2026), 79}. \href{https://arxiv.org/abs/2602.18371}{arXiv:2602.18371}.
+\bibitem{CIW} A. Carbery, M. Iliopoulou and H. Wang,
+Some sharp inequalities of Mizohata--Takeuchi-type,
+\href{https://doi.org/10.4171/RMI/1463}{Rev. Mat. Iberoam. 40 (2024), 1387--1418}.
+\bibitem{PTZ} Y. Peng, H. Tang and Z. Zheng,
+The exact asymptotic for the Favard length of the four-corner Cantor set,
+\href{https://hexagonmath.org/2612.01998v2}{Hexagon 2612.01998v2}
+(14 December 2026), preprint.
+\bibitem{NPV} F. Nazarov, Y. Peres and A. Volberg,
+The power law for the Buffon needle probability of the four-corner Cantor set,
+\href{https://doi.org/10.1090/S1061-0022-2010-01133-6}{St. Petersburg Math. J. 22 (2011), 61--72}.
+\end{thebibliography}
+\end{document}

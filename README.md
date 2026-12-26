@@ -8,9 +8,9 @@ $$
 \int_0^T \int_A |e^{it\Delta}f(x)|^2\,dx\,dt \ge c\,\lVert f\rVert_2^2 .
 $$
 
-The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or how the wave occupies angular modes.
+The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -36,7 +36,21 @@ Two waves can both use a wide range of angular momenta for very different reason
 
 The [diffuse angular momentum paper](papers/diffuse.pdf) treats both examples. For the first, resolve directions to within roughly $1/R$ radians at frequency $R$ and group angular indices into blocks of length $R$. A block counts as light if it holds at most a fraction $H/R$ of its direction’s energy, for a fixed $H$. If the light blocks together hold a fixed positive share after localization, **the entire wave is observable**. The second example is handled by following a smooth curve of rays through the places where the rays meet.
 
-An important gap remains. For rough families of rays, the current estimate can charge the same amount at every scale. Section 7 gives a finite Cantor set example that explains why the tests need more work. It gives no counterexample to observation. [Read the proof checks and priority comparison](audits/diffuse.md).
+For some irregular families of rays, the overlap estimate in that paper counts a comparable cost at every scale. A finite four-corner Cantor set is an example. [Read the proof checks and priority comparison](audits/diffuse.md).
+
+### When rays cross at many scales
+
+The [ray-intersection paper](papers/intersections.pdf) groups neighboring directions until their combined local energy reaches a threshold. Randomly shifting the boundaries of the groups keeps the cost of interference from accumulating at every scale.
+
+For a unit wave on a thin spectral shell, let $D$ be the sum of the smoothed energies in narrow directions. Define
+
+$$
+M=\int_{\mathbb R^2}D(x)^2\,dx .
+$$
+
+A detector of any fixed positive thickness sees the wave if a fixed fraction of its energy lies in at most $C/M$ unit squares. The squares can be scattered anywhere. In the four-corner example, there are $4^n$ packets at frequency $R=256\cdot 4^n$. Their phases can be chosen independently. The proof finds enough energy on just $O(R^2/n)$ squares, using two [projection estimates by Peng, Tang and Zheng](https://hexagonmath.org/2612.01998v2).
+
+A second test compares the density at a point with its average along a ray. It gives conditional bounds for both observation and small deletions. Rays focused through one point can escape both density tests, even though an angular window catches them. **Neither general question is settled.** [Read the audit and limitations](audits/intersections.md).
 
 ### A detector without any period
 
@@ -58,6 +72,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| What if rough rays cross at many scales? | [Planar observation at the scale of ray intersections](papers/intersections.pdf) | [TeX](papers/intersections.tex) · [Audit](audits/intersections.md) |
 | What if the angular momentum is spread out? | [Diffuse angular momentum and observation of planar Schrödinger waves](papers/diffuse.pdf) | [TeX](papers/diffuse.tex) · [Audit](audits/diffuse.md) |
 | Can other modes cancel the signal? | [Angular momentum windows for observation on the plane](papers/angular.pdf) | [TeX](papers/angular.tex) · [Audit](audits/angular.md) |
 | Can we control every angular momentum at once? | [Observation from radial sets and uniformity in the Bessel order](papers/radial.pdf) | [TeX](papers/radial.tex) · [Audit](audits/geometries.md) |
@@ -65,8 +80,8 @@ There is a different tradeoff if we control what disappears on large squares. We
 | Can one bound work for every detector of a given area? | [Uniform observation of Fourier sums in convex position](papers/convex-spectra.pdf) | [TeX](papers/convex-spectra.tex) · [Audit](audits/convex-spectra.md) |
 | How much can we erase at large scales? | [Schrödinger observation after deletions of subquadratic volume growth](papers/subquadratic-deletions.pdf) | [TeX](papers/subquadratic-deletions.tex) · [Audit](audits/subquadratic.md) |
 | What happens at the planar endpoint? | [Small planar deletions](notes/planar-endpoint.pdf) · [Density note](notes/density-deletion.pdf) | [TeX](notes/planar-endpoint.tex) · [Density source](notes/density-deletion.tex) · [Audit](audits/endpoint.md) |
-| When should a detector switch on? | [Moving windows and intermittent observation of the free Schrödinger equation](papers/moving-windows.pdf) | [TeX](papers/moving-windows.tex) · [Hexagon](https://hexagonmath.org/2612.07742) · [Audit](audits/AUDIT-OBSERVATION.md) |
-| When does rough damping force decay? | [Polynomial wave decay for measurable thick damping](papers/thick-damping.pdf) | [TeX](papers/thick-damping.tex) · [Hexagon](https://hexagonmath.org/2612.07763) · [Audit](audits/AUDIT-THICK-WAVES.md) |
+| When should a detector switch on? | [Moving windows and intermittent observation of the free Schrödinger equation](papers/moving-windows.pdf) | [TeX](papers/moving-windows.tex) · [Hexagon v2](https://hexagonmath.org/2612.07742v2) · [Audit](audits/AUDIT-OBSERVATION.md) |
+| When does rough damping force decay? | [Polynomial wave decay for measurable thick damping](papers/thick-damping.pdf) | [TeX](papers/thick-damping.tex) · [Hexagon v2](https://hexagonmath.org/2612.07763v2) · [Audit](audits/AUDIT-THICK-WAVES.md) |
 | What can a detector with empty interior see? | [Observing free Schrödinger waves through hyperplane slices](papers/slices.pdf) | [TeX](papers/slices.tex) · [Audit](audits/AUDIT-SLICES.md) |
 | Can a whole infinite strip disappear? | [Schrödinger observation after deletions of linear volume growth](papers/linear-deletions.pdf) | [TeX](papers/linear-deletions.tex) · [Audit](audits/AUDIT-DELETIONS.md) |
 
