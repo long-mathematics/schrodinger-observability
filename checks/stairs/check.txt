@@ -1,0 +1,3 @@
+1799 exact checks of the branching recursion with c=1/4
+624 shifted tree identities and telescoping budgets
+10000 randomized sheared frequency support checks

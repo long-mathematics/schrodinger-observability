@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\av}{\mathop{\rm avg}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\p}{\partial}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{center}
+{\color{teal}\small MOVING DETECTORS ON THE LINE}\\[5pt]
+{\Large\bfseries Observation at changing scales of packet overlap}\\[5pt]
+Christopher D. Long\\[3pt]
+{\small 26 December 2026 \quad $\cdot$ \quad AI-generated working paper}
+\end{center}
+\begin{abstract}
+For the free Schr\"odinger equation on the line we give a sufficient
+condition for uniform observation by arbitrary measurable moving
+thick sets. On each of $M$ time intervals one may predict the local
+density separately on each ray, up to factors tight in packet mass.
+For growing $M$ we impose a diffuseness condition on individual
+packet densities. The resolution may vary from ray to ray. A cone estimate propagates smallness to a square
+function using only selected boundary values. We construct a
+branching array that defeats every fixed assignment of density
+scales to rays. The changing scales theorem nevertheless observes
+the array for every choice of phases. The unrestricted staircase
+problem remains open.
+\end{abstract}
+
+\section{What would an escaping sequence have to do?}
+Take $\dd=-i\p_x$, $u(t)=e^{-it\dd^2}f$, $\|f\|_2=1$.
+Work on $0\le t\le1$, since parabolic rescaling allows any fixed
+positive duration with a change of spatial scale. Let $A$ be a
+measurable space-time set with at least $\eta\ell$ of each interval
+of length $\ell$ in almost every slice $A_t$. We call a sequence
+invisible when $\int_A |u|^2\to0$ with $\ell,\eta>0$ fixed.
+All data and masks may vary along the sequence. Unqualified space-time
+integrals use this time interval and all space.
+
+For a fixed smooth nonnegative partition $\sum_{k\in\Z}\psi(\xi-k)=1$
+with $\supp\psi\subset(-1,1)$, put
+\[
+ u_k=\psi(\dd-k)u,\quad w(y)=(1+y^2)^{-10},\quad
+ p_k=w*|u_k(0)|^2,\quad D_k(t,x)=p_k(x-2kt),\quad D=\sum_k D_k .
+\]
+Thus $D$ counts overlaps of transported energy envelopes.
+Write $d\mu(k,t,x)=D_k(t,x)\,dt\,dx$ with counting measure in $k$.
+Its total mass is comparable to one by Plancherel.
+We work with compact Fourier support, allowed to grow arbitrarily.
+This suffices for a search for invisible sequences by approximation.
+
+\begin{thm}\label{main}
+For every invisible sequence,
+\begin{equation}\label{single}
+                       D_k/D\to0\quad\text{in $\mu$-measure}.
+\end{equation}
+Divide time into $M$ equal blocks $J$, where $M$ may vary. Suppose
+\begin{equation}\label{fine}
+             L_M D_k/D\to0\quad\text{in $\mu$-measure},
+             \qquad L_M=M\log(2M).
+\end{equation}
+If the sequence is invisible, there is no choice of positive
+measurable labels $a_{k,J}(y)$ such that
+\begin{equation}\label{tight}
+ \lim_{C\to\infty}\limsup
+ \mu\{D(t,x)/a_{k,J}(x-2kt)\notin[1/C,C]\}=0,\qquad t\in J .
+\end{equation}
+The inner limit superior is along the sequence.
+\end{thm}
+
+Consequently \eqref{tight} alone for bounded $M$ gives a strictly
+positive lower limit of observation, uniformly over masks.
+For growing $M$ the same holds under \eqref{fine} and \eqref{tight}.
+The label can even be constant on each block with arbitrarily
+large changes between blocks. We make no sharpness claim for $L_M$.
+Section~\ref{sec:evade} shows why allowing the changes matters.
+
+\paragraph{A test with no labels to choose.}
+Normalize $\mu$ to a probability. Draw $(k,t,x)$ from it, then draw
+$s$ uniformly in the block containing $t$. Put
+\[
+     Z=\log\frac{D(t,x)}{D(s,x+2k(s-t))}.
+\]
+Condition \eqref{tight} is equivalent to tightness of $Z$,
+meaning that the limiting upper tail probabilities for $|Z|$
+tend to zero as the threshold grows. Indeed, conditional on the
+ray and the block, $s,t$ are independent uniform times. Comparing
+both densities with the same label gives one direction by the
+union bound. Conversely take the conditional median of $\log D$
+on that ray and block as the logarithm of the label. Each deviation
+from the median by more than $b$ has conditional probability at
+least $1/2$ of giving $|Z|>b$ when paired with the other draw.
+In particular any uniform positive moment bound on $|Z|$ suffices
+for \eqref{tight}.
+
+For the staircase test of \cite{ML}, one open detector for each
+coverage $\eta$ encodes all finite words of rational patterns.
+It translates by $n$ during the last $1/n^2$ of each step of length
+$1/n$. The limiting infimum over states equals the infimum for all
+moving detectors with coverage $\eta$ per integer cell. All staircase
+slices are $(2,\eta/2)$-thick. Theorem~\ref{main} is uniform in the
+step count. Its $M$ concerns the wave, independently of that count.
+The long-time line problem asks for a positive infimum at some
+common duration for each coverage. A negative answer would disprove
+the planar static thickness assertion by \cite{Strips}.
+
+\section{Small boundary values in cones}
+Use the lower half-plane and write $z=t-ir$.
+\begin{lem}\label{cone}
+Let $E\subset[0,1]$ be compact. Suppose $U$ is holomorphic below
+the real axis, continuous up to it, and for each fixed $B,H$,
+\[
+ |U(t-ir)|\le C_{B,H}\quad
+ (0<r\le H,\ {\rm dist}(t,E)\le Br).
+\]
+Uniformly for these bounds, as $\sup_E|U|\to0$,
+\[
+ \int_E |U(t-ia)|^2dt+\int_E\int_0^4 r|U'(t-ir)|^2\,dr\,dt\to0
+\]
+for each fixed $0<a\le4$.
+\end{lem}
+\begin{proof}
+Write $\theta=P_r*\ind_E$ with $P_r(t)=r/(\pi(t^2+r^2))$.
+First, a holomorphic $V$ bounded by $K$ in
+$\operatorname{dist}(t,E)\le 5r$, $0<r\le 12$, satisfies
+\[
+ \iint_{0<r\le 6,\,{\rm dist}(t,E)\le 2r} r|V'|^2\,dt\,dr\lesssim K^2 .
+\]
+Integrate $\Delta|V|^2=4|V'|^2$ against $r$ times a smooth cutoff
+equal to one on this region above height $\epsilon$, supported in
+the larger region above $\epsilon/2$. Use a smooth function of
+$\operatorname{dist}(t,E)/r$ equal to one through $5/2$ and zero past four,
+convolved in $t$ with a smooth probability kernel of radius $r/10$.
+Derivatives of order $j\le2$ cost $O(r^{-j})$ and for $j>0$
+are confined to $\operatorname{dist}(t,E)\asymp r$ before the height cutoffs.
+The Laplacian of the test is $O(1/r)$ on this transition and on
+the two endpoint layers. Its integral in absolute value is bounded
+by integrating first in $r$ at fixed $t$. Let $\epsilon\downarrow0$.
+
+For fixed $0<\delta<1/4$ choose $B>6$ and $H>12$ so large that
+$\theta\le\delta$ on the sides and top of the cone domain
+of aperture $B$ and height $H$, by the Poisson tails.
+Take holomorphic $g$ with real part $\theta$ and put
+$V=U\exp(L(g-\delta))$. For each fixed $L>0$ and sufficiently
+small $\sup_E|U|$, $|V|\le C_{B,H}+1$ on that domain by the
+maximum principle. Indeed at its real boundary the upper limit
+is at most $e^L\sup_E|U|$. Therefore where $\theta\ge2\delta$
+inside the smaller cone,
+\[
+ |U|\le e^{-L\delta}|V|,\qquad
+ |U'|\le e^{-L\delta}(|V'|+L|g'||V|).
+\]
+The area estimate above applies to $V$, and
+$\iint r|g'|^2\lesssim |E|$ by Plancherel for the Poisson integral.
+Thus this part tends to zero by sending $L$ to infinity.
+
+On $E$ where $\theta(t,r)<2\delta$, each such $t$ has
+$|E\cap[t-r,t+r]|\lesssim\delta r$. At fixed height this exceptional
+set has length $O(\delta(1+r))$ by a grid of intervals of length $r$.
+For the derivative integral apply disk submean to $|U'|^2$ with
+radius $r/4$. On reversing integrals the original centers at each
+height are restricted to an exceptional time set of length
+$O(\delta r)$ locally, and heights are comparable. The resulting
+cost is at most $C\delta$ times the first area bound for $U$,
+with fixed aperture and height. Let $\delta\downarrow0$.
+\end{proof}
+
+\section{Propagation in many frames}
+Call a spatial weight moderate if $v(x+y)\le C(1+|y|)^C v(x)$.
+All such bounds used together have uniform constants.
+For any $I\subset\Z$ write $D_I=\sum_{k\in I}D_k$ and
+$u_I=\sum_{k\in I}u_k$. These densities and their nonzero ratios
+are moderate. In a unit interval $Q$, for bounded $t$,
+\begin{equation}\label{local}
+ |u_k|^2\lesssim D_k,\qquad \int_Q |u_I|^2\lesssim\inf_Q D_I .
+\end{equation}
+The first follows after demodulating and translating by $2kt$,
+using a smooth compact frequency cutoff equal to one on $[-1,1]$
+times $e^{-it\xi^2}$ and Cauchy--Schwarz. For all real $t$ this
+costs at most an additional polynomial in $1+|t|$ by integration
+by parts. For the second multiply by a translated bandlimited
+Schwartz function bounded below on $Q$, use bounded frequency
+overlap and sum the tails. The same argument summing over $Q$
+shows that for pieces $b_k$ supported in frequency in $[k-C,k+C]$,
+\begin{equation}\label{bessel}
+              \int v|\sum b_k|^2\lesssim\sum\int v|b_k|^2 .
+\end{equation}
+
+\paragraph{A retained part of the mask.}
+For invisible waves choose $\epsilon\downarrow0$ slowly so that
+the part of $A$ with $|u|>\epsilon\sqrt D$ has $D$-integral $o(1)$.
+Also require the centered spatial maximal function of $|u|$ over
+radii at most one to be $\le C_0\sqrt D$. On each interval
+$[j\ell,(j+1)\ell]$ this latter condition alone removes at most
+$\eta\ell/4$ for large fixed $C_0$, by the local maximal inequality
+and \eqref{local}. Call the retained set $A'$. Except on lattice
+intervals of total space-time $D$-integral $o(1)$, $A'$ retains
+at least $\eta\ell/2$ by moderation. Filling just these exceptional
+intervals thus gives a uniformly thick mask in almost every slice.
+
+\paragraph{A spatial transfer rule.}
+Consider lists indexed by $k$, dyadic $d\ge1$ and possibly passive
+parameters, with weight $v_k=D_k/D$. Suppose
+$W_{kd}=e^{-c(\dd-k)^2/d^2}Z_{kd}$ for fixed $c>0$, and
+$\sum\iint v_k|Z_{kd}|^2=O(1)$. If $\sum\int_{A'}v_k|W_{kd}|^2=o(1)$,
+the same holds after applying to $W_{kd}$ any smooth multiplier
+of $(\dd-k)/d$ from a family supported on a fixed compact set
+with all derivatives uniformly bounded.
+
+Indeed at each time divide space into intervals $Q$ of length $1/d$,
+with centers $x_Q$. Demodulate by $k$ and write $s=d(x-x_Q)$.
+Normalize by the square root of
+$B_Q=\int(1+s^2)^{-30}|Z_{kd}(x_Q+s/d)|^2ds$, omitting zero pieces.
+Then $\sum_{Q} v_k(x_Q)B_Q/d\lesssim\int v_k|Z_{kd}|^2$ by moderation
+(the exponent for $v_k$ is at most 40).
+The normalized outputs are convolutions with a Gaussian and hence
+form a normal family on the complex plane by Cauchy--Schwarz.
+They are polynomially bounded on the real axis uniformly.
+On $Q$ where $A'$ occupies fraction $\ge\delta$, vanishing
+normalized observed mean square forces uniform vanishing on
+compact sets by analytic uniqueness, even for varying subsets.
+The same follows after the multiplier by uniform Schwartz tails.
+This implication is uniform by subsequences. For a fixed threshold
+on that mean square the total weight $v_k(x_Q)B_Q/d$ above threshold
+on these intervals is $o(1)$. Below threshold use the implication,
+then send the threshold to zero. Intervals with coverage below
+$\delta$ cost $O(\delta)$ by the uniform bound. This proves the rule.
+
+\paragraph{Cone input.}
+In the $k$ frame at $y=x-2kt$, use
+\[
+ U(t)=e^{-itk^2}u(t,y+2kt).
+\]
+Extension to $t-ir$ inserts $e^{-r(\dd-k)^2}$ in the wave.
+If $(t,x)\in A'$, values at $t+s-ir$, $|s|\le Br$, $r\le H$
+have modulus $\lesssim_{B,H}\sqrt{D(t,x)}$.
+Indeed the complex heat convolution at $(t,x)$ has kernel in
+modulus bounded by $C_B r^{-1/2}\exp(-c_B z^2/r)$ at offset $z$.
+Use the local maximal bound out to one and \eqref{local} beyond.
+Hence on any block $J$ we may apply Lemma~\ref{cone} after
+rescaling time to unit length and dividing by $\sqrt\lambda$,
+on the times in $A'$ along this ray with $\lambda\le D<2\lambda$.
+One may use their closure by continuity of $U$ and the cone
+bounds with slightly larger apertures.
+
+\paragraph{Single packets.}
+First use a single block and restrict to $v_k\ge1/C$ on $A'$.
+For fixed $y$ only $O_C(1)$ dyadic $\lambda$ occur since
+$p_k(y)\le D\le C p_k(y)$. The single-height conclusion at $a=1$,
+multiplied by $p_k(y)$ after normalization and summed, gives
+\[
+            \sum_k\int_{A',\,v_k\ge1/C}v_k|e^{-(\dd-k)^2}u|^2=o(1).
+\]
+On the rest use $v_k<1/C$ and Plancherel, then $C\to\infty$.
+The spatial transfer rule with $d=1$, $c=1/2$ gives this vanishing
+for $u_k$ on all of $A'$ using symbol $\psi(s)e^{s^2}$.
+Filling exceptional intervals costs $o(1)$ by \eqref{local}.
+Spatial Logvinenko--Sereda sampling \cite{Kov} gives
+$\sum\iint v_k|u_k|^2=o(1)$. Here and below the weighted form for
+moderate weights follows by applying the unweighted result to the
+demodulated function times translates of a fixed bandlimited
+Schwartz bump, then integrating against the weight.
+
+To replace $|u_k|^2$ by $D_k$, invert the unit-band evolution
+as in \eqref{local}, obtaining $D_k\lesssim w*|u_k(t)|^2$.
+Truncate the convolution at a large fixed radius, use moderation
+there, and bound the remaining integrated error by the $L^1$
+tail since $v_k\le1$. This proves \eqref{single}.
+
+\paragraph{Simultaneous annuli.}
+Assume now both \eqref{fine} and \eqref{tight} along an invisible
+sequence. We can take labels constant on each unit $y$ cell.
+Indeed in each such cell choose a median of the distribution of
+$D(t,y+2kt)$ for uniform $t\in J$ at the cell center. For every
+other $y$ in the cell values are comparable. If an original label
+works within factor $C$ for more than half the block, the median
+is comparable to that label within $O(C)$, so the new bad
+fraction at factor $O(C^2)$ is at most the original bad fraction.
+Otherwise bound it by twice the original bad fraction.
+
+For dyadic $d\ge M$ let
+$W_{kd}=(e^{-(\dd-k)^2/d^2}-e^{-4(\dd-k)^2/d^2})u$.
+On the times of the cone input further require $D/a_{k,J}\in[1/C,C]$.
+Vertical Cauchy--Schwarz and the area conclusion give
+\[
+        \sum_{d\ge M}\int_{\text{these times}} |W_{kd}(t,y+2kt)|^2dt
+                     \le o(1)\lambda |J|
+\]
+for each dyadic level $\lambda$. Indeed the height intervals
+$[1/d^2,4/d^2]$ are disjoint up to endpoints and lie below
+$4|J|$. After weighting by $v_k$, only $O_C(1)$ levels per $y,J,k$
+are used and $\sum_k\int p_k\lesssim1$.
+
+Here are details for discarding bad ratios. In unit spatial cells
+transported at speed $2k$, $v_k$ and $D$ are comparable to their
+values at any point of the cell. For each fixed time,
+\begin{equation}\label{local2}
+ \sum_{d\ge M}\int_Q |W_{kd}|^2\lesssim \inf_Q D .
+\end{equation}
+This also holds after multiplying each difference symbol by
+$\exp((\xi-k)^2/(2d^2))$. On the unit band at $l$, the enlarged
+symbol and any fixed number of derivatives are bounded by
+\[
+ C_N\min(1,((1+|l-k|)/d)^2)(1+|l-k|/d)^{-N}.
+\]
+The squares are summable in dyadic $d$ uniformly in $k,l$.
+Insert a fixed smooth cutoff around $l$, apply convolution to
+$u_l$ using \eqref{local} and moderation, and sum by the local
+Bessel argument. This proves \eqref{local2} and its enlargement.
+Thus bad cells cost at most a constant times their $\mu$-mass,
+which tends to zero in the iterated limit since the ratio threshold
+changes only by a fixed factor within the cell. The enlarged estimate
+also supplies the global weighted budget in the transfer rule.
+Consequently for any uniform smooth family supported in
+$\epsilon\le|s|\le 4$,
+\begin{equation}\label{annuli}
+ \sum_k\sum_{d\ge M}\int_{A'}v_k
+       |\rho_{kd}((\dd-k)/d)u|^2=o(1)
+\end{equation}
+by dividing by $e^{-s^2}-e^{-4s^2}$ on that support.
+
+\section{Stopping at a local density}
+We give the changes to the shifted tree method of \cite{Int}
+in detail. Use the nested integer dyadic intervals of sizes
+$1,\ldots,P$ (powers of two) shifted by the same random integer
+uniform modulo $P$. Take $P$ more than twice the active diameter
+and at least $2M+2$. Join the at most two active top intervals
+under a common root when necessary. For each active $k$ write
+$J_d(k)$ for the sibling of its size-$d$ interval, empty if
+absent. Expectation below averages shifts. We claim
+\begin{equation}\label{sibling}
+     \mathbb E\sum_{k,d}\int_{A'} v_k|u_{J_d(k)}|^2=o(1).
+\end{equation}
+
+First, for all siblings at one $k$, their total squared norm on
+any unit cell is at most $C\inf_Q D$ by \eqref{local} and
+disjointness. Thus the contribution with $L_M v_k>\epsilon$
+is $o(1)$ for fixed $\epsilon$ by \eqref{fine} and moderation.
+On its complement for $d\le B M$ use $v_k\le\epsilon/L_M$
+and unweighted spatial Plancherel. Each $l$ occurs for at most
+$d$ indices $k$ at size $d$, giving total $O(B\epsilon)$.
+This proves vanishing for each fixed $B$.
+
+For $d\ge100M/\alpha$, $0<\alpha<1/20$, replace the sibling
+multiplier by the indicator of its union of index cells
+$[l-1/2,l+1/2]$ in coordinates $s=(\xi-k)/d$, smoothed at
+radius $\alpha$ and cut off on $|s|\le\alpha$, unchanged past
+$2\alpha$. Apply \eqref{annuli}. On band $l$ the difference
+vanishes unless $|l-k|\le4d$ and $l$ is within $2\alpha d+3$
+of a boundary, or within that distance of $k$ with some index
+within two of $l$ separated from $k$ at size $d$.
+Each event costs $O(\alpha)$ by uniform residues. For
+$d>4(|k-l|+2)/\alpha$ only the original multiplier can contribute,
+with probability $O((|k-l|+2)/d)$. These bounds also apply at
+the top boundary. Total probability summed in $d$ is
+$O(\alpha\log(2/\alpha))$. The error symbol localized to band $l$
+has uniformly bounded derivatives since $\alpha d\ge100$.
+Spatial convolution and \eqref{bessel} therefore give squared
+error at most
+$C\alpha\log(2/\alpha)\iint\sum_{k,l}v_kD_l$.
+Let $\alpha\downarrow0$ to obtain \eqref{sibling}.
+
+For dyadic $\lambda>0$ fix $0<q<1$. Put $s_I=D_I/(q\lambda)$
+and $h_I=F(s_I)$ with $F$ smooth nonincreasing, one through one
+and zero from two onwards. Use zero for the missing parent value.
+For a list $b=(b_k)$ with $b_I=\sum_{k\in I} b_k$, define
+\[
+ Y_\lambda(b)=\mathbb E\left[
+ \sum_I(h_I-h_{\mathrm{parent}(I)})|b_I|^2+
+ \sum_k(1-h_{\{k\}})|b_k|^2\right].
+\]
+This is positive. Its off-diagonal coefficients are
+$\mathbb E h_{I(k,l)}$ for the least common ancestor, and its
+diagonal is one. Write $Y_\lambda(u)$ for the list $u_k$.
+On $G_\lambda=\{\lambda\le D<2\lambda\}$ a nonroot coefficient
+is at most $C\sum_{k\in I'}v_k/q$ for sibling $I'$. Leaf
+corrections cost $C v_k/q$. Hence \eqref{sibling}, the single
+packet estimate and the original observation give
+\begin{equation}\label{small}
+            \sum_\lambda\int_{G_\lambda\cap A'}Y_\lambda(u)=o(1)
+                       \quad(q\text{ fixed}).
+\end{equation}
+
+We need a bound uniform even as $q\downarrow0$. For any moderate
+weight $v$ and pieces as in \eqref{bessel},
+\begin{equation}\label{treeB}
+        \int v Y_\lambda(b)\lesssim\sum_k\int v |b_k|^2
+                   \qquad\text{at each time}.
+\end{equation}
+Indeed each coefficient in the positive formula is bounded by a
+constant times the corresponding one for $\Psi(s)=1/(1+s)$.
+For a nonroot use the Lipschitz bound when $s_I\le2$ and
+$s_{\rm parent}\le4$, and the fixed drop of $\Psi$ when the
+parent argument exceeds four and $s_I\le2$. For $\Psi$ the
+difference is $s_{I'}/((1+s_I)(1+s_{\rm parent}))$, a moderate
+weight. Root and leaf terms are equally moderate. Apply
+\eqref{bessel} to each square and telescope. In particular we
+can majorize $\ind_{G_\lambda}$ by a constant times
+$\nu_\lambda=(D/\lambda)/(1+D/\lambda)^2$, moderate with
+$\sum_\lambda\nu_\lambda\lesssim1$.
+
+\section{Summing the variance over levels}
+Define $U(b)=\sum_{|k-l|\le10}b_k\overline{b_l}$. We prove
+\begin{equation}\label{goal}
+           \sum_\lambda\int_{G_\lambda}|Y_\lambda(u)-U(u)|
+                    \longrightarrow0
+\end{equation}
+in the iterated limit of sequence first, then $q\downarrow0$.
+
+\paragraph{Selectors.}
+Fix a large $C$ and small $\epsilon>0$. In ray coordinates
+$(t,y)=(t,x-2kt)$ take the indicator on $[0,1]$ of
+\[
+  C^{-1}\lambda\le a_{k,J}(y)\le C\lambda,\qquad
+                      L_M p_k(y)\le\epsilon\lambda .
+\]
+Smooth by convolution in $y$ and $t$ with nonnegative mass-one
+bandlimited Schwartz kernels, with spatial Fourier radius one
+and temporal Fourier radius $K M$, respectively. Call the result
+in original coordinates $b_{k\lambda}$. Here $K$ is a fixed
+large number. Write $z^\lambda_k=b_{k\lambda}u_k$. We have
+\begin{align}
+ 0\le b_{k\lambda}\le1,\quad
+ \sum_\lambda b_{k\lambda}^2&\lesssim_{C,K,N}(1+|t|)^{-N},
+ & b_{k\lambda}^2 D_k&\lesssim\epsilon\lambda/L_M .\label{select}
+\end{align}
+Indeed each input point has $O(1+\log C)$ labels and $p_k$
+is moderate. Also
+\begin{equation}\label{loss}
+         \sum_{k,\lambda}\iint\nu_\lambda D_k(1-b_{k\lambda})^2
+                          \le e+o(1)
+\end{equation}
+with $e$ arbitrarily small by choosing $K,C$ sufficiently large,
+independently of fixed $\epsilon$ in the limit superior.
+To see this, first restrict $D/\lambda$ to a large compact
+subinterval of $(0,\infty)$ by summable tails. By Jensen consider
+single convolution shifts. Shifts crossing block boundaries cost
+$O(1/K)$ in time average because $\int D$ in space is constant.
+Restrict spatial shifts to a large fixed bounded set with arbitrarily
+small tail. On translating back in space, $D$ and $D_k$ change by
+bounded factors and the label is unchanged by the time shift
+within a block at fixed ray coordinate. Density comparisons use the original time on the shifted ray. Apply \eqref{tight}
+with the enlarged comparability range and \eqref{fine}.
+These statements also cover the two end blocks.
+By \eqref{treeB}, \eqref{local} and Cauchy--Schwarz for the
+positive form, replacing $u$ by $z^\lambda$ in \eqref{goal}
+costs $O(\sqrt e)+o(1)$, uniformly in $q$.
+For $U$ simply use the bounded number of neighbors.
+
+\paragraph{Near terms.}
+For $0<|k-l|\le10$ the replacement of the off-diagonal coefficient
+by one costs $o(1)$ for fixed $q$. Indeed the probability of
+ancestor size $s>S$ is $O(1/S)$ by random shifting. For bounded
+$s$ the coefficient error on $G_\lambda$ is bounded by
+$C_q\sum_{j\in I(k,l)}v_j$. For any fixed index offset $a$,
+\[
+ \sum_k\iint D_k v_{k+a}
+ \le\sum_k\iint D_k v_k=o(1)
+\]
+by Cauchy--Schwarz and \eqref{single}. Use
+$|z_k^\lambda z_l^\lambda|\lesssim D_k+D_l$, then send $S$
+to infinity.
+
+\paragraph{Frequency shifts from the tree.}
+For dyadic $m\le |k-l|<2m$, $|k-l|>10$, let $s$ be the
+ancestor size and $d=s/m$ (also dyadic). The probability of this size is
+$\lesssim 1/d$ by separation at size $s/2$. In coordinates
+$(x,t)\mapsto(x+v+2kw/s,t+w/s)$ all derivatives of $D_I$
+are bounded by constants times $D_I$ for $k\in I$, $|I|=s$.
+The density changes by at most a polynomial factor in $(v,w)$.
+This follows from the kernel defining $p_j$ and $|j-k|\le s$.
+
+Use smooth dyadic Fourier projections in these coordinates,
+a low cutoff at radius two followed by differences of dilates.
+For dyadic $b\ge1$ the projected coefficient
+$B_{kl,s,b}$ of $\mathbb E[\ind_{\{|I(k,l)|=s\}}h_{I(k,l)}]$
+has, for space-time frequencies $(\zeta,\sigma)$, the bounds
+\begin{align}
+ |\zeta|&\le 2b,\quad |\sigma+2k\zeta|\le 2bs,\nonumber\\
+ |B_{kl,s,b}|&\lesssim_N d^{-1} b^{-N}
+       (1+D_{[k,l]}/(q\lambda))^{-N} .\label{coeff}
+\end{align}
+Here $[k,l]$ includes both endpoints in either order.
+For $b>1$ subtract a Taylor polynomial of degree $N-1$ in the
+convolution, using vanishing moments. Derivatives can be nonzero
+only where $D_I\le2q\lambda$. Moderation along the segment to
+the displaced point supplies the last factor at a polynomial
+cost absorbed by the Schwartz tail. For $b=1$ the same estimate
+uses the support of $F$. These projections converge uniformly.
+
+When $b>m/8$, summing $L^1$ norms on $G_\lambda$, then in
+$\lambda,k,l,m$ for fixed $b,d$, costs $O_N(b^{1-N}/d)$ by
+\eqref{local} and disjointness of the levels. For fixed $b,d$
+the contribution tends to zero. Indeed $b>1$ and $s$ is bounded,
+so subtract one inside the projection. Its absolute output
+before averaging is bounded by $C\sum_{j\in I}D_j/(q\lambda)$
+by moderation and the kernel estimate. Use the near-term argument
+for these bounded offsets and then dominated convergence.
+
+\paragraph{Separated products.}
+Fix $b,d$ and take $b\le m/8$. The products
+$B_{kl,s,b}z^\lambda_k\overline{z^\lambda_l}$ have Fourier overlap
+at most $C_K b^2d(1+M/m)$ at scale $m$. Indeed
+\[
+ |\zeta-(k-l)|\le 4+2b,\quad |\zeta|\asymp m,\qquad
+ |\sigma+2k\zeta-\zeta^2|\lesssim_K bs+M .
+\]
+For the original parabola this follows by subtracting two points
+$(\xi,-\xi^2)$, with first input within one of $k$. Selector shifts
+have spatial size at most one and temporal size after shear at most
+$KM$ in their own frame, costing $O_K(M+m)$ in the $k$ frame.
+Use \eqref{coeff} for the other shift. Thus there are
+$O_K(bd+M/m)$ choices for $k$ and $O(b)$ for $l$. Only boundedly
+many $m$ meet any output frequency.
+
+Let $V_\lambda$ denote this sum at fixed $b,d$ over all remaining
+$m$. Plancherel on the full space-time plane and \eqref{coeff}
+give
+\[
+ \sum_\lambda\lambda^{-1}\|V_\lambda\|_2^2
+       \lesssim_{C,K,N} b^{2-2N}d^{-1}(q+\epsilon).
+\]
+For clarity, after extracting the factors in $b,d$, the integrand
+to sum is bounded by a fixed polynomial in $1+|t|$ times
+\[
+ \sum_{\lambda,k,l}
+ \frac{b_{k\lambda}^2D_k b_{l\lambda}^2D_l}{\lambda}
+ (1+M/m)(1+D_{[k,l]}/(q\lambda))^{-2N}.
+\]
+For the term one, and also $M/m$ when $m\ge M$, sum first
+in $l$ to either side of $k$. The increments $D_l$ of the
+interval mass give a bound $O(q\lambda)$ by integration of the
+decreasing function. For $m<M$ discard the last factor and use
+\eqref{select} on the $O(m)$ choices of $l$. With $M/m$ this costs
+$O(M\epsilon\lambda/L_M)$ at each of $O(\log(2M))$ scales.
+In both bounds sum the remaining selector in $\lambda$ using
+\eqref{select} with sufficient decay, then integrate $\sum D_k$.
+This explains the logarithm in \eqref{fine}.
+
+Sum the norms in $b,d$ for $N>2$. Since
+$\sum_\lambda\lambda |G_\lambda|\le\iint D$, Cauchy--Schwarz
+bounds the separated cost by $O_{C,K}(\sqrt q+\sqrt\epsilon)$.
+Choose $K,C$ first for \eqref{loss}, then $\epsilon$ small.
+Taking the sequence limit superior followed by $q\downarrow0$
+proves \eqref{goal} since the error target was arbitrary.
+
+By \eqref{small} we have $\int_{A'}|U(u)|\to0$.
+Filling exceptional intervals costs $o(1)$ since $|U(u)|\lesssim D$.
+At each time $U(u)$ has spatial bandwidth at most 12. Spatial
+$L^1$ sampling \cite{Kov} gives $\iint |U(u)|\to0$, impossible
+since $\int U(u)\,dx=1$ by disjoint frequency supports for the
+omitted pairs. This completes Theorem~\ref{main}. \hfill$\square$
+\section{Different time resolutions on different rays}
+One can choose the time resolution locally at the price of
+extra logarithms.
+\begin{prop}\label{varray}
+For each $k$ and integer cell in $y=x-2kt$, independently choose
+a dyadic $H\ge1$ and divide $[0,1]$ into $H$ equal blocks. Suppose
+\eqref{tight} holds using these blocks and labels constant in $y$
+on the cell for each block. If, for some fixed $p>3$,
+\[
+             L(H) D_k/D\longrightarrow0\quad\text{in $\mu$-measure},
+             \qquad L(H)=H\log^p(2H),
+\]
+the sequence cannot be invisible. The choices may change along
+the sequence, with finitely many resolutions per member.
+\end{prop}
+\begin{proof}
+We give the modifications to the preceding estimates. Write
+$H_k(y)$ for the chosen resolution. The cone estimate on each
+ray cell now controls its annuli $d\ge H_k(y)$, since multiplying
+by the block length and summing still gives one. In the spatial
+transfer at each $d$, the intervals of length $1/d$ in the
+$y$ variable refine the unit cells. Thus one can restrict the
+output to the cells using this $d$, retaining the full enlarged
+input budget from \eqref{local2}. In \eqref{sibling} discard
+the bad cells for $L(H_k)v_k$ as before. At size $d\le B H_k$,
+on good cells $v_k\lesssim_{B,p}\epsilon/(d\log^p(2d))$.
+Plancherel now costs $O_{B,p}(\epsilon/\log^p(2d))$, summable
+over dyadic $d$. Smoothing larger siblings uses the restricted
+annuli with the previous unrestricted error bound.
+
+For the selector at resolution $H$, include the requirement
+$H_k(y)=H$ before smoothing and use $L(H)$ in its size test.
+Use the same spatial kernel for all resolutions and temporal
+radius $KH$ in frequency. Denote the result by $b_{k\lambda H}$,
+and let $b_{k\lambda}=\sum_H b_{k\lambda H}$. For a fixed spatial
+shift exactly one resolution is possible. Thus $b_{k\lambda}\le1$
+and $\sum_\lambda b_{k\lambda}\lesssim_{C,K,N}(1+|t|)^{-N}$.
+The proof of \eqref{loss} still works. For each fixed spatial
+shift the time convolution uses the block length on the shifted
+cell. Block crossings cost $O(1/K)$ after integration in $t,y$
+against $p_k(y)$. On noncrossings evaluate the density and both
+tests at the original time on the shifted ray. In particular
+\[
+ b_{k\lambda H}^2 D_k\lesssim\epsilon\lambda/L(H).
+\]
+All estimates except the separated products now apply unchanged.
+
+At dyadic gap $m$ first combine all selector pairs with both
+resolutions at most $m$, separately summing the selectors in each
+factor before multiplying. Their overlap bound is $O_K(b^2d)$
+since the temporal frequencies after shear added by the selectors
+are $O_K(m)$. The increment argument gives the previous $q$ term
+for these products, since the partial selectors are bounded by
+the full ones.
+
+For the rest group by maximum resolution $H>m$. Use one selector
+at $H$ and sum the opposite selectors through $H$, breaking ties
+in favor of the first factor. Fix $H$ and use overlap
+$O_K(b^2d H/m)$ in the squared estimate. Sum first over the
+index at resolution $H$, with $O(m)$ choices for each opposite
+index. Its selector times density in the squared estimate costs
+at most $C\epsilon\lambda/L(H)$ per choice. Sum the opposite
+squared selector over $\lambda$ as before. The squared bound,
+summed over $m<H$ using bounded overlap of output gap scales, is
+\[
+        O_{C,K,N}\big(b^{2-2N}d^{-1}\epsilon
+                         \log^{1-p}(2H)\big).
+\]
+The square roots are summable over dyadic $H$ for $p>3$.
+Summing also in $b,d$ proves the same separated cost as before.
+The order of limits in Section 5 completes the proof.
+\end{proof}
+
+\section{A packet array with widely varying densities}\label{sec:evade}
+A ray can encounter many different density scales even when it is
+sampled according to its own packet mass. The construction below
+uses successive random subdivisions in phase space. The directions
+of subdivision prescribe how often the projected packets meet at
+different times.
+
+\begin{prop}\label{prop:evade}
+For the smooth partition $\psi$ supported in $(-1,1)$, there are
+unit Schwartz data on the line for which, for each fixed $C\ge1$,
+\[
+ \sup_{(a_k)}\sum_{k\in\Z}\int_0^1\!\int_{\R}
+ D_k(t,x)\,\ind_{\{a_k(x-2kt)/C\le D(t,x)\le C a_k(x-2kt)\}}
+ \,dx\,dt\longrightarrow0 .
+\]
+The labels $a_k:\R\to(0,\infty)$ are arbitrary measurable functions.
+The conclusion holds uniformly in the phases of the constituent packets.
+It also holds with the indicator replaced by $\ind_{\{D\le C D_k\}}$.
+On the nonexcluded times specified below the ratio $S D/F(t)$
+is tight away from zero and infinity under $D\,dx\,dt$, uniformly
+in these phases.
+\end{prop}
+
+\begin{proof}
+Take an integer $m\to\infty$. Divide $[0,1]$ into $m$ equal intervals
+$I_h$, $1\le h\le m$. On each $I_h$ take the midpoints of $n_h=2^h n$
+equal subintervals, where $n=\lceil\exp(4^m)\rceil$.
+List all the midpoints in any order as $t_1,\ldots,t_L$.
+Put $B=L^4$ and $S=B^L$.
+Exclude times within $m^{-2}$ of the ends of the $I_h$, and
+within $1/(m^2 n_h)$ of a midpoint in $I_h$. The total excluded
+length is $O(1/m)$. At every remaining time in $I_h$,
+\begin{equation}\label{eq:evadeF}
+ F(t)=1+\sum_{i=1}^L |t-t_i|^{-1}\asymp m n_h\log n .
+\end{equation}
+Indeed the sum on the same interval is harmonic, with at most
+$O(m^2n_h)$ from the closest point. All other intervals cost at
+most $m^2L=o(mn_h\log n)$.
+
+\paragraph{A random tree.}
+On each edge of a rooted $B$-ary tree of depth $L$ put an independent
+uniform variable on $[0,1]$. At a leaf $p$ use the variables $U_i$
+along its path and define
+\[
+ (X_p,V_p)=\sum_{i=1}^L B^{L-i+1} U_i(-t_i,1),\qquad
+ P_p(t)=X_p+tV_p .
+\]
+With $w(r)=(1+r^2)^{-10}$ put
+$W(t,x)=S^{-1}\sum_p w(x-P_p(t))$.
+At each nonexcluded time
+\begin{equation}\label{eq:evadebounds}
+ \mathbb E\int W(t,x)^2\,dx\lesssim F(t)/S,\qquad
+ \mathbb E\left|\bigcup_p [P_p(t)-m,P_p(t)+m]\right|\lesssim S/F(t).
+\end{equation}
+For the first bound use $w*w\lesssim w$. For a fixed leaf and
+a second path first splitting at level $i$, integrating one
+independent variable bounds the expected pair contribution before
+normalization by $O(B^{-(L-i+1)}/|t-t_i|)$. There are at most
+$B^{L-i+1}$ such partners. Include the diagonal separately.
+
+For the second bound work in coordinates divided by $S$. Put
+$E_{L+1}=[-m,m]$ and form the random sets recursively by
+\[
+ E_i=\bigcup_{r=1}^B\big((t-t_i)U_r+B^{-1}E_{i+1,r}\big),
+\]
+with independent uniforms and independent copies of $E_{i+1}$.
+Then $E_1$ is the required rescaled union. Write $s_i=\mathbb E|E_i|$.
+A child covers $x$ with probability $p(x)$ supported in a fixed
+interval of length $A_i=|t-t_i|+2(m+2)/B$, since all subsequent
+sets lie in $[-m-2,m+2]$. Also $\int p=s_{i+1}/B$.
+Independence and Jensen's inequality give
+\[
+ s_i=\int [1-(1-p)^B]\le A_i[1-(1-s_{i+1}/(BA_i))^B],
+ \qquad s_i^{-1}\ge s_{i+1}^{-1}+c/A_i .
+\]
+For the last step use $1-(1-u/B)^B\le u/(1+c u)$ on $[0,B]$
+for an absolute $c>0$. On $[0,2]$ the left side is at most
+$1-(1-u/2)^2$ by monotonicity in $B$, and above two it is at most one.
+Since $A_i\asymp |t-t_i|$ on the retained times, summation proves
+\eqref{eq:evadebounds}.
+
+\paragraph{Realizing the array.}
+Fix a large integer $A$. Round $(X_p,V_p)$ to $(j,2k)$ with
+$j,k\in A\Z$, and retain one leaf per distinct pair.
+With probability at least $3/4$ at least $c_A S$ leaves remain.
+Indeed the expected number of ordered pairs rounding together
+is $O_A(S)$. Per leaf the last-level partners cost $O_A(1)$ by
+integrating one uniform variable. For a split with $r=L-i+1\ge2$
+levels remaining, integrate the two successive independent shifts
+on one branch. Their determinant has modulus
+$B^{2r-1}|t_i-t_{i+1}|\gtrsim B^{2r-1}/(mL)$ by midpoint spacing.
+Thus these partners cost $O_A(mL\sum_{r\ge2} B^{1-r})$ per leaf.
+Use Markov and Cauchy--Schwarz on the occupancies.
+
+Let $g$ be unit Schwartz with smooth Fourier transform supported in
+$(-1/4,1/4)$. Normalize the sum
+\[
+ f_0(x)=S^{-1/2}\sum_{(j,k)\ \mathrm{retained}} z_{jk} e^{ikx}g(x-j),
+ \qquad |z_{jk}|=1.
+\]
+On the preceding event its squared norm is bounded above and below
+by positive constants depending on $A,g$. Different carriers are
+orthogonal and the Gram row sum off the diagonal within one carrier
+is less than $1/2$ for large $A$ by rapid decay. For the normalized
+data, only $|l-k|\le1$ can contribute to $u_l(0)$. The finitely many
+demodulated shapes are Schwartz. Cauchy--Schwarz with summable
+translate weights, followed by convolution with $w$, gives
+\[
+ D_l(t,x)\lesssim_A S^{-1}
+   \sum_{(j,k):\,|k-l|\le1}w(x-2lt-j).
+\]
+In particular $D_l\lesssim_A S^{-1}$ and $D\lesssim_A W$ on $[0,1]$,
+since rounding and changing the velocity by at most two shift centers
+by a bounded distance. The integral of $D$ is constant in time and
+comparable to one by the partition property and Plancherel.
+
+We give uniform tail bounds on the nonexcluded times. For $r\ge1$
+the mass where $D>rF(t)/S$ costs at most
+$C_A S\int W^2/(r F(t))$ at each time. For the mass where
+$D<F(t)/(rS)$, thicken the projected points by $r^{1/8}$.
+The expected length of this union is at most
+$C r^{1/8} S/F(t)$ by the same recursion as in \eqref{eq:evadebounds},
+since replacing $m$ by $r^{1/8}$ in $A_i$ gives
+$A_i\le C r^{1/8}|t-t_i|$ on these times. Inside the union
+multiply its length by $F(t)/(rS)$, and outside it the whole
+mass costs $O_A(r^{-19/8})$ by the tail of $w$.
+These phase-independent bounds integrated over nonexcluded times
+have combined expectation $O_A(r^{-7/8})$. Sum them for
+$r=2^j$, $j\ge0$, with weights $2^{j/2}$. The expectation stays
+bounded, so by Markov we may choose one realization satisfying
+the occupancy event and a bounded weighted sum. For this choice,
+uniformly in the phases and every $r\ge1$,
+\[
+ \iint_{\substack{t\ {\rm nonexcluded}\\
+                  S D(t,x)/F(t)\notin [r^{-1},r]}}
+                D(t,x)\,dx\,dt \lesssim_A r^{-1/2}.
+\]
+In particular setting $r=m$ costs $o(1)$ mass, as does dropping
+the excluded times.
+
+For each fixed $l,y=x-2lt$, a label $a_l(y)$ is compatible with the
+range $F(t)/(mS)\le D\le mF(t)/S$ and \eqref{eq:evadeF} in at most $O_C(1+\log m)$
+of the $I_h$, since $n_h$ doubles. Integrating in $t$ first now
+costs $O_C((1+\log m)/m)$ of the mass since $D_l(t,y+2lt)$ is
+independent of time. The assertion about $C D_l$ follows from
+$D_l\lesssim_A S^{-1}$ and $\inf F(t)/m\to\infty$ on the retained times.
+\end{proof}
+
+\begin{thm}\label{array}
+For the arrays constructed above, observation on $[0,1]$ has
+a strictly positive lower limit for fixed thickness, uniformly
+in all phases and moving masks.
+\end{thm}
+\begin{proof}
+Take $M=m$ and assign the same label $m n_h\log(n)/S$ to every
+ray during $I_h$. The uniform tail bound and \eqref{eq:evadeF}
+give \eqref{tight}. On the good range with $r=m$,
+$L_M D_k/D\lesssim_A m^2\log(2m)/F(t)=o(1)$ uniformly.
+The exceptional mass tends to zero. Apply Theorem~\ref{main}
+to any putative invisible subsequence.
+\end{proof}
+
+\section{Scope and precedents}
+The packet condition is a test on the wave. The argument gives
+no general bound on the time resolution needed for \eqref{tight}
+in relation to \eqref{fine}. In particular, failure of a proposed
+assignment of labels says nothing by itself about the existence
+of a detector with small observation. A counterexample would have
+to defeat every assignment allowed by Theorem~\ref{main}.
+
+The static line results of \cite{HWW,SSY} and observation from
+a given measurable space-time set on a fixed circle \cite{BuZ}
+involve different uniformity questions. Here the mask can be chosen
+after seeing the wave. The cone method draws on classical local
+area integrals \cite{Cal} and the analytic projections in \cite{ML}.
+The shifted tree and the difference count come from \cite{Int}.
+The use of a different density label on each short part of a ray
+requires summing over levels, including the overlap loss at small
+frequency gaps. Related upper bounds and limitations on general
+weighted approaches appear in \cite{KK,MT}. The branching example
+is related to projection estimates for random Cantor sets
+\cite{Zh,VV}. The prescribed changes in orientation allow us to
+test time-dependent labels against all fixed labels.
+This working paper has undergone AI-assisted checks. No human
+review or certification of priority is claimed.
+
+\begin{thebibliography}{HWW}\small
+\bibitem{Cal} A. P. Calder\'on, On the behaviour of harmonic functions at the boundary, Trans. Amer. Math. Soc. 68 (1950), 47--54.
+\bibitem{MT} H. Cairo, I. G. Fenves, V. Kova\v c, I. Oliveira, D. Zakharov and R. Zhang, \href{https://arxiv.org/abs/2611.22465}{Power loss for the local Mizohata--Takeuchi estimate on smooth hypersurfaces}, arXiv:2611.22465.
+\bibitem{SSY} P. Su, C. Sun and X. Yuan, \href{https://doi.org/10.1016/j.jfa.2024.110695}{Quantitative observability for one-dimensional Schr\"odinger equations with potentials}, J. Funct. Anal. 288 (2025), 110695.
+\bibitem{Zh} S. Zhang, \href{https://doi.org/10.4171/RMI/1138}{The exact power law for Buffon's needle landing near some random Cantor sets}, Rev. Mat. Iberoam. 36 (2020), 537--548.
+\bibitem{VV} D. Vardakis and A. Volberg, \href{https://doi.org/10.1016/j.jmaa.2023.127622}{The Buffon's needle problem for random planar disk-like Cantor sets}, J. Math. Anal. Appl. (2024), 127622.
+\bibitem{ML} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/moving-line.pdf}{Moving thick detectors, convex paths and Talbot refocusing}, working paper.
+\bibitem{Int} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/intersections.pdf}{Planar observation at the scale of ray intersections}, working paper.
+\bibitem{KK} J. Kim and H. Ko, Weighted wave envelope estimates for the parabola,
+\href{https://arxiv.org/abs/2511.04503}{arXiv:2511.04503}.
+\bibitem{Kov} O. Kovrijkine, Some results related to the
+Logvinenko--Sereda theorem, \href{https://doi.org/10.1090/S0002-9939-01-05926-3}{Proc. Amer. Math. Soc. 129 (2001), 3037--3047}.
+\bibitem{Strips} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/strips.pdf}{Overlapping rational strips and moving detectors}, working paper.
+\bibitem{HWW} S. Huang, G. Wang and M. Wang, \href{https://doi.org/10.1007/s00220-022-04454-2}{Observable sets, potentials and Schr\"odinger equations}, Commun. Math. Phys. 395 (2022).
+\bibitem{BuZ} N. Burq and H. Zhu, \href{https://arxiv.org/abs/2509.23965}{Observability of Schr\"odinger propagators on tori in rough settings}, arXiv:2509.23965.
+\end{thebibliography}
+\end{document}

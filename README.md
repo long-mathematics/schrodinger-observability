@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -48,6 +48,16 @@ On the line, even an arbitrarily fast detector sees a uniform fraction of the wa
 For every fixed observation time, the worst observed fraction in this experiment converges to the infimum over all measurable moving detectors with that coverage in every lattice unit cell. Each stage has a positive bound. **Can the limit be zero for every duration at some fixed coverage?**
 
 Repeated refocusing is one way a wave might try to hide. The paper rules it out for periodic Gaussian frequency combs as bandwidth divided by period grows, even when the detector can change at every instant. The [18 numerical trials](checks/moving-line/) test more general superpositions. Their values are estimates for particular waves. The [audit](audits/moving-line.md) explains why these tests leave the limit open.
+
+### What would a wave escaping the staircase look like?
+
+Split the wave into bands of unit frequency width and follow each at its group velocity. A packet can travel a long way in one second. Other packets cross its path, sometimes by the thousands. The [changing scales theorem](papers/stairs.pdf) tests how much their combined local energy varies during the trip.
+
+**Try two times on the same path.** Pick a ray in proportion to its packet energy, then sample two times independently. If the ratio of the total smoothed densities at those times stays between fixed positive bounds outside an arbitrarily small fraction of samples, observation is uniform over all moving thick detectors. The bounds may depend on the tolerated fraction. This test applies to sequences of waves, including ones whose bandwidth grows without limit.
+
+A branching construction defeats this test over the full interval. Its packets encounter so many different densities that no single prediction for each ray works. Yet **every choice of phases in the construction is observable**. Comparing times within shorter blocks works, provided individual packets contribute sufficiently little to the total density. The theorem even allows different rays to use different block lengths.
+
+The [audit](audits/stairs.md) explains the remaining restriction. The [finite searches](checks/stairs/) let an adversary adjust both the phases and the observed pixels. They illustrate how a detector can miss much of the signal while the question of a uniform positive lower bound stays open.
 
 ### Why angular interference matters
 
@@ -99,6 +109,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can a wave hide where many packets cross? | [Observation at changing scales of packet overlap](papers/stairs.pdf) | [TeX](papers/stairs.tex) · [Audit](audits/stairs.md) |
 | Can a detector move too fast? | [Moving thick detectors, convex paths and Talbot refocusing](papers/moving-line.pdf) | [TeX](papers/moving-line.tex) · [Audit](audits/moving-line.md) |
 | Why does the quadratic cutoff matter? | [Overlapping rational strips and moving detectors](papers/strips.pdf) | [TeX](papers/strips.tex) · [Audit](audits/strips.md) |
 | Can a wave hide as the period grows? | [How far must a periodic counterexample go?](papers/periods.pdf) | [TeX](papers/periods.tex) · [Audit](audits/periods.md) |
