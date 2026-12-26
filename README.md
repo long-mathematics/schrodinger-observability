@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -21,6 +21,7 @@ The same bound has to work for arbitrarily high frequencies. **The general plana
 | A pattern repeating in one direction | A single period suffices in the plane. The bound uses an upper limit on its length. There is no condition of repetition in the other direction. |
 | Overlapping detectors | A finite union of radial or singly periodic components in the plane can be thick even if each component has arbitrarily large gaps. The components may have different centers, directions and periods. |
 | Arbitrary thick planar detector | We can observe a wave with a positive fraction of its energy in a single angular window per energy interval, or with enough energy spread across angular momentum within narrow directions. The remaining modes may interfere arbitrarily. |
+| Moving detector on the line | Every convex or concave translation of a thick set works at every positive time. The lower bound is independent of the speed and curvature. |
 | Moving detector on the circle | A lower bound depends only on the observed space-time area fraction over one period. Some time slices can be empty. The convex-spectrum proof is an alternative to a deduction from [Nazarov’s theorem](https://www.mathnet.ru/eng/aa397). |
 
 ### Can a wave hide as the period grows?
@@ -37,6 +38,16 @@ In both regimes, a deletion occupying at most a fraction $\kappa$ of each cell c
 The paper shows that even dividing the planar cutoff by $\log(2+M)$ would answer this moving question affirmatively. Conversely, a positive answer on the line would lower the planar cutoff to $c_0 M^{4/3}$. A negative answer would give a counterexample to the full planar thickness conjecture. The [moving-detector experiments](checks/strips/) and the [proof audit](audits/strips.md) explain what remains open.
 
 An explicit twelve-wave example shows how small the signal can be. Even with half of every unit square covered, the observed fraction can fall below **3.33%** for any prescribed duration. The [counterexample search](checks/periods/) also explores waves on several nearby energy circles. None of the trials shows that the fraction can approach zero at fixed coverage.
+
+### Can a detector move too fast?
+
+On the line, even an arbitrarily fast detector sees a uniform fraction of the wave if its position follows a convex or concave path. The [moving-detector paper](papers/moving-line.pdf) also allows a rough perturbation of that path, including almost every Brownian path with a bound that can depend on the realization.
+
+**One fixed detector captures the entire open question.** For each coverage fraction, build an open set containing every finite sequence of admissible rational patterns on unit cells. Slide it forward in steps. At stage $n$ the detector holds still for most of each $1/n$ time interval, then travels $n$ units during the final $1/n^2$. Shifting the initial wave selects which sequence of patterns it sees.
+
+For every fixed observation time, the worst observed fraction in this experiment converges to the infimum over all measurable moving detectors with that coverage in every lattice unit cell. Each stage has a positive bound. **Can the limit be zero for every duration at some fixed coverage?**
+
+Repeated refocusing is one way a wave might try to hide. The paper rules it out for periodic Gaussian frequency combs as bandwidth divided by period grows, even when the detector can change at every instant. The [18 numerical trials](checks/moving-line/) test more general superpositions. Their values are estimates for particular waves. The [audit](audits/moving-line.md) explains why these tests leave the limit open.
 
 ### Why angular interference matters
 
@@ -88,6 +99,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can a detector move too fast? | [Moving thick detectors, convex paths and Talbot refocusing](papers/moving-line.pdf) | [TeX](papers/moving-line.tex) · [Audit](audits/moving-line.md) |
 | Why does the quadratic cutoff matter? | [Overlapping rational strips and moving detectors](papers/strips.pdf) | [TeX](papers/strips.tex) · [Audit](audits/strips.md) |
 | Can a wave hide as the period grows? | [How far must a periodic counterexample go?](papers/periods.pdf) | [TeX](papers/periods.tex) · [Audit](audits/periods.md) |
 | What if rough rays cross at many scales? | [Planar observation at the scale of ray intersections](papers/intersections.pdf) | [TeX](papers/intersections.tex) · [Audit](audits/intersections.md) |

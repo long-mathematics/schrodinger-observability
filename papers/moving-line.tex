@@ -1,0 +1,601 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\av}{\mathop{\rm avg}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\color{teal}\small SCHR\"ODINGER OBSERVATION ON THE LINE}\\[5pt]
+{\Large\bfseries Moving thick detectors, convex paths and Talbot refocusing}\\[6pt]
+Christopher D. Long\\[3pt]
+{\small 26 December 2026 \quad $\cdot$ \quad AI-generated working paper}
+\end{center}
+
+\begin{abstract}
+We prove observation at every positive time from a measurable thick
+detector translated along any convex path, uniformly in its speed
+and curvature. A time-dependent deformation is allowed under an
+averaged square-root modulus on a spatial primitive. This includes
+almost every Brownian translation. For unrestricted measurable
+motion we reduce the exact worst observation fraction to one fixed
+open detector translated along a prescribed sequence of increasing
+staircases. We exclude a class of periodic refocusing examples by
+a uniform small-value estimate for Gaussian theta sums, and derive
+a necessary failure of local spectral compactness. Positivity of the
+staircase limit remains open.
+\end{abstract}
+
+\section{The uniform question}
+Write $D=-i\partial_x$, $u(t)=e^{-itD^2}f$, $\norm f_2=1$, and
+\[
+ {\cal O}_T(f,A)=\frac1T\int_0^T\int_{A_t}|u(t,x)|^2\,dx\,dt .
+\]
+A slice is $(\ell,\eta)$-thick if every interval of length $\ell$
+contains at least $\eta\ell$ of it, where $0<\eta\le1$.
+All space-time sets are measurable and slice conditions are
+required almost everywhere in time.
+
+The question is whether for each $\ell,\eta$ some common positive
+time gives a positive infimum over data and all such moving detectors.
+A bound at one time gives a bound at every larger time up to a factor
+two by subdivision. It is equivalent to ask for a positive infimum at
+some time for each $\eta$ under coverage $\eta$ in each lattice unit
+cell. Such coverage implies $(2,\eta/2)$-thickness, and the other
+implication follows by rescaling space and time.
+
+The static line problem falls under \cite{HWW}. On a fixed circle
+see \cite{BuZ} for measurable space-time observation. Uniformity in
+both the mask and spatial period is important here. By the reduction
+in \cite{Strips}, failure of the long-time statement would disprove
+planar static thickness. A positive answer would give a planar
+periodic estimate above frequency $c\max(1,N/T)^{4/3}$ for square
+period $N$ at sufficiently large times, leaving other regimes open.
+
+\section{A class with a uniform lower bound}
+Write $A_t=B_t+b(t)$. Suppose the slices $B_t$ are
+$(\ell,\eta)$-thick and
+\begin{equation}\label{primitive}
+ \ind_{B_t}(x)=a(t,x)+\partial_x F(t,x),\quad a\ge\eta,\quad
+ \norm{F}_\infty+\norm{\partial_x F}_\infty\le C,
+\end{equation}
+where $F$ is real and the derivative is distributional. Assume
+\begin{equation}\label{modulus}
+ \int_0^{T-h}\norm{F(t+h,\cdot)-F(t,\cdot)}_\infty\,dt
+              \le C\sqrt h,\qquad 0<h<T .
+\end{equation}
+\begin{thm}\label{positive}
+For each $T>0$, under \eqref{primitive}--\eqref{modulus} and
+for every finite convex or concave path $b$ on $[0,T]$,
+\[
+                 {\cal O}_T(f,A)\ge c(T,\ell,\eta,C)>0 .
+\]
+The constant is independent of the path.
+\end{thm}
+
+For a static thick set $E$ put $g=\ind_E$ and take
+\[
+ a(x)=\ell^{-1}\int_0^\ell g(x+r)\,dr,\qquad
+ F(x)=-\int_0^\ell(1-r/\ell)g(x+r)\,dr.
+\]
+Then $F'=g-a$ and $F$ is Lipschitz with constant at most one.
+For $B_t=E+d(t)$ translate these functions by $d(t)$.
+It suffices that $\int_0^{T-h}|d(t+h)-d(t)|\,dt\le C_1\sqrt h$.
+This includes bounded variation and $1/2$-H\"older perturbations.
+A bounded number of convex or concave pieces is allowed by using
+a fixed-length subinterval of a longest piece.
+
+\paragraph{Brownian translations.}
+Almost surely standard Brownian motion $W$ satisfies this
+integrated condition on every bounded interval. Indeed on $[0,L]$
+for positive integer $L$, the integral of $|W(t+h)-W(t)|$
+over $0\le t\le L$ has expectation $L\sqrt{2h/\pi}$
+and variance at most $2L h^2$ by independence of disjoint
+increments and Cauchy--Schwarz. Chebyshev and Borel--Cantelli
+give the claim on dyadic increments $h=2^{-j}$. Sum along
+the binary expansion of any $h\le1$, using the triangle
+inequality on shifted intervals and path continuity.
+The geometric tail is $O(\sqrt h)$, and larger $h$ are
+handled by boundedness. The observation constant may depend
+on the path. The evolution itself is deterministic.
+
+\subsection{A simultaneous frequency selection lemma}
+Here and below invisibility on a fixed interval means that
+the observed integral tends to zero along a sequence of unit
+states and varying masks. The next lemma does not require
+\eqref{primitive} or \eqref{modulus}.
+
+\begin{prop}\label{bands}
+For invisible waves on $[0,T]$ with uniformly thick slices,
+every fixed bounded frequency interval has vanishing mass.
+For each fixed $0<\delta<1/10$ one can select normalized
+invisible waves for the same masks, after passing to a subsequence,
+supported on $|\xi-c|\le\delta |c|$ with $|c|\to\infty$.
+\end{prop}
+
+\paragraph{Hardy estimates.}
+We give a proof of the simultaneous propagation step related to
+\cite{Cyl}. For a lower half-plane Hardy $H^2$ function $U$ write
+$U_r(t)=U(t-ir)$ and let $E$ be a measurable boundary set.
+All estimates may be summed or integrated in passive parameters,
+with $E$ allowed to depend on them. Let $\theta=P_r*\ind_E$
+for the Poisson kernel $P_r(t)=r/(\pi(t^2+r^2))$, and take
+analytic $g$ with real part $\theta$.
+Set $b=e^{-\lambda g}$ and $G=U/b$, $\lambda>0$. Then
+\[
+ \norm{G}_{H^2}^2\le \norm{U_0}_2^2+
+                         e^{2\lambda}\norm{\ind_E U_0}_2^2 .
+\]
+If the rightmost unweighted observed norm tends to zero and
+the full norms stay bounded, so do the full norms of $G$ for
+fixed $\lambda$. On $E\cap\{\theta\ge d\}$ the observed squared
+norm of $U_r$ is bounded by $e^{-2\lambda d}\norm G_{H^2}^2$.
+The remaining set $S$ occupies at most $2\pi dr$ in each
+interval of length $r$ by testing $\theta$ at a visit.
+Hence $P_r*\ind_S\le C d$ and submean gives cost
+$C d\norm{U_0}_2^2$. This proves propagation of invisibility
+to arbitrary heights, even different heights in different fibers.
+
+For all dyadic heights simultaneously we use
+\begin{equation}\label{hardy}
+ \sum_{j\in\Z}\int_E |U_{2^j}-U_{2^{j+1}}|^2
+                    \le \frac C\lambda\norm{G}_{H^2}^2 .
+\end{equation}
+Indeed vertical Cauchy--Schwarz bounds the left side by
+$C\int_0^\infty\int_E r|U'(t-ir)|^2\,dt\,dr$.
+Poisson submean from height $r/2$ for $U'$ bounds this
+by $C\iint \theta r|U'|^2$. Since
+$\theta|b|,\theta|b|^2\le C/\lambda$, the product rule gives
+\[
+ \theta |U'|^2\le (C/\lambda)
+      \left(|G'|^2+|(\sqrt b\,G)'|^2\right).
+\]
+Here $\sqrt b=e^{-\lambda g/2}$ and one uses
+$b'G=2\sqrt b\,((\sqrt b\,G)'-\sqrt b\,G')$.
+Apply $\iint r|H'|^2=\norm H_{H^2}^2/4$ by Plancherel to
+both functions. This proves \eqref{hardy}. First take the
+sequence limit, then $\lambda\to\infty$.
+
+\paragraph{Application to waves.}
+For finite spectral support in a bounded interval (or compact
+Fourier support on the line), apply these estimates in time to
+\[
+ U(t,x)=\frac{u(t,x)}{1+it},\qquad
+ U_r(t,x)=\frac{e^{-rD^2}u(t,x)}{1+r+it}.
+\]
+The mask is empty off $[0,T]$. These are Hardy extensions by
+the nonnegative energies and the Laplace integral for the
+denominator. Their integrated boundary squared norm is $\pi$.
+Approximation gives the same conclusions for general data.
+The estimates hold for lists with bounded total squared norm
+and vanishing total observation. For bounded heights, removing
+the denominators on $[0,T]$ costs a fixed factor. In particular
+arbitrary translated Gaussians $e^{-r(D-v)^2}$, $0<r\le C_0$,
+preserve invisibility by the Galilean change of frame
+$x\mapsto x+2vt$ with simultaneous translation of the mask.
+Heights and velocities may vary across the list.
+
+Thus any fixed continuous compactly supported cutoff in
+$(D-v)/R$, $R\ge1$, also preserves invisibility by uniform
+approximation with linear combinations of translates of Gaussians
+in that variable. This approximation follows from Gaussian
+approximate identities and finite Riemann sums. A compact cutoff
+equal to one on any fixed bounded frequency interval now has
+vanishing norm by spatial sampling at each time
+\cite[Theorem 3]{Kov}.
+
+For dyadic $d\ge1$, put $r=d^{-2}$. By two consecutive differences in \eqref{hardy}, the list
+$(e^{-rD^2}-e^{-4rD^2})u$ has vanishing total observation. To
+remove the denominators, the squared error at each $r$ costs
+$O_T(r^2)$ and tends to zero for fixed $r$ by single-height
+propagation. The total input squared norm is bounded by
+telescoping the nonnegative multipliers. Apply a fixed finite
+family of smooth cutoffs in $\xi/d$ covering
+$1\le|\xi|/d\le2$ by intervals of relative radius $\delta$,
+with squared sum at least one there. The difference multiplier
+is bounded below on this annulus. The resulting list therefore
+has nonvanishing total squared norm, escaping to $d\to\infty$,
+and vanishing total observation. Selection by the ratio of
+these quantities proves Proposition~\ref{bands}. \hfill$\square$
+
+\subsection{Flux in a moving frame}
+\begin{proof}[Proof of Theorem~\ref{positive}]
+Reflect space for the concave case. Subtract a supporting affine
+function of $b$ at $T/2$, translating and boosting the wave
+accordingly. Indeed boosting the initial state by $e^{ivx}$
+translates its evolving density by $2vt$. Now $b'\le0$ on the
+first half and $b'\ge0$ on the second, almost everywhere.
+
+If the claim fails, apply Proposition~\ref{bands} in this frame.
+For the selected wave put $R=|c|$ and choose
+$I=[T/8,3T/8]$ when $c>0$, $I=[5T/8,7T/8]$ when $c<0$.
+In coordinates $y=x-b(t)$ put
+\[
+ \rho(t,y)=|u(t,y+b(t))|^2,\qquad
+ j(t,y)=2\,{\rm Im}(\overline u\,u_x)(t,y+b(t)).
+\]
+They satisfy
+\[
+ \partial_t\rho+\partial_y(j-b'\rho)=0,\qquad
+ \norm{j-2c\rho}_1,\ \norm{\partial_y\rho}_1\le2\delta R
+\]
+at each regular time, by demodulating and using Cauchy--Schwarz.
+On $I$, $m=(2c-b')^{-1}$ has supremum and total variation
+$O(1/R)$ by monotonicity and the choice of sign.
+
+Convolve $F$ in time on scale $h=A/R^2$ with a smooth probability
+kernel supported in $[-h,h]$. Take $A$ fixed and $R$ sufficiently
+large so that there are no endpoint issues. By \eqref{modulus}
+and cancellation of the derivative kernel,
+\[
+ \int_I\norm{F-F_h}_\infty\le C'\sqrt h,\qquad
+ \int_I\norm{\partial_t F_h}_\infty\le C'/\sqrt h .
+\]
+The error in replacing $\partial_y F$ by $\partial_y F_h$
+against $\rho$ is at most $2C'\delta R\sqrt h$ by integration
+by parts in space. Next
+\[
+ \iint_I \partial_y F_h\,\rho
+ =\int_I m(t)\int_\R\partial_y F_h(j-b'\rho)\,dy\,dt
+       +O_C(\delta T).
+\]
+Here and below $\iint_I$ uses all space and times in $I$.
+The inner integral equals
+$(d/dt)\int F_h\rho-\int(\partial_t F_h)\rho$.
+Integrate the first term against the bounded-variation function
+$m$. Since $\int\rho=1$, endpoints and variation cost $O_C(1/R)$.
+These identities hold by spatial truncation and smoothing, or the
+weak continuity equation. Each convex path is Lipschitz on the
+chosen interior interval, with no such bound entering the answer.
+Thus
+\[
+ \iint_I\ind_{B_t}\rho\ \ge\
+ \eta T/4-C''(\delta\sqrt A+A^{-1/2}+R^{-1}+\delta T).
+\]
+Take $A$ large first and then $\delta$ small, before selecting
+the sequence. This contradicts invisibility.
+\end{proof}
+
+\section{One open set and a prescribed motion}
+A uniformity issue remains even among translations of a single
+detector. Let $b(T,\eta)$ denote the infimum of $\mathcal O_T$
+over unit line data and all measurable moving masks with coverage
+at least $\eta$ in each lattice unit cell at almost every time.
+For $n\ge2$ and $j\ge0$ let $\beta_n$ hold the value $jn$ on
+\[
+ [j/n,(j+1)/n-n^{-2}]
+\]
+and then increase linearly to $(j+1)n$ in the remaining $n^{-2}$.
+Its speeds are zero and $n^3$.
+
+\begin{thm}\label{stairs}
+For each $\eta$ there is a single open set $E_\eta$ with coverage
+at least $\eta$ per lattice unit cell, independent of $T$, such that
+for every $T>0$
+\[
+ b(T,\eta)=\lim_{n\to\infty}\ \inf_{\norm f_2=1}
+               \mathcal O_T(f,E_\eta+\beta_n(t)).
+\]
+The limit is unchanged if every ramp uses any fixed smooth increasing
+interpolation flat at both ends. In particular the moving question
+is equivalent to positivity of these limits at some $T$ for each
+$\eta$.
+\end{thm}
+\begin{proof}
+Let the alphabet be all finite unions of open rational intervals
+in $(0,1)$ of measure at least $\eta$, including $(0,1)$.
+Concatenate all finite words over this countable alphabet on the
+positive integer cells and fill the negative cells by open interiors.
+Call the union $E_\eta$. During holds, integer translations preserve
+the lattice condition. During ramps, fill the entire line at cost at
+most $(nT+1)/(n^2T)$ in normalized observation. This gives the
+lower limit inequality for every state. The original translated
+sets are always $(2,\eta/2)$-thick.
+
+For the reverse bound, fix a trial $f,A$ and an integer window
+$[-L,L]$ outside which the time-integrated mass is small. On
+this window we can approximate $A$ in measure by alphabet letters
+on each cell, piecewise constant on finitely many time intervals.
+Indeed the alphabet is dense in the admissible sets for the
+symmetric difference metric, by regularity and adding arbitrarily
+small extra length when needed. Take the first approximant of
+given accuracy for each slice, a measurable choice by Fubini.
+Truncate the countable list in measure and approximate the finitely
+many time sets by finite unions of intervals, resolving overlaps
+by priority. Errors in measure give small weighted errors by
+absolute continuity for this fixed wave. Approximating the time
+endpoints by multiples of $1/n$ now works for all large $n$.
+
+For $n>2L$ the blocks $[-L,L]-jn$ are disjoint up to endpoints.
+Place the desired letters for the $j$th time step on the corresponding
+block and fill all gaps with the full letter. This finite word
+occurs somewhere in $E_\eta$. Translate the initial state by the
+matching integer displacement. On every hold the desired detector
+is reproduced on the translated window, while ramps have vanishing
+total length. Let the approximation errors tend to zero and take
+the infimum. The proof uses no information about the interpolation
+on the ramps.
+\end{proof}
+
+For each fixed $n$ the translated pattern is observable by
+Theorem~\ref{positive} because its displacement is Lipschitz.
+Its guaranteed constant there depends on $n$. Even the fraction
+of time spent moving tends to zero in Theorem~\ref{stairs}.
+A bound uniform in $n$ cannot be inferred from these facts.
+
+\section{Can repeated refocusing defeat observation?}
+We now let the mask vary arbitrarily in time. Work on a circle
+of length $N\ge1$ with probability measure, assuming the lifted
+mask is thick on the line. Put $e(x)=\exp(2\pi i x)$.
+We allow arbitrary real linear and quadratic phases.
+
+\begin{thm}\label{theta}
+Fix $T>0$, $\ell,\eta>0$. For initial data proportional to
+\[
+       \sum_{m\in\Z}e^{-\pi m^2/B^2}
+             e\big(m x/N+\alpha m-\beta m^2\big),
+\]
+the observation fraction has strictly positive uniform lower
+limit as $B/N\to\infty$, independently of $N,\alpha,\beta$
+and all moving $(\ell,\eta)$-thick masks. The same holds with
+an arbitrary integer shift of the carrier indices.
+\end{thm}
+
+\begin{proof}
+Initial linear phase and carrier shifts translate the mask,
+possibly with constant velocity. We absorb them. At time $t$
+put $s=\beta+2\pi t/N^2$. Choose a reduced fraction $a/b$ with
+$1\le b\le\lfloor B\rfloor$ and $|\delta|=|s-a/b|\le
+1/(b\lfloor B\rfloor)$ by Dirichlet approximation. Write
+\[
+ c=1+2iB^2\delta,\quad
+ l=\begin{cases}1&b\text{ odd},\\2&b\text{ even},\end{cases}
+ \qquad L=lN/b,\quad W=N|c|/B,\quad D_*=W/L .
+\]
+Here $D_*\le5$ for large $B$.
+The discrete Fourier coefficients of $e(-am^2/b)$ modulo $b$
+have modulus $\sqrt{l/b}$ on a coset of step $l$ and vanish
+elsewhere. Indeed squaring the finite sum and differencing by
+$h$ leaves only residues $b\mid 2h$, hence only zero and,
+for even $b$, $b/2$ with alternating sign as the Fourier
+index varies.
+
+Expand by these coefficients and apply Poisson summation to
+the remaining Gaussian. The centers are equally spaced by $L$
+on the line. Around any center $x_0$, put $y=(x-x_0)/L$.
+Up to a scalar of modulus $\sqrt{B/D_*}$ the exact unnormalized
+wave on $|y|\le1/2$ is
+\begin{equation}\label{thetaform}
+ F(y)=\sum_{j\in\Z} z_j
+       \exp\left[-\pi(1-2i B^2\delta)(y-j)^2/D_*^2\right],
+ \qquad |z_j|=1 .
+\end{equation}
+Indeed the transform of $e^{-\pi c m^2/B^2}$ has prefactor
+$B/\sqrt c$ and exponent $-\pi B^2(\cdot)^2/c$.
+The squared norm before normalization is
+$\sum_m e^{-2\pi m^2/B^2}\asymp B$.
+
+\paragraph{Overlapping packets.}
+For any fixed $d>0$ the proportion of $[-1/2,1/2]$ on which
+$|F|<\varepsilon$ tends uniformly to zero as $\varepsilon\downarrow0$
+when $d\le D_*\le5$. To prove it, take a subsequence with all
+coefficients converging coordinatewise and $D_*$ convergent.
+If $\tau=2B^2\delta/D_*^2$ stays bounded, pass to a further
+limit. The series converges locally uniformly to an entire
+function. It cannot vanish identically, since it is a Gaussian
+of complex parameter with positive real part convolved with a
+nonzero tempered discrete measure. Its Fourier multiplier has no
+zeros, so testing locally in frequency proves injectivity.
+
+If $|\tau|\to\infty$, remove the common phase $e^{i\pi\tau y^2}$
+and take a subsequence for the modified coefficients
+$z_j e^{i\pi\tau j^2}$. The remaining wave is a uniformly
+converging family of functions of $(y,r)$ evaluated at
+$r=\tau y\bmod 1$, with limiting series
+\[
+     \sum_{j\in\Z} z'_j e^{-\pi(y-j)^2/D_\infty^2}e(-jr).
+\]
+For each $y$ this is analytic in $r$ with nonzero constant
+coefficient. Its zero set has product measure zero. The graph
+measures converge to product measure by Fourier approximation
+and the Riemann--Lebesgue lemma. Apply this to continuous
+majorants of arbitrarily small closed sublevel sets and then
+let the threshold decrease. Both cases give the asserted
+uniformity. Since the mask occupies at least fraction $\eta$
+of the entire circle by averaging, summing over the cells
+gives a uniform positive observed fraction in this regime.
+
+\paragraph{Separated packets.}
+Choose $d$ sufficiently small. If $D_*<d$, on $|y|\le D_*/2$
+the central term has modulus at least $e^{-\pi/4}$ and the sum of
+all other moduli is $O(e^{-c_1/d^2})$. If $W\ge 2\ell$, thickness
+covers at least $\eta/2$ of each such core by packing intervals.
+These cores have length $W$ and density at least $c_2/D_*$
+after normalization. Summing gives a fixed positive bound.
+
+\paragraph{Exceptional times.}
+The remaining case requires
+\[
+ b\le 2dB,\qquad |\delta|\le
+        \min\left(\frac{\ell}{NB},\frac{d}{b B}\right).
+\]
+The $s$-interval has length $\rho=2\pi T/N^2$. Reduced rationals
+of denominator at most $H$ have separation at least $1/H^2$.
+Intervals of radius $r$ around them therefore cover a relative
+fraction at most $C r(H^2+1/\rho)$ in this interval (count the
+interior centers and two nearest exterior centers).
+For $b\le N$ this costs $O_\ell(N/B+N/(BT))$.
+For $N<b\le 2dB$ sum over dyadic ranges $H/2<b\le H$
+starting with $H=2N$, using $r=2d/(HB)$.
+The cost is $O(d^2+dN/(BT))$. First choose $d$ small,
+then $B/N$ large. At least half the times are good.
+\end{proof}
+
+\subsection{A local obstruction for arbitrary backgrounds}
+In the following statement the integer center $k$, real phases,
+period, bandwidth and coefficients may all vary along the sequence.
+\begin{prop}\label{profile}
+For a fixed duration and uniform slice thickness, let normalized
+periodic states with coefficients $c_m$ be invisible. If $B/N\to
+\infty$ and $N\ge1$, the step functions
+\[
+ g_B(y)=\sqrt B\,c_{k+m}e(-\alpha m+\beta m^2),
+ \qquad m/B\le y<(m+1)/B
+\]
+cannot converge strongly in $L^2$ on any bounded open interval
+to a nonzero function.
+\end{prop}
+\begin{proof}
+The single-height part of Section 2.1 applies on the circle as
+well, with probability measure. In particular Gaussian
+multipliers centered at a lattice frequency preserve invisibility
+uniformly at bounded heights by a Galilean boost. Suppose a
+nonzero local limit $g$ exists and choose an interior $L^2$
+Lebesgue point $y_0$ with $g(y_0)\ne0$. Let $m_0$ be the nearest
+integer to $By_0$. For fixed small $r>0$ multiply by
+$\exp(-\pi(m-m_0)^2/(rB)^2)$. The heat height is
+$N^2/(4\pi r^2 B^2)$, eventually bounded.
+
+After removing the phases compare the filtered coefficients
+to $B^{-1/2}g(y_0)$ times this Gaussian. The squared error has
+limsup $o(r)$ as $r\downarrow0$. Outside the given interval use
+the unit norm and exponential tails. Inside, strong convergence
+gives the weighted integral
+$\int e^{-2\pi(y-y_0)^2/r^2}|g(y)-g(y_0)|^2\,dy=o(r)$
+by differentiation. The comparison vector has squared norm
+asymptotic to $|g(y_0)|^2 r/\sqrt2$ as $B\to\infty$.
+Restoring phases gives the wave of Theorem~\ref{theta} with
+bandwidth $rB$ up to a carrier and changed phases. Its lower
+bound is independent of the fixed $r$. Choose $r$ small enough
+and use unitarity and the triangle inequality to contradict
+invisibility of the filtered wave.
+\end{proof}
+On the line at fixed duration the same proof applies with step functions replaced
+by $\sqrt B\,\widehat f(k+By)$ times an arbitrary linear and
+quadratic phase, for the unitary transform and $B\to\infty$.
+Indeed a normalized Gaussian of frequency width $rB$ has
+physical width comparable to $(rB)^{-1}+rB|t-t_0|$ about a
+translated center. Except on an interval of length
+$O_\ell((rB)^{-1})$ its core is wide enough for sampling by
+thickness. This comparison uses strong local convergence.
+
+\subsection{A stronger obstruction on the line}
+\begin{prop}\label{lens}
+For invisible line solutions $u_j$ on a fixed $[0,T]$ with
+uniformly thick moving masks, for every fixed $C>0$,
+\[
+ \sup_{s,z\in\R}\int_{|x-z|\le C(1+|s|)} |u_j(s,x)|^2\,dx\to0 .
+\]
+Consequently the demodulated line profiles above cannot have even
+a nonzero weak local $L^2$ limit.
+\end{prop}
+\begin{proof}
+Allow $s$ to vary with $j$ and put $d=1+|s|$, $\tau=t-s$.
+On a subinterval of $[0,T]$ of length $T/4$ at the end farther
+from $s$, $|\tau|\asymp_T d$. Make the change
+\[
+ r=-d^2/\tau,\quad y=d\cdot x/\tau,\qquad
+ v(r,y)=\sqrt{|\tau|/d}\,e^{-ix^2/(4\tau)}u_j(t,x).
+\]
+The free kernel gives, up to a constant phase,
+\[
+ v(r,y)=\frac1{\sqrt{4\pi d}}
+       \int_\R e^{-iyw/(2d)-ir w^2/(4d^2)}u_j(s,w)\,dw .
+\]
+The identity holds in $L^2$ by approximation. This is another
+unit free solution. The new time interval has length bounded
+below since $dr/dt=d^2/\tau^2\asymp_T1$. Spatial dilations and
+reflections preserve uniform thickness here (enlarge the common
+interval length by a fixed factor). Observation still vanishes.
+Use a fixed-duration subinterval, translate its initial time and
+boost to center any prescribed frequency interval. The low-frequency
+conclusion of Proposition~\ref{bands} now applies to
+$|\xi+z/(2d)|\le C/2$. Its mass is exactly the claimed spatial
+mass by Plancherel.
+
+For the last assertion, a linear and quadratic phase in the
+rescaled spectral coordinate can be absorbed into an arbitrary
+space and time translation and a constant phase. Pair the remaining
+rescaled Fourier profile with any fixed smooth compactly supported
+test function. The corresponding physical test at that time has
+modulus $\sqrt B\,|\check\phi(B(x-z))|$ up to reflection.
+Its norm outside $|x-z|\le1$ tends to zero, and the wave's norm
+inside tends to zero by the first assertion. Density proves weak
+local convergence to zero.
+\end{proof}
+This test alone cannot settle the question. Widely separated
+copies of a trial wave can reduce local mass while preserving a
+small observation fraction on a suitably copied detector.
+
+\section{Finite searches and limits of the argument}
+We tried time-dependent pixel masks on circles of length $N$
+with modes $|m|\le bN$, using $8b$ pixels per unit cell and
+$32b^2T$ time steps. On each step and cell select the prescribed
+fraction of pixels with least midpoint intensity. Update the
+state by subtracting the midpoint observation operator applied
+to it, projecting onto the allowed modes and balancing eight
+consecutive groups of allowed modes to equal mass.
+The three starts were a focused Gaussian with truncation,
+a digital mask in frequency with phases at several periods,
+and seventeen blocks focused at different points and times.
+For each start take the best midpoint score over 25 steps and
+evaluate its trial by tensor Gauss--Legendre quadrature. The
+four- and six-point rules differed by less than $10^{-8}$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $b$ & $T$ & Half covered & Quarter covered\\\midrule
+12&2&1&.177296&.049654\\
+24&3&2&.178327&.051732\\
+48&4&4&.176752&.050126\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Smallest integrated trial among the three starts for each setting.}
+\end{center}
+
+These are numerical upper estimates under the lattice convention.
+The quadrature agreement is a check, not a rigorous error enclosure.
+A periodic example transfers to the line by multiplying by an
+arbitrarily broad unit Schwartz envelope. Each of the finitely
+many carrier envelopes translates by bounded distance over a fixed
+trial, so dilation and periodic averaging give the same limiting
+fraction. None of these finite searches tests the infimum over
+all states. A Gaussian start ceases to be a Gaussian under the
+updates.
+
+\paragraph{Context.}
+The Hardy argument is related to the moving windows of \cite{MW}
+and the simultaneous projections of \cite{Cyl}. Static line
+observation \cite{HWW} and space-time observation on a given
+torus \cite{BuZ} have different uniformity requirements.
+Moving boundaries as in \cite{Ho} change the domain of the equation.
+Here the evolution is free on the whole line.
+We use the classical fractional Talbot decomposition \cite{BK}
+and Gaussian transformation of theta series, related to the
+quadratic sums in \cite{CM}. Our small-value argument allows
+the observed region to depend measurably on the time and the wave.
+The affirmative cases and the staircase reduction leave the
+uniform arbitrary-motion problem open. No external verification
+or priority claim is intended.
+
+\begin{thebibliography}{HWW}\small
+\bibitem{BK} M. V. Berry and S. Klein, \href{https://doi.org/10.1080/09500349608232876}{Integer, fractional and fractal Talbot effects}, J. Modern Optics 43 (1996), 2139--2164.
+\bibitem{CM} F. Cellarosi and J. Marklof, \href{https://doi.org/10.1112/plms/pdw038}{Quadratic Weyl sums, automorphic functions and invariance principles}, Proc. London Math. Soc. 113 (2016), 775--828.
+\bibitem{Ho} M. Achache and D.-T. Hoang, \href{https://doi.org/10.1007/s10883-023-09640-6}{Observability of a 1D Schr\"odinger equation with time-varying boundaries}, J. Dyn. Control Syst. 29 (2023), 1077--1100.
+\bibitem{MW} C. D. Long, \href{https://hexagonmath.org/2612.07742}{Moving windows and intermittent observation of the free Schr\"odinger equation}, Hexagon 2612.07742.
+\bibitem{Cyl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.pdf}{Observation of planar Schr\"odinger waves from unions of singly periodic sets}, working paper.
+\bibitem{Strips} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/strips.pdf}{Overlapping rational strips and moving detectors}, working paper.
+\bibitem{HWW} S. Huang, G. Wang and M. Wang, \href{https://doi.org/10.1007/s00220-022-04454-2}{Observable sets, potentials and Schr\"odinger equations}, Commun. Math. Phys. 395 (2022).
+\bibitem{BuZ} N. Burq and H. Zhu, \href{https://arxiv.org/abs/2509.23965}{Observability of Schr\"odinger propagators on tori in rough settings}, arXiv:2509.23965.
+\bibitem{Kov} O. Kovrijkine, \href{https://arxiv.org/abs/math/0012186}{Some results related to the Logvinenko--Sereda theorem}, Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\end{thebibliography}
+\end{document}

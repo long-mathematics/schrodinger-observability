@@ -1,0 +1,3 @@
+600 Talbot comparisons, including even denominators and both chirp signs
+74 Gaussian lens density comparisons
+All six reported minima match the 18 trial logs

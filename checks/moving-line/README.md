@@ -1,0 +1,27 @@
+# Moving detectors on the line
+
+See the [working paper](../../papers/moving-line.pdf) and the [audit](../../audits/moving-line.md). The periodic trials are candidates for small observed fractions on the line by broad spatial truncation. They do not certify lower bounds.
+
+Run with Python 3, NumPy and SciPy, leaving assertions enabled.
+
+```sh
+python check.py
+python attack.py > reproduced.txt
+```
+
+[check.py](check.py) compares the direct Fourier series and the Gaussian packet expansion at 600 parameter choices, checks both signs of time in a Gaussian example of the lens transform, and recomputes the table from [attack.txt](attack.txt). Its output is in [check.txt](check.txt).
+
+[attack.py](attack.py) alternates between the least visible pixels in every time step and spatial unit cell, and a projected gradient step in the coefficients. The wave lives on a circle of length N over the time interval centered at zero of length T. With bN as the largest mode number, the grid uses 8b pixels per spatial unit and 32b² steps per time unit. The three starts use a truncated focus, a sparse pattern with phases at several periods, and 17 chirped blocks. Each projection balances eight consecutive groups of the active modes. This constraint deliberately probes spread-out configurations and can miss better trials.
+
+The columns in [attack.txt](attack.txt) are
+
+1. N, b, T
+2. Start, coverage, best zero-based update index
+3. Training fraction at midpoints
+4. Integrated fraction using six Gauss–Legendre nodes in each variable per pixel and step
+5. Absolute difference from the four-node rule
+6. A sampled measure of time variation
+
+For the last column, integrate the mask minus its coverage in space to form a periodic primitive. Subtract its forward unit average, computed by the trapezoid rule at pixel edges. For time lags of 1, 2, 4, 8, 16, 32 and 64 steps, take the maximum absolute increment over edges, sum in time and divide by the total step count and the square root of the lag in time units. Report the largest result. This uses a time average. It does not bound the continuous modulus in the paper.
+
+Seeds are fixed. Floating-point ties and the order of partitioning may change the selected pixels between implementations. The quadrature comparison tests integration accuracy on the chosen trials. It does not control optimization error.
