@@ -19,7 +19,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-On the two-torus, any measurable set of prescribed positive area
+We give an alternative geometric proof of a consequence of
+Nazarov's local estimate. On the two-torus, any measurable set of prescribed positive area
 observes a uniform fraction of the squared norm of every Fourier sum
 whose frequencies are in convex position. The bound is independent
 of the polygon and of the set. In particular it holds for planar
@@ -43,6 +44,24 @@ For every measurable $A\subset\T^2$ of measure at least $\eta>0$,
 with an absolute $C$. The same bound holds for square-summable
 series if every finite subset of their spectrum is in convex position.
 \end{thm}
+\paragraph{A stronger classical estimate.}
+Nazarov \cite[Section 3.4, Theorem 3.6]{Naz} proves a stronger
+bound on the circle under a bound on nonzero difference multiplicity.
+It implies Theorem~\ref{main} with
+$c(\eta)=\exp(-C_\epsilon\eta^{-2-\epsilon})$ for every
+$\epsilon>0$. Indeed for finite spectra choose $n\in\Z$ so that
+$\xi\mapsto\xi_1+n\xi_2$ is injective on the entire difference
+set including zero, avoiding finitely many slopes. By
+Lemma~\ref{diff} the projected spectrum has multiplicity at most two.
+On each orbit $x+t(1,n)$, $t\in\T$, the coefficient moduli
+are unchanged. By averaging, at least $\eta/2$ of starting points
+spend at least $\eta/2$ of the period in $A$. Apply Nazarov's
+estimate on those orbits and integrate over $x$, absorbing the
+extra factor in the constant. Truncation gives the infinite case.
+This covers the circle and eigenfunction consequences below.
+Our weaker bound comes with a different proof, whose selection
+argument is useful for the time-dependent flow in Section 4.
+
 The stated dependence is only a lower bound. By truncation it
 suffices to prove the finite case. Throughout the proof take
 $\sum|c_\xi|^2=1$. A measurable mask can be replaced by a Borel
@@ -394,9 +413,8 @@ lacunary spectrum result of Saucedo and Tikhonov \cite{ST}.
 Burq and Zhu \cite[Theorem 1.2]{BZ} prove observability for fixed
 measurable space-time sets of positive measure in the circle case
 and allow potentials. For trace and observation on flat tori
-see Burq, Germain, Sorella and Zhu \cite{BGSZ}. Our point is a
-common constant for all masks of a given area and all polygons
-in Theorem~\ref{main}. The complex translation step is related
+see Burq, Germain, Sorella and Zhu \cite{BGSZ}. The common constant in Theorem~\ref{main} is
+already available by the reduction to Nazarov given above. The complex translation step is related
 to the moving windows of \cite{MW}. The cap selection and the
 variance bound avoid selecting a single frequency of large mass.
 The difference multiplicity bound is specific to the planar
@@ -419,6 +437,11 @@ in two dimensions, \href{https://arxiv.org/abs/1407.3019}{arXiv:1407.3019}.
 \bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the Schr\"odinger equation in the plane with periodic bounded potentials from measurable sets, \href{https://arxiv.org/abs/2304.08050}{arXiv:2304.08050}.
 \bibitem{MW} C. D. Long, Moving windows and intermittent observation of
 the free Schr\"odinger equation, \href{https://hexagonmath.org/2612.07742v1}{Hexagon 2612.07742v1} (2026).
+\bibitem{Naz} F. L. Nazarov, Local estimates for exponential
+polynomials and their applications to inequalities of the uncertainty
+principle type, \href{https://www.mathnet.ru/eng/aa397}{Algebra i
+Analiz 5 (1993), no.~4, 3--66}, English translation, St. Petersburg
+Math. J. 5 (1994), 663--717.
 \bibitem{ST} M. Saucedo and S. Tikhonov, A Logvinenko--Sereda theorem
 for lacunary spectra, \href{https://arxiv.org/abs/2603.21950}{arXiv:2603.21950}.
 \bibitem{Z} A. Zygmund, On Fourier coefficients and transforms of

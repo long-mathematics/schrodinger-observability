@@ -1,0 +1,912 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Observation of planar Schrödinger waves from unions of singly periodic sets},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\title{Observation of planar Schr\"odinger waves\\from unions of singly periodic sets}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove observability in every positive time for the free planar
+Schr\"odinger equation from a thick finite union of measurable sets,
+each having one spatial period. No individual component needs to be
+thick. The periods can point in different directions and the union
+need have no period. The bound depends on thickness, time, the
+number of components and an upper bound for their period lengths.
+The main step transfers vanishing observation to the average of
+a mask along its period, uniformly over masks and twists.
+We also give a square-root estimate for small deletions.
+The general problem for arbitrary measurable thick sets remains open.
+\end{abstract}
+
+\section{Statements}
+Write $U(t)=e^{it\Delta}$ and
+$\Obs_T(A,f)=\int_0^T\norm{\ind_A U(t)f}_2^2\,dt$ for a static
+measurable mask. A planar set is $(L,\eta)$-thick if it occupies at
+least a fraction $\eta$ of each axis-parallel square of side $L$.
+Periods and equalities of sets are understood modulo null sets.
+
+\begin{thm}\label{main}
+Fix $T,L,P>0$ and $0<\eta\le1$. Let $A=\bigcup_{i=1}^N A_i\subset\R^2$
+be $(L,\eta)$-thick. Suppose $A_i+v_i=A_i$ with
+$0<|v_i|\le P$ for each $i$. Then
+\[
+ \Obs_T(A,f)\ge c(T,L,\eta,P,N)\norm f_2^2,\qquad c(T,L,\eta,P,N)>0.
+\]
+If instead $E+v=E$ for $0<|v|\le P$ and the area fraction of $E$ in every such
+square is at most $\kappa$, then
+$\Obs_T(E,f)\le C(T,L,P)\sqrt\kappa\,\norm f_2^2$.
+Both bounds hold on any flat quotient by a full lattice of periods
+of the relevant set, uniformly in the Floquet parameter, with the
+geometric hypotheses imposed on the lift.
+\end{thm}
+
+For example, partition the $x$-axis into consecutive intervals
+of lengths at least two, alternating between two types, with
+lengths growing toward either infinity. Above the first type take
+the first half of each unit period in $y$, and above the second
+the first half of each period of length $\sqrt2$. Each part has
+arbitrarily wide gaps. The union is thick by integrating in $y$.
+A period must preserve the change points of the two distinct
+vertical patterns, so has zero $x$-component since their gaps
+are unbounded. The two vertical periods are incommensurate.
+The same theorem allows different orientations.
+
+The lower bound in \cite[Theorem 8]{CS} fixes the whole lattice
+and needs only the fraction in one period cell. Removing the lattice
+from \emph{that} statement is impossible. For $0<\eta<1$ the complement
+of $|x_1|<(1-\eta)N/2$ modulo $N$ has fraction $\eta$ on the square
+torus of side $N$. A fixed unit Gaussian centered at zero on the plane
+has observation tending to zero by dominated convergence. This example
+loses thickness at every fixed scale.
+
+Put $X=\R_x\times(\R/2\pi\Z)_y$, using normalized measure in $y$.
+Allow the twist $f(x,y+2\pi)=e^{2\pi i\beta} f(x,y)$,
+$0\le\beta<1$. Frequencies are $p=(\xi,m)$ with $\xi\in\R$,
+$m\in\Z+\beta$, in radians with unitary Fourier transform. Put
+$\D=-i\nabla$. Moduli are single valued.
+Write $a(x)=\int_\T\ind_A(x,y)\,dy$. For nonnegative weights $w$
+we use $\Obs_T(w,f)=\int_0^T\int w|U(t)f|^2$.
+\begin{thm}\label{avg}
+For any sequence of measurable masks on $X$, arbitrary twists
+and states of norm at most one, with $T$ fixed,
+\[
+ \Obs_T(A,f)\to0\quad\Longrightarrow\quad
+ \Obs_T(a,f)\to0 .
+\]
+No lower density hypothesis is required.
+\end{thm}
+\begin{thm}\label{cyl}
+If $|A\cap (I\times\T)|\ge\eta H$ for every interval $I$ of
+length $H>0$, then $\Obs_T(A,f)\ge c(T,H,\eta)\norm f_2^2$
+with a positive constant independent of $\beta$. Conversely,
+observability implies this strip condition for some $H,\eta$.
+If the strip fractions for $E$ are at most $\kappa$, then
+$\Obs_T(E,f)\le C(T,H)\sqrt\kappa\,\norm f_2^2$.
+\end{thm}
+Necessity follows by translating a fixed Gaussian in $x$ times
+$e^{i\beta y}$. If the condition fails, take strips of lengths
+$n$ with area below $1/n$, center the Gaussian there, use its
+bounded modulus over $[0,T]$ inside and its vanishing tails outside.
+
+
+We prove Theorem~\ref{avg} first, then explain how to smooth the
+one-dimensional weight, combine different periods and lift the
+estimates from the cylinder.
+
+\section{Propagation and a square function}
+Call a bounded sequence invisible on a sequence of measurable sets
+if the restricted squared norms tend to zero. All the parameters,
+including the masks, may vary. We use the following fact also with
+extra passive variables and with a fixed bounded time interval.
+\begin{lem}\label{affine}
+If $u$ is invisible on $A$ and $L(p)=a+v\cdot p$ is nonnegative
+on its spectrum, then $e^{-L(\D)}u$ is invisible there, uniformly
+in the affine function. So is $\psi(L(\D))u$ for any fixed
+continuous $\psi$ on $[0,\infty]$.
+\end{lem}
+\begin{proof}
+For compact spectrum use the analytic function with multiplier
+$e^{izL(p)}$ in the upper half-plane. The boundary modulus is
+$|u(w+tv)|$ at a spatial point $w$. With $P_1(t)=1/(\pi(1+t^2))$,
+$\theta(w)=\int P_1(t)\ind_A(w+tv)\,dt$ and $Q>1$, logarithmic
+submean followed by Jensen gives
+\[
+ Q^{\theta(w)}|e^{-L(\D)}u(w)|^2
+ \le\int P_1(t) Q^{\ind_A(w+tv)} |u(w+tv)|^2\,dt .
+\]
+One may regularize the logarithm of the squared modulus by adding
+a positive constant inside. On $A\cap\{\theta\ge d\}$ this costs
+$Q^{-d}(\norm u_2^2+Q\norm{\ind_Au}_2^2)$ after integration.
+For $F=A\cap\{\theta<d\}$, each unit interval on any orbit spends
+at most $2\pi d$ in $F$, by evaluating $\theta$ at a visit there.
+Summing the Poisson tails gives $P_1*_{\!v}\ind_F\le C d$.
+Use the unweighted inequality on $F$ and change variables for a
+cost at most $Cd\norm u_2^2$. Take the sequence limit, then
+$Q\to\infty$, then $d\downarrow0$. Approximation in norm removes
+the spectral cutoff. Approximate $\psi(s)$ by polynomials in
+$e^{-s}$ for the last assertion. This is the argument of
+\cite[Section 4]{CS}.
+\end{proof}
+
+\begin{lem}[Simultaneous dyadic propagation]\label{sq}
+Let $u$ have nonnegative frequencies $k$ on a line or a circle of
+any length, with arbitrary passive variables. Set $U_r=e^{-rk}u$
+in multiplier notation, $r>0$. On any measurable set $A$,
+for $0<d<1$ and $Q>1$,
+\[
+ \sum_{j\in\Z}\norm{\ind_A(U_{2^j}-U_{2^{j+1}})}_2^2
+ \le C d\norm u_2^2+C Q^{-d}
+       \big(\norm u_2^2+Q^2\norm{\ind_Au}_2^2\big).
+\]
+In particular invisibility passes to the entire square function.
+\end{lem}
+\begin{proof}
+Work on each line, using periodic extension for a circle, with
+coordinate $y$ and upper half-plane variable $y+ir$. Write
+$U=U_r$, $P_r(y)=r/(\pi(r^2+y^2))$,
+$H=P_r*(|u|Q^{\ind_A})$, $\theta=P_r*\ind_A$.
+If the fiber is nonzero, $H>0$. The analytic extension satisfies
+$|U|Q^\theta\le H$ by logarithmic submean and Jensen.
+It suffices to treat finite sums or compactly supported Fourier
+transforms, then use density and Fatou.
+
+Cauchy--Schwarz on each dyadic interval bounds the left side by
+$C\int_A\int_0^\infty r|U'|^2\,dr\,dy$.
+Submean for $|U'|^2$ on disks of radius $r/2$ and Fubini bound
+this by
+\[
+ C\iint r|U'|^2\theta\,dy\,dr .
+\]
+Indeed the heights are comparable, and a horizontal interval of
+radius $Cr$ has $A$-length at most $C' r\theta$ at its center.
+The part with $\theta<d$ costs $Cd\norm u_2^2$ by Fourier
+integration. On the rest $|U|\le\delta H$, $\delta=Q^{-d}$.
+
+Here are details of an energy estimate for this last region.
+Set $s=|U|^2/(\delta^2H^2)$ and
+$F=\delta^2 H^2\log(1+s)$. Then $0\le F\le C\delta H^2$
+since $|U|\le H$, and
+\[
+ \Delta F\ge \ind_{\{|U|\le\delta H\}}|U'|^2
+ - C\delta (|U'|^2+|\nabla H|^2).
+\]
+In fact the pure $U$ term is $4|U'|^2/(1+s)^2$ by conformality.
+The mixed Hessian in the two real components of $U$ and $H$
+is $4Us/(H(1+s)^2)$ of size $O(\delta)$.
+The $HH$ entry is
+$2\delta^2[\log(1+s)-s/(1+s)]-4\delta^2s^2/(1+s)^2
+\ge-4\delta^2$. All three coordinate functions are harmonic.
+
+Integrate against $r$ smoothly cut off below $\epsilon$ and
+above $M$, equal to $r$ on $[2\epsilon,M/2]$ with second derivative
+of bounded $L^1$ norm independent of the endpoints.
+After integration by parts the left side is bounded above by
+$C\delta\sup_r\norm{H(\cdot,r)}_2^2$. On the line first insert
+a horizontal cutoff at distance $N$ and send $N$ to infinity for
+fixed endpoints, using $\int F\,dy\le C\delta\norm H_2^2$.
+Fourier integration gives
+$\iint r(|U'|^2+|\nabla H|^2)\,dy\,dr\le
+ C\norm{|u|Q^{\ind_A}}_2^2$.
+Pass to the limits and integrate the passive variables.
+\end{proof}
+
+The lemma uses the classical relation between the area integral and
+analytic maximal functions. The direct calculation retains the
+indicator of the observation set. Unlike an estimate for each
+fixed multiplier it permits a choice among a growing number of bands.
+
+\section{Selecting one velocity scale}
+Suppose Theorem~\ref{avg} fails. By density and normalization start
+with compact-spectrum unit states $v$ with vanishing observation
+on $A$ but $\Obs_T(a,v)\ge\delta$ for a fixed $\delta>0$.
+We will use a time version of logarithmic submean. With
+$G_z=e^{-\tau|\D-z|^2}$, $z\in\R^2$, apply it at $-i\tau$
+in the lower half-plane to the multiplier $e^{-i\zeta|p-z|^2}$.
+The boundary modulus at $w$ is $|U(t)v(w+2tz)|$.
+For any interval $J$ put
+$\theta_z(w)=\int_J\ind_A(w+2tz)P_\tau(t)\,dt$.
+For any $V(t)\ge1$ with finite Poisson log mean we have
+\begin{equation}\label{move}
+ e^{-\int P_\tau\log V} Q^{\theta_z(w)} |G_zv(w)|^2
+ \le\int P_\tau(t)\,
+ \frac{Q^{\ind_J(t)\ind_A(w+2tz)}}{V(t)}
+ |U(t)v(w+2tz)|^2\,dt .
+\end{equation}
+
+\paragraph{Bounded residual.}
+Fix $0<\rho<\min(T/8,\delta/8)$ and choose
+$\chi\in C_c^\infty(-\rho,\rho)$ of norm one. Put
+$v_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)v\,dt$.
+Under the probability law $\norm{v_\lambda}_2^2d\lambda$ the
+normalized states have expected squared residual for
+$-\Delta-\lambda$ equal to $\norm{\chi'}_2^2$ by Plancherel.
+Their expected observation on $I=[\rho,T-\rho]$ tends to zero.
+For $a$ it is at least $\delta-4\rho$, since all the translated
+intervals contain $[2\rho,T-2\rho]$ and the integrand is at most
+one. These identities use static masks. Since the weighted integral
+is bounded by $T$, Markov's inequality selects unit states with
+residual bounded by a fixed $D$, vanishing observation and weighted
+integral bounded below by a fixed positive constant on $I$.
+Translate the time origin and denote this common interval by
+$[0,T_0]$. Throughout, to retain a positive bounded expectation
+one first keeps the event where the random variable is at least
+half that expectation. It has probability bounded below, so all
+other bounded expectations can be controlled by fixed larger
+constants and vanishing ones by quantities tending to zero.
+
+\paragraph{Bounded energies.}
+If $\lambda$ is bounded above along a subsequence, write $u$ for
+the selected state. For each fixed $\tau>0$, $G_0 U(s)u$ is
+invisible on $A$ uniformly in $0\le s\le T_0$ by \eqref{move}
+with $V=1$ and $J=[-s,T_0-s]$. On $A$ the exponent has a
+uniform positive lower bound. Integrate, take the sequence limit
+and then send $Q$ to infinity.
+The same invisibility holds with weight $a$. To see this,
+at fixed $x,s$ divide the vertical series by the $\ell^2$ norm
+of the vertical coefficients before applying the vertical heat
+factor (apply horizontal heat first). Omit zero fibers.
+After removing the twist the resulting series belong to a compact
+family in $C(\T)$ consisting of analytic functions, by the uniform
+Gaussian coefficient bounds. For this family, for every $\epsilon>0$
+there is $C_\epsilon$ such that
+\[
+ |B|\norm g_2^2\le\epsilon+C_\epsilon\int_B|g|^2
+ \quad(B\subset\T).
+\]
+Otherwise a uniformly convergent subsequence has a nonzero limit
+vanishing on a set of positive measure, since $|B|$ stays bounded
+below and the integrals vanish. Multiply back and integrate,
+using horizontal heat contraction. Finally
+$\norm{(1-G_0)u}_2\le\tau\norm{-\Delta u}_2=O(\tau)$.
+This contradicts the weighted lower bound. Thus $\lambda=R^2\to\infty$.
+
+\paragraph{One-sided chart.}
+Truncate to $||p|^2-R^2|\le W'$ with $W'\to\infty$ and
+$W'=o(R)$. This costs $o(1)$ in norm. Reflect $y$ in both state and mask if necessary
+to keep at least half the weighted integral on $m\ge0$
+by Parseval in $y$. Apply a smooth cutoff equal to one on $m\ge0$ and zero
+on $m\le-R/2$, a fixed profile of $m/R$, retaining a fixed
+fraction of the norm. This preserves invisibility by
+Lemma~\ref{affine} applied to $(M-m)/R$, where $M$ is the
+largest point of $\Z+\beta$ at most $\sqrt{R^2+W'}$ in the
+current coordinates. Indeed $M/R\to1$ and the approximating
+profiles differ uniformly by $o(1)$. Modulate and reflect the
+series in $y$ to use $k=M-m\in\Z_{\ge0}$, with no change of
+modulus. The projection to $k=0$ is invisible by Lemma~\ref{affine} with
+$L=Rk$ (the other multipliers are bounded by $e^{-R}$).
+Its weighted and ordinary observed integrals coincide, so discard
+it. The remaining weighted integral stays bounded below, hence
+so does the norm.
+Renormalize, enlarging $D$ by a fixed factor if necessary.
+For every remaining $m$,
+\[
+ h_m=(R^2-m^2)^{1/2}\asymp\sqrt{Rk}
+\]
+since $-o(1)\le R-M\le1$, $k\ge1$ and $m\ge-R/2$.
+
+\paragraph{Dyadic selection.}
+Return to the original frequency coordinates after applying
+Lemma~\ref{sq} in the modulated variable, with $x,t$ passive.
+For the current unit state $u$ set
+\[
+ B_j(k)=e^{-k/2^j}-e^{-2k/2^j},\qquad
+ u_j=B_j(M-\D_y)u,\qquad j\in\Z .
+\]
+The multipliers commute with the evolution. Hence
+$\sum_j\Obs_{T_0}(A,u_j)=o(1)$. For every $k\ge1$,
+$\sum_j B_j(k)^2$ is bounded above and below by positive absolute
+constants. Indeed some $k/2^j$ lies in $[1,2]$, and the tails
+decay geometrically or faster. Consequently
+\[
+ \sum_j\norm{u_j}_2^2\asymp1,\qquad
+ \sum_j\norm{(-\Delta-R^2)u_j}_2^2\le C D^2 .
+\]
+The analogous sum of $a(x)$-weighted observations is bounded
+below by a fixed positive constant, by Parseval in $y$ and the
+scalar lower bound. Choose $0<l<b<\infty$ so that restricting
+each output to $l\le k/2^j\le b$ retains at least half this lower
+bound, using the same uniform tail estimates. Sample $j$
+proportionally to $\norm{u_j}_2^2$. As above select a normalized
+output with bounded residual, vanishing observation and weighted
+integral bounded below even after the restriction. Set $K=2^j$.
+Apply a fixed smooth cutoff in $k/K$ equal to one on $[l,b]$
+and supported in $[l/2,2b]$. The weighted lower bound persists
+by vertical orthogonality and Lemma~\ref{affine} preserves
+invisibility on $A$. Renormalize and set
+$Y=\sqrt{RK}$. Since some $1\le k\le2bK$ occurs and $k=O(R)$
+on the support, $Y\to\infty$ and $Y\le CR$. The spectral width
+$W'=o(R)$ implies $|\xi|\asymp Y$. Reflect $x$ and the detector
+if needed, so the positive $\xi$ part retains at least one quarter of the
+weighted integral, by the triangle inequality in weighted space-time.
+Select this sign by a fixed smooth function of $\xi/Y$ separating
+the two compact ranges away from zero. Lemma~\ref{affine} applies
+after adding a fixed constant to make the argument nonnegative.
+After normalization we thus have
+\begin{equation}\label{band}
+ m\ge-R/2,\qquad lK/2\le M-m\le 2bK,\qquad
+ h_m\asymp Y,\qquad \xi\asymp Y>0 .
+\end{equation}
+On the real interval spanned by the remaining $m$ the function
+$h_u=\sqrt{R^2-u^2}$ also satisfies $h_u\asymp Y$, by factoring
+$R^2-u^2$. All selections have cost only fixed factors in the
+residual bound, which we continue to denote by $D$.
+
+\section{Localizing the state}
+Trim short fixed intervals from both ends, losing at most
+half the positive weighted lower bound. As above select a time
+in the remaining interval with $\norm{\ind_A f}_2=o(1)$ and
+$\int_X a|f|^2\ge c_0>0$ for the evolved unit state $f$.
+Its evolution relative to this slice has vanishing observation on
+a fixed interval $J$ about zero. Write
+\[
+ f(x,y)=\sum_m e^{imy} f_m(x),\qquad
+ g_m(x)=e^{-ih_m x}f_m(x).
+\]
+The factors $\xi+h_m\gtrsim Y$ in the residual imply
+\begin{equation}\label{slow}
+ \sum_m\norm{g_m}_2^2=1,\qquad
+ \sum_m\norm{g_m'}_2^2\le C D^2/Y^2 .
+\end{equation}
+
+\paragraph{Ruling out a dominant mode on each interval.}
+Tile the line by $I_j=[jY,(j+1)Y)$, $j\in\Z$. We claim
+\begin{equation}\label{localmax}
+ \sum_j\max_m\int_{I_j}a(x)|f_m|^2\,dx=o(1).
+\end{equation}
+The maximizing mode may depend on the interval. Choose a maximizing mode $m_j$ among the
+active modes in each interval and suppose the sum is at least
+$\delta>0$ along a subsequence. For each active $m$ put
+$z_m=(h_m,m)$ and use the Gaussian $G_{z_m}$ in \eqref{move}.
+For $\tau\ge1$, Plancherel gives
+\[
+ \sum_m\norm{G_{z_m}f-e^{imy}f_m}_2^2
+ \le C e^{-2\tau}+C\tau D^2/Y^2 .
+\]
+Indeed, for each input mode the other discrete frequencies cost
+at most $\sum_{n\in\Z\setminus\{0\}}e^{-2\tau n^2}$ in squared
+norm relative to that mode. On its own mode use
+$(1-e^{-\tau s^2})^2\le\tau s^2$ and \eqref{slow}.
+The bound still holds for the sum of errors on $I_j\times\T$
+using $m_j$, since repeated choices use disjoint intervals.
+
+Put $F_j=\ind_{I_j}|g_{m_j}|^2$. Its variation includes
+both endpoint traces. Each trace is at most the interval mean
+plus $2\int_{I_j}|g_{m_j}g'_{m_j}|$. Thus
+\[
+ \sum_j\operatorname{Var}(F_j)\le 2/Y+
+ 6\sum_j\int_{I_j}|g_{m_j}g'_{m_j}|\le C(1+D)/Y.
+\]
+Translation by $2th_{m_j}$ therefore changes the integrals against
+$a$ in total by at most $C(1+D)|t|$, since the $L^1$ translation
+error is bounded by displacement times variation. The $y$ shift
+has no effect on the average. Shrink $J$ around zero so this
+error is below $\delta/2$. By the Gaussian approximation and
+the triangle inequality, first fixing $\tau$ sufficiently large
+and then taking $Y$ large, we get for every $t\in J$
+\[
+ \sum_j\int_{I_j\times\T}
+ \ind_A(w+2tz_{m_j})|G_{z_{m_j}}f(w)|^2\,dw\ge\delta/8 .
+\]
+
+Integrate \eqref{move} on these tiles with their respective carriers.
+Since $h_{m_j}\le CY$, the translated tiles have multiplicity at most
+$V(t)=C'(1+|t|)$ for a fixed $C'\ge1$. The logarithm of $V$ has
+finite Poisson mean. Using $Q^\theta\ge\theta\log Q$ on the left
+and changing variables on the right yields
+\[
+ e^{-\int P_\tau\log V}\frac{\delta}{8}
+ \left(\int_J P_\tau\right)\log Q
+ \le 1+\frac{Q}{\pi\tau}\int_J\norm{\ind_A U(t)f}_2^2\,dt .
+\]
+A sufficiently large fixed $Q$ contradicts invisibility. This proves
+\eqref{localmax}.
+
+\paragraph{Choosing a spatial window.}
+Fix a Schwartz function $\phi$ on $\R$ of norm one with Fourier
+support in $[-1,1]$. Write $\phi_s(x)=\phi((x-s)/Y)$ and choose $s$
+under the probability measure $\norm{\phi_s f}_2^2\,ds/Y$.
+For $v=\phi_s f/\norm{\phi_s f}_2$ we have
+\begin{align*}
+ \mathbb E\norm{\ind_Av}_2^2 &=\norm{\ind_A f}_2^2=o(1),\\
+ \mathbb E\norm{((x-s)/Y)v}_2^2 &=\int_\R z^2|\phi(z)|^2\,dz,\\
+ \mathbb E\norm{(-\Delta-R^2)v}_2^2
+ &\le 3\big(D^2+4C^2\norm{\phi'}_2^2+Y^{-4}\norm{\phi''}_2^2\big).
+\end{align*}
+The last bound uses the product rule and
+$\norm{\partial_x f}_2\le CY$ from \eqref{band}. Moreover
+\[
+ \mathbb E\max_m\int a|v_m|^2
+ \le \sum_j\left(\max_m\int_{I_j}a(x)|f_m|^2\right)
+           \int_\R\sup_{x\in I_j}|\phi_s(x)|^2\,\frac{ds}{Y}
+ =o(1)
+\]
+by \eqref{localmax}, since the last integral is a fixed finite
+constant by rescaling. Since $\mathbb E\int_X a|v|^2\ge c_0$ by integration,
+we can also require $\int_X a|v|^2\ge c_0/2=:d_0$.
+Markov's inequality gives a
+choice of $s$ and fixed $D_1,K_0$ with
+\[
+ \norm v_2=1,\quad
+ \norm{\ind_Av}_2^2+\max_m\int a|v_m|^2=o(1),\quad
+ \norm{(-\Delta-R^2)v}_2\le D_1,\qquad
+ \norm{((x-s)/Y)v}_2^2\le K_0 .
+\]
+Multiplication has enlarged the continuous frequency support by
+at most $1/Y$ and left the discrete support unchanged, so
+\eqref{band} persists with adjusted constants.
+\section{Variance on the cylinder}
+On a single branch as in \eqref{band}, let $F$ have spectrum in
+$|\xi-h_m|\le C_W/Y$. In the next inequality $a_i(p)$ are finitely
+many real bounded symbols and $F_i=a_i(\D)F$. Write
+\[
+ Z=\sum_i|F_i|^2,\qquad Z_0(x)=\int_\T Z(x,y)\,dy,\qquad
+ K_{ij}=\int a_i(p)a_j(p)|\widehat F(p)|^2\,dp.
+\]
+Then
+\begin{equation}\label{var}
+ \norm{Z-Z_0}_2^2\le (C'_W/Y)\sum_{i,j}K_{ij}^2.
+\end{equation}
+In fact at any nonzero integer difference $b$ the centers
+$h_m-h_{m-b}$ are separated by at least $c|b|/Y$, since
+$-h''(u)=R^2/h_u^3\gtrsim 1/Y$ on the containing interval.
+For any difference $(\alpha,b)$ only $O_W(1)$ choices of $m$
+contribute, each over an interval of $\xi$ of length $O_W(1/Y)$.
+Apply Cauchy--Schwarz on this overlap to the convolution formula
+for the Fourier transform of $Z$. Plancherel gives the bound by
+$C'_W/Y$ times
+\[
+ \iint |\widehat F(p)|^2|\widehat F(p')|^2
+      \left|\sum_i a_i(p)a_i(p')\right|^2\,dp\,dp' .
+\]
+Expanding proves \eqref{var}. The zero difference in $y$ has been
+kept as a function of $x$.
+
+\paragraph{Removing modes with large unweighted mass.}
+Put $M_*=\max_m\int a|v_m|^2=o(1)$.
+Discard the at most $1/\sqrt{M_*}$ modes whose squared norms
+exceed $\sqrt{M_*}$. They carry at most $\sqrt{M_*}$ weighted
+mass. On $A'=A\cap\{a\ge d_0/8\}$ their joint squared norm is
+at most $8\sqrt{M_*}/d_0$ by integrating over the full vertical
+fibers first. Keep the notation $v$ for the remaining state, now
+of norm at most one and invisible on $A'$. Its residual and moment
+bounds persist by orthogonality, and $\max_m\norm{v_m}_2^2=o(1)$.
+
+Choose $B$ large enough that $K_0/B^2\le d_0/8$ and write
+$A''=A'\cap\{|x-s|\le BY\}$, $w(x)=\int_\T\ind_{A''}(x,y)\,dy$.
+The masses
+\[
+ \mu_m=\norm{v_m}_2^2,\qquad \nu_m=\int w|v_m|^2
+\]
+satisfy $0\le\nu_m\le\mu_m$ and $\sum\nu_m\ge d_0/2=:d_1$
+eventually, by the moment bound and the small cost of the low
+weight region.
+
+\paragraph{Selecting disks at the exact centers.}
+We adapt \cite[Section 4]{CS} to keep a positive fraction of a
+second measure. Fix $0<q<d_1/4$ later. Start with $b_1(m)=1$.
+While $\sum\mu_m b_i(m)^2\ge d_1/2$, choose a smallest closed
+disk of radius $r_i$ and center $z_i$ carrying at least $q$ of
+these residual masses at $p_m=(h_m,m)$. There are only finitely
+many points. Uniformly over the stages $r_i\to\infty$ along the
+sequence since a fixed disk meets boundedly many vertical modes
+and $\max\mu_m\to0$. Set
+\[
+ g_i(m)=e^{-|p_m-z_i|^2/r_i^2},\qquad
+ a_i=b_i g_i,\qquad b_{i+1}=b_i(1-g_i).
+\]
+The residual drops by at least $e^{-2}q$, so there are at most
+$e^2/q$ steps. For each integer $U\ge0$,
+\[
+ \sum_{|p_m-z_i|\ge Ur_i}\mu_m b_i^2 g_i
+ \le C q\sum_{n\ge U}(n+1)^2e^{-n^2}.
+\]
+Indeed cover the disk of radius $(n+1)r_i$ by $O((n+1)^2)$ disks
+of radius $r_i/2$ and use minimality. For $U=0$ this bounds every
+Gram entry $\sum_m\mu_m a_i a_j$ by $C' q$, since $a_j\le b_i$
+for $j\ge i$. The sum of all entries is at most one since
+$\sum_i a_i\le1$ by telescoping.
+
+The $\nu$-residual drops in total by at least $d_1/2$. Choose
+$U$ independent of $q$ so large that the part of this drop
+outside the enlarged disks is below $d_1/4$ by the tail estimate
+and $2g_i-g_i^2\le2g_i$. Inside, $g_i^2\ge
+(e^{-U^2}/2)(2g_i-g_i^2)$. Consequently
+\begin{equation}\label{weighted}
+ \sum_{i,m}\nu_m a_i(m)^2\ge h_*:=d_1e^{-U^2}/8>0 .
+\end{equation}
+
+\paragraph{From the diagonal to the mask.}
+Fix $W$ so large that $D_1/W<\sqrt{h_*}/8$.
+Take $F$ to be the restriction of $v$ in frequency to
+$||p|^2-R^2|\le W$. Its branch widths are at most $C_W/Y$.
+Use the symbols $a_i(m)$ above, constant along each horizontal
+frequency line. The squared Gram sum for $F$ is at most $C'q$
+by positivity and the full-state bounds. Also
+$\sum_i a_i^2\le1$, so the error from replacing $v$ by $F$
+in direct-sum norm is at most $D_1/W$. Hence by \eqref{weighted}
+and Parseval,
+\[
+ \int_{A''} Z_0=\int w Z_0\ge(\sqrt{h_*}-D_1/W)^2 .
+\]
+By \eqref{var} and Cauchy--Schwarz the error in replacing $Z_0$
+by $Z$ on $A''$ is at most $C_W\sqrt{Bq}$. Now fix $q$ small
+enough to get $\int_{A''}Z\ge h_*/2$. Restoring $v$ in the
+same direct-sum norm still gives a fixed positive lower bound.
+
+\paragraph{Transferring invisibility.}
+Choose $\widetilde W\to\infty$ so slowly that
+$\widetilde W/Y\to0$ and $\widetilde W/\min_i r_i^2\to0$.
+On the wider shell $||p|^2-R^2|\le\widetilde W$ the affine functions
+\[
+ L_i(p)=(R^2+\widetilde W+|z_i|^2-2z_i\cdot p)/r_i^2
+\]
+are nonnegative. On the retained branch
+$|p-p_m|\le C\widetilde W/Y$. Thus
+\[
+ |e^{-L_i(p)}-g_i(m)|\le
+ 2\widetilde W/r_i^2+C\widetilde W/(Yr_i)=o(1)
+\]
+by first comparing to the radial Gaussian at $p$ and then
+using its Lipschitz bound. The restriction of $v$ to this wider
+shell is invisible on $A''$ since its discarded norm is at most
+$D_1/\widetilde W$. Replace the $g_i$ by $e^{-L_i}$ in the
+products. Each new product expands into a bounded number (for
+fixed $q$) of signed exponentials of nonnegative affine functions.
+Lemma~\ref{affine} gives vanishing observation of every output.
+The products differ uniformly by $o(1)$ on the retained spectrum,
+and the wider tail costs $o(1)$ also for the original products.
+This contradicts the positive lower bound for $v$ and proves
+Theorem~\ref{avg}.
+
+
+\section{Smoothing a static observation weight on the line}
+Write $U(t)=e^{it\partial_x^2}$ on $L^2(\R)$. For an interval $J$
+and a measurable weight $0\le a\le1$ put
+\[
+ \Obs_J(a,u)=\int_J\int_\R a(x)|U(t)u(x)|^2\,dx\,dt .
+\]
+
+\begin{lem}\label{scalar-smoothing}
+Fix $T>0$ and a bounded interval $I$ of positive length.
+Let $a_n:\R\to[0,1]$ be measurable and $u_n$ bounded in $L^2(\R)$.
+Put $b_n(x)=|I|^{-1}\int_I a_n(x-h)\,dh$. Then
+\[
+ \Obs_{[0,T]}(a_n,u_n)\longrightarrow0
+ \quad\Longrightarrow\quad
+ \Obs_{[0,T]}(b_n,u_n)\longrightarrow0 .
+\]
+\end{lem}
+\begin{proof}
+Suppress sequence indices. If the conclusion fails, pass to a
+subsequence and normalize to $\norm u_2=1$ with
+$\Obs_{[0,T]}(b,u)\ge\delta>0$. This is possible since the original
+norms are bounded above and bounded away from zero on that subsequence.
+
+\paragraph{Time selection.}
+Take $0<\rho<\delta/8$, $J=[\rho,T-\rho]$ and a smooth function
+$\chi$ of norm one supported in $(-\rho,\rho)$. Define
+\[
+ u_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)u\,dt .
+\]
+Under the probability measure $\norm{u_\lambda}_2^2\,d\lambda$,
+the normalized state $w=u_\lambda/\norm{u_\lambda}_2$ satisfies
+\[
+ \mathbb E\norm{(-\partial_x^2-\lambda)w}_2^2=\norm{\chi'}_2^2,
+ \qquad
+ \mathbb E\Obs_J(c,w)=\int |\chi(t)|^2\Obs_{J+t}(c,u)\,dt
+ \quad(c=a,b).
+\]
+These follow by time Plancherel, using the spectral multiplier
+$\lambda-\xi^2$ for the first identity up to sign. The expected
+$a$-observation tends to zero. The expected $b$-observation is
+at least $\delta-4\rho>\delta/2$ because every translated interval
+contains $[2\rho,T-2\rho]$. As the observations are at most $T$,
+the event $\Obs_J(b,w)\ge\delta/4$ has probability at least
+$\delta/(4T)$. By Markov's inequality we can choose such states with
+residual norm at most a fixed $D$ and $\Obs_J(a,w)=o(1)$.
+
+Applying the same selection to uniform time in $J$ gives $s\in J$
+and $f=U(s)w$ with
+\begin{equation}\label{scalar-slice}
+ \norm f_2=1,\quad \norm{(-\partial_x^2-\lambda)f}_2\le D,
+ \quad \int b|f|^2\ge c_0:=\delta/(8T),\quad
+ \int a|f|^2=o(1),\quad \Obs_{J-s}(a,f)=o(1).
+\end{equation}
+In particular $\lambda\ge-D$. After passing to a further subsequence
+we treat bounded $\lambda$ and $\lambda\to+\infty$ separately.
+Let $Q_j=[j,j+1)$, $j\in\Z$, and take a fixed integer $N$ large
+enough that $Q_j-I\subset Q_j^*:=[j-N,j+1+N]$. These enlarged
+intervals have bounded overlap. Set $A_j=\int_{Q_j^*}a$. Then
+$b\le A_j/|I|$ on $Q_j$.
+
+\paragraph{High energies.}
+Write $\lambda=R^2\to\infty$ and
+$f=e^{iRx}g_++e^{-iRx}g_-$ by splitting at Fourier frequency zero.
+Since $|\xi^2-R^2|\ge R\,\big||\xi|-R\big|$,
+\[
+ \norm{g_+'}_2^2+\norm{g_-'}_2^2\le D^2/R^2 .
+\]
+Replace $g_\pm$ on $Q_j^*$ by their means $c_{j,\pm}$ there.
+For $F_j(x)=e^{iRx}c_{j,+}+e^{-iRx}c_{j,-}$, Poincar\'e and
+bounded overlap give $\sum_j\int_{Q_j^*}|f-F_j|^2=o(1)$.
+
+For every fixed $d>0$, whenever $A_j\ge d$ we have
+\[
+ \int_{Q_j^*}a|F_j|^2
+ \ge c(d,N)(|c_{j,+}|^2+|c_{j,-}|^2),\qquad c(d,N)>0 .
+\]
+Indeed the squared modulus is bounded below by the coefficient
+sum of squares times $1-|\cos(2Rx+\theta)|$ for a suitable phase.
+The subset of $Q_j^*$ where $2Rx+\theta$ has distance below
+$\epsilon$ from $\pi\Z$ has length at most $C_N\epsilon$ for
+$R\ge1$ and $0<\epsilon<1$. Choose $\epsilon$ so this length
+is below $d/2$. The rest carries weight at least $d/2$.
+Summing and using \eqref{scalar-slice} gives
+$\sum_{A_j\ge d}\int_{Q_j}|f|^2=o(1)$. Thus
+$\limsup\int b|f|^2\le d/|I|$, contradicting \eqref{scalar-slice}
+as $d\downarrow0$.
+
+\paragraph{Bounded energies.}
+Now $\norm{f''}_2$ is uniformly bounded. Fix $\tau>0$ sufficiently
+small that $G=e^{\tau\partial_x^2}f$ satisfies
+$\int b|G|^2\ge c_0/4$ throughout the sequence, using
+$\norm{G-f}_2\le\tau\norm{f''}_2$.
+We first show that $\int a|G|^2=o(1)$.
+At each $x$ the function $z\mapsto U(z)f(x)$ is bounded holomorphic
+in the lower half-plane and continuous up to the boundary, since
+$\widehat f\in L^1$. Its value at $-i\tau$ is $G(x)$.
+Write $P_\tau(t)=\tau/(\pi(\tau^2+t^2))$ and
+$\theta_s=\int_{J-s}P_\tau(t)\,dt$. As $J-s\subset[-T,T]$
+has fixed positive length, $\inf_s\theta_s>0$.
+Logarithmic submean and Jensen's inequality with boundary weight
+$B^{\ind_{J-s}(t)}$, $B>1$, give
+\[
+ B^{\theta_s}|G(x)|^2
+ \le\int P_\tau(t) B^{\ind_{J-s}(t)}|U(t)f(x)|^2\,dt .
+\]
+One can first regularize the squared modulus inside the logarithm
+by adding a positive constant, then let it decrease to zero.
+Multiply by $a(x)$ and integrate. The right side costs at most
+$1+B\Obs_{J-s}(a,f)/(\pi\tau)$. Take the sequence limit and
+then $B\to\infty$.
+
+\paragraph{A local compactness argument.}
+The heat extension $G$ is entire in its spatial variable and
+Plancherel gives
+\[
+ \int_{-1}^1\int_\R |G(x+iy)|^2\,dx\,dy\le2e^{1/(2\tau)} .
+\]
+Indeed the squared Fourier multiplier on that line is
+$e^{-2\tau\xi^2-2y\xi}\le e^{1/(2\tau)}$. Put
+$m_j=\int_{Q_j}|G|^2$ and $d=c_0|I|/8$.
+Since $\sum m_j\le1$, the bound on $b$ over $Q_j$ implies
+$\sum_{A_j\ge d}m_j\ge c_0/8$. On this family sample $j$
+proportionally to $m_j$. Bounded overlap and the last two estimates
+give a choice with
+\[
+ \frac1{m_j}\int_{Q_j^*}a|G|^2=o(1),\quad
+ \frac1{m_j}\int_{-1}^1\int_{j-N-1}^{j+N+2}|G(x+iy)|^2\,dx\,dy
+ \le C_{N,\tau,c_0}.
+\]
+For these indices the functions $G(j+z)/\sqrt{m_j}$ form a
+normal family on the open rectangle
+$(-N-1,N+2)+i(-1,1)$ by the disk mean-value inequality.
+Pass to a locally uniform limit. Its squared norm on $[0,1]$ is
+one, so it has only finitely many zeros on $[-N,N+1]$.
+Remove neighborhoods of them of total length less than $d/2$.
+On the remaining compact set the normalized functions are eventually
+bounded below in modulus by a positive constant, and the translated
+weights $a(j+\cdot)$ have integral at least $d/2$ there.
+This contradicts the first of the two estimates above.
+\end{proof}
+\section{Combining different directions}
+The implication of Theorem~\ref{avg} is equivalent, by homogeneity,
+to the following family of inequalities for every $\epsilon>0$:
+\begin{equation}\label{eps}
+ \Obs_T(a,f)\le\epsilon\norm f_2^2+
+ C_{T,\epsilon}\Obs_T(A,f).
+\end{equation}
+Otherwise take unit states violating it with constants tending to
+infinity and use $\Obs_T(a,f)\le T$. The same reasoning applies
+to Lemma~\ref{scalar-smoothing}. Inequalities of this form survive
+direct integrals and sums, and the implications compose. They are
+uniform over compact positive ranges of times by taking a convergent
+subsequence and using the time Lipschitz bound $\norm f_2^2$.
+For interval averages the same holds over compact positive ranges
+of centered lengths by $L^1$ continuity of the averaging kernels.
+
+By Parseval in $y$ the line lemma applies to the cylinder weight
+$a(x)$, since the vertical time phases disappear. If all strips of
+width $H$ have fraction at least $\eta$, the centered average over
+length $H$ is at least $\eta$ everywhere. This proves the lower
+bound in Theorem~\ref{cyl}.
+
+On the plane, for one component $A_i$, replace $v_i$ by an integer
+multiple of length $\ell\in[P,2P]$, rotate it to the vertical and
+dilate lengths by $2\pi/\ell$. Take the Fourier series of the scaled
+data $f(x,y+2\pi j)$ in $j$ with phases $e^{-2\pi i j\beta}$
+and normalizing factor $\sqrt{2\pi}$. Parseval gives the direct
+integral over $\beta$ with our probability convention in $y$.
+The vertical coefficients are the vertical Fourier transform at
+$m$, and the mask acts in each fiber by multiplication.
+The scaled time and any fixed scaled averaging length stay in
+compact positive ranges and the time Jacobian is bounded above
+and below. Thus if observation vanishes on $A_i$, it also vanishes
+for the weight obtained by averaging its indicator over a vertical
+period and over a centered horizontal interval of length
+$H=2\sqrt2 L$ in physical coordinates. Call this weight $b_i$.
+
+At any point $w$ the centered axis-parallel $L$-square is contained
+in the centered $H$-square in the coordinates of each component.
+Cover the vertical extent by complete periods. Consequently
+\[
+ \eta L^2\le\sum_{i=1}^N |A_i\cap(w+[-L/2,L/2]^2)|
+ \le H(H+2P)\sum_{i=1}^N b_i(w).
+\]
+Vanishing observation on the union for unit states would contradict
+unitarity. This proves the lower bound in Theorem~\ref{main}.
+
+\begin{cor}[Averages of masks]\label{mixture}
+Let $A_\omega$ be a jointly measurable family of planar masks with
+measurably chosen nonzero periods of lengths at most $P$, indexed
+by a probability space. If $w=\mathbb E\ind_{A_\omega}$ has average
+at least $\eta$ on every $L$-square, then
+$\Obs_T(w,f)\ge c(T,L,\eta,P)\norm f_2^2$.
+\end{cor}
+\begin{proof}
+Integrate the uniform inequalities of type \eqref{eps} for the
+averaged profiles and replace the sum in the geometric comparison
+by expectation. In particular, a set containing almost every
+component up to null sets is observable. If period lengths are
+unbounded for a single family, restricting to lengths below a
+quantile of mass $1-\eta/2$ loses at most $\eta/2$ in average
+coverage, so a bound also follows with dependence on that quantile.
+\end{proof}
+
+For a full lattice of periods of the resulting set, use the full
+Bloch transform as in \cite[Section 2]{LM}. The planar quadratic-form
+bounds pass to almost every fiber by testing a countable dense
+family on arbitrary measurable parameter subsets. In a fixed periodic
+gauge the integrals for trigonometric polynomials are continuous in
+the twist by the finite Fourier formula. Density gives all twists.
+This argument applies to the upper bound as well.
+
+\section{Small deletions}
+We give the upper bound separately. It suffices to prove
+\begin{equation}\label{deletion}
+ \int_E |u|^2\le C_{W,H}\sqrt\kappa\,\norm u_2^2
+ \qquad\text{when }\quad
+ \operatorname{supp}\widehat u\subset\{p:||p|^2-\lambda|\le W\}
+\end{equation}
+uniformly in $\lambda$. Indeed choose a Schwartz time cutoff of
+modulus at least one on $[0,T]$ and Fourier support in $[-W,W]$
+by dilating a band-limited bump nonzero at zero. The time transform
+of the cut-off wave lies in the corresponding shells, and Plancherel
+proves the assertion.
+
+If $\lambda$ is bounded above in terms of $W,H$ only boundedly
+many $m$ occur, each with bounded $\xi$-width. The same description
+with at most two intervals of bounded width per $m$ holds when
+$\lambda=R^2$ is large and $|m|>R-1$, on the shell. Such terms
+cost $O_{W,H}(\kappa)\norm u_2^2$ by summing the squared suprema
+of demodulated components on $H$-intervals, using the one-dimensional
+Sobolev inequality and Plancherel.
+
+For the rest split the two signs of $m$ and of $\xi$ by the triangle
+inequality, say $0\le m\le R-1$ and $\xi>0$. Group the integers
+$k=M-m$ with $M$ the largest lattice point at most $R$, putting
+$2^l\le k<2^{l+1}$, $l\ge0$. Then $Y_l=\sqrt{R2^l}$,
+$h_m\asymp Y_l$, $|\xi-h_m|\le C_W/Y_l$. Denote the pieces by
+$u_l$. For each $l$ tile the line by intervals $I$ of length
+$Y_l$, and set
+\[
+ m_{l,I}=\norm{\phi_I u_l}_2^2,\quad
+ d_l(x)=m_{l,I}/Y_l\ (x\in I),\qquad D(x)=\sum_l d_l(x),
+\]
+where $\phi_I$ is a translate and dilate of a fixed Schwartz
+function majorizing one in modulus on the unit interval and with
+compact Fourier support. Then $\int D\le C\norm u_2^2$ by
+summable squared tails. The enlarged branch supports of
+$\phi_I u_l$ still have width $O_W(1/Y_l)$. Apply \eqref{var}
+with one identity multiplier. Its zero term has squared $L^2$
+norm at most $C_W m_{l,I}^2/Y_l$ by Bernstein on each demodulated
+coefficient, summing the suprema of their squared moduli.
+Consequently
+\[
+ \int_{I\times\T}|u_l|^4\le C_W m_{l,I}^2/Y_l,\qquad
+ \int_X |u_l|^4/d_l\le C_W\norm{u_l}_2^2
+\]
+with zero contributions interpreted by continuity.
+
+At fixed $x$, modulate by $M$ and reflect. For the resulting
+one-sided dyadic blocks the elementary bound
+$\int_\T|\sum u_l|^4\le C\int_\T(\sum |u_l|^2)^2$ holds.
+Indeed expand the square and group by the larger index $l$.
+The groups have frequencies in $[2^l,2^{l+2}]$ with bounded
+overlap. The resulting integral is controlled by
+$C\int_\T\sum |u_l|^2\sup_j|\sum_{l\le j}u_l|^2$.
+Write $S=(\sum_l|u_l|^2)^{1/2}$. The maximal partial sum is
+bounded pointwise by $C(\mathcal M u+\mathcal M S)$ where $\mathcal M$ is the
+circle Hardy--Littlewood maximal operator. Indeed smooth the cutoff
+at $2^{j+1}$ with a fixed dilated frequency bump equal to one up
+to that frequency and zero beyond $2^{j+2}$. Its convolution is
+dominated by $C\mathcal M u$ by rapid kernel decay, and the only
+extra term, a smoothed $u_{j+1}$, is bounded by $C\mathcal M S$.
+Cauchy--Schwarz and the maximal theorem yield
+$\norm u_4^4\le C\norm S_4^2(\norm u_4^2+\norm S_4^2)$, as needed.
+Therefore
+\[
+ \int_X |u|^4/D\le C\sum_l\int_X |u_l|^4/d_l
+ \le C_W\norm u_2^2.
+\]
+Since $Y_l\ge H$ for large $R$, covering by $H$-intervals
+gives $\int_E D\le2\kappa\int D$. Weighted Cauchy--Schwarz
+proves \eqref{deletion} and completes Theorem~\ref{cyl}.
+
+For the planar upper bound rotate and dilate as above. Each
+normalized strip of width one corresponds to a rectangle of bounded
+dimensions in physical space, with both sides bounded below in
+terms of $P$. Covering by $L$-squares gives strip fraction at most
+$C_{L,P}\kappa$. Integrate the cylinder bound over the twist.
+\section{Related work and limits}
+Le Balc'h and Martin \cite[Theorems 1.2 and 1.4]{LM} treat a
+fixed periodic measurable detector and allow potentials. Their
+estimate is uniform in the Floquet parameter. Niu and Zhao
+\cite[condition (G) and Theorem 1.5]{NZ} treat waveguides with
+open product control regions and periodicity in the Euclidean
+variables. Green and Kleinhenz \cite{GK} study comb geometric
+control. Le Balc'h and Yu \cite{LY} use thickness on decaying
+scales. The time method uses the moving Gaussian windows
+of \cite{MW} and the fixed-lattice proof of \cite{CS}.
+The line comparison is related to the one-dimensional thick-set
+theorem of \cite{CHW} and to the oscillatory and compactness
+arguments for a different potential in \cite{CLL}.
+
+The proof uses an integer gap twice, to isolate a mode in
+\eqref{localmax} and to control the nonzero differences in
+\eqref{var}. The latter becomes singular at small nonzero
+differences on the line. Neither the mixture argument nor the
+square-function lemma gives the missing uniform bound. See
+\cite{Rad} for a different class of aperiodic masks.
+
+\paragraph{Provenance.}
+ChatGPT generated the working manuscript and performed internal
+checks under the contributor's direction. No human, formal or
+external verification is claimed.
+\begin{thebibliography}{99}\small
+\bibitem{GK} W. Green and P. Kleinhenz, Observability of
+Schr\"odinger equations in Euclidean space,
+\href{https://arxiv.org/abs/2604.11695}{arXiv:2604.11695}.
+\bibitem{LY} K. Le Balc'h and J. Yu, Application of uncertainty
+principles for decaying densities to the observability of the
+Schr\"odinger equation, \href{https://arxiv.org/abs/2602.18371}{arXiv:2602.18371}.
+\bibitem{CS} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/convex-spectra.pdf}{Uniform observation of Fourier sums in convex position}, working manuscript (2026).
+\bibitem{Rad} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/radial.pdf}{Observation from radial sets and uniformity in the Bessel order}, working manuscript (2026).
+\bibitem{NZ} J. Niu and Z. Zhao, Observability and controllability for
+Schr\"odinger equations in the semi-periodic setting,
+\href{https://arxiv.org/abs/2502.09312v2}{arXiv:2502.09312v2}.
+\bibitem{CLL} L. Chen, H. Liu and H. Liu,
+Observable sets for the Schr\"odinger equation with potential
+$|x|$, \href{https://arxiv.org/abs/2610.09850}{arXiv:2610.09850}.
+\bibitem{CHW} S. Huang, G. Wang and M. Wang, Observable sets,
+potentials and Schr\"odinger equations, \href{https://doi.org/10.1007/s00220-022-04454-2}{Comm. Math. Phys. 395 (2022)}.
+\bibitem{LM} K. Le Balc'h and J. Martin, Observability estimates for the Schr\"odinger equation in the plane with periodic bounded potentials from measurable sets, \href{https://arxiv.org/abs/2304.08050}{arXiv:2304.08050}.
+\bibitem{MW} C. D. Long, Moving windows and intermittent observation of
+the free Schr\"odinger equation, \href{https://hexagonmath.org/2612.07742v1}{Hexagon 2612.07742v1} (2026).
+\end{thebibliography}
+\end{document}

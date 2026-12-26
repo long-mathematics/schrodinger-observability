@@ -23,7 +23,7 @@ Separate AI proof checks covered the geometry, the iteration, the constants and 
 - [Le Balc’h and Martin, Theorems 1.2 and 1.4](https://arxiv.org/pdf/2304.08050) treat fixed measurable periodic observation with potentials and uniformity in the Floquet parameter. Theorem 8 treats free waves and varies the mask at fixed lattice, area fraction and time. The Bloch transform itself is standard.
 - [Saucedo and Tikhonov](https://arxiv.org/abs/2603.21950) handle lacunary bands on the line. The hypotheses differ from convex position. [Moving windows](https://hexagonmath.org/2612.07742v1) supplies a related analytic translation method.
 
-Searches covered observability, local and reverse Fourier inequalities, Remez estimates, lacunary and convex spectra, and toral eigenfunctions, including arXiv and indexed Hexagon records. No matching mask-uniform polygon theorem was located. This is a provisional comparison.
+**Priority correction.** [Nazarov, Section 3.4, Theorem 3.6](https://www.mathnet.ru/eng/aa397) already implies Theorem 1 and its immediate circle and eigenfunction consequences, with a stronger lower bound. Choose an integer slope preserving all differences of the finite spectrum, restrict to the corresponding circle orbits and average. The manuscript gives the details. The geometric proof is an alternative. Theorem 8 also requires controlling a fixed time interval for a flow with unboundedly many energy levels. The projection argument alone does not establish that result. No firstness claim is made.
 
 ## Numerical scope
 

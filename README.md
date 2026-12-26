@@ -1,25 +1,38 @@
 # Schrödinger observability and wave damping
 
-**How much of a wave can a detector miss?** On a circle, let the detector change shape at every instant. Give it a fixed share of space and time over one period. Even if we choose the detector after seeing the wave, it must record a positive fraction of the signal. The fraction can be tiny, but the same bound works for every waveform and every detector with that coverage.
+**How much of a wave can a detector miss?** Imagine coloring a fraction of every square in the plane. The coloring can be irregular, disconnected and different in each square. If we record the wave only on the colored region, must we capture some fixed fraction of its energy?
 
-[Read the proof](papers/convex-spectra.pdf) · [Check the assumptions](audits/convex-spectra.md) · [Explore the open problems](notes/thick-set-observability-problems.md)
+For the free Schrödinger equation, this is the **thickness question**. A measurable set $A$ is thick if it covers at least a fraction $\eta>0$ of every square of some fixed side length $L$. For a given time $T>0$, we ask for a positive constant $c$ such that
 
-## Where the geometry matters
+$$
+\int_0^T \int_A |e^{it\Delta}f(x)|^2\,dx\,dt \ge c\,\lVert f\rVert_2^2 .
+$$
 
-| Setting | What the estimates give |
+The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or how the wave occupies angular modes.
+
+[Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+
+## What the detector can see
+
+| Geometry | Result |
 | --- | --- |
-| Moving detector on the circle | A lower bound depending only on space-time area fraction over one period. The time slices may be empty. |
-| Moving detector on the line with spatial period $L$ | The same fraction over time $L^2/(2\pi)$, by decomposing the wave into periodic components with a phase shift. |
-| Static periodic detector in the plane | A common bound for every positive observation time, fixed lattice and positive area fraction. The shape may vary arbitrarily. |
-| Static detector on the plane with no periodicity | Uniform estimates for several geometries. A positive fraction in every unit cell alone remains an open question here. |
+| Rings and shells | In every dimension from two upward, thickness characterizes observation from measurable radial sets at every positive time. The initial wave can have arbitrary angular dependence. |
+| A pattern repeating in one direction | A single period suffices in the plane. The bound uses an upper limit on its length. There is no condition of repetition in the other direction. |
+| Overlapping detectors | A finite union of radial or singly periodic components in the plane can be thick even if each component has arbitrarily large gaps. The components may have different centers, directions and periods. |
+| Arbitrary thick planar detector | Observation holds if a fixed fraction of the wave lies in suitable angular momentum windows. The remaining modes may interfere arbitrarily. |
+| Moving detector on the circle | A lower bound depends only on the observed space-time area fraction over one period. Some time slices can be empty. The convex-spectrum proof is an alternative to a deduction from [Nazarov’s theorem](https://www.mathnet.ru/eng/aa397). |
 
-A detector is **thick** if it fills at least a fixed positive fraction of every cube of some fixed side length. The central question is whether every such measurable detector observes all free Schrödinger waves in higher dimensions. For a fixed time $T>0$, the desired inequality is
+### Why angular interference matters
 
-$$
-\int_0^T \int_S |e^{it\Delta}f(x)|^2\,dx\,dt \ge c\,\lVert f\rVert_2^2 .
-$$
+Two angular modes can largely cancel where a detector is active. One example in the [angular paper](papers/angular.pdf) uses a detector made of patterned rings. Even as the angular orders move farther apart, the cancellation stays substantial. At half coverage on the rings, the limiting fraction recorded from the normalized sum is $1/2-1/\pi$, about 18.2%.
 
-The constant must work at arbitrarily high frequency. Even experiments with very large finite matrices cannot establish this by themselves.
+The main bound treats all interfering modes together. In each unit interval of squared frequency, we can choose a different origin and a different interval of angular indices. At frequency $R$, its width can grow proportionally to $1+R$. If the chosen windows together contain a fixed positive fraction of the squared norm, the **whole wave** has a uniform observation bound.
+
+A possible counterexample would have to spread its mass so widely that every such choice captures a vanishing fraction. The theorem also gives a polynomial cost as the relative window width increases. [Read the adversarial checks](audits/angular.md).
+
+### A detector without any period
+
+Take the points in the plane where the fractional part of the squared distance to the origin is below one half. The resulting rings get thinner farther out. This set is thick, yet it contains no positive-area subset that repeats under a nonzero translation. The [radial proof](papers/radial.pdf) covers it by controlling every angular momentum with one constant.
 
 ### What if we remove a little from every square?
 
@@ -29,7 +42,7 @@ $$
 \sqrt{\kappa\,\log\log(10+R)}
 $$
 
-for data of frequency at most $R$. The [endpoint analysis](notes/planar-endpoint.pdf) removes the frequency dependence for a fixed periodic pattern and for waves satisfying a condition on how their energy is distributed across directions. It also gives a local norm test for the weaker goal of ruling out near-total concentration. **Removing the double logarithm for all measurable deletions and all waves remains open.**
+for data of frequency at most $R$. The [cylinder estimate](papers/cylinders.pdf) gives $C\sqrt{\kappa}$ with no frequency factor for any deletion having a single period of bounded length. The [endpoint analysis](notes/planar-endpoint.pdf) gives a different criterion based on how the wave distributes energy across directions. It also gives a local norm test for the weaker goal of ruling out near-total concentration. **Removing the double logarithm for all measurable deletions and all waves remains open.**
 
 There is a different tradeoff if we control what disappears on large squares. We can remove entire fixed-width strips at heights $1,4,9,16,\ldots$ forever. A square of side $r$ can lose area of order $r^{3/2}$. The [subquadratic theorem](papers/subquadratic-deletions.pdf) preserves the original observation time even for a deleted area of order $r^2/\log^p(2+r)$ with $p>1$, uniformly over all large squares. This condition excludes a fixed positive fraction at every scale.
 
@@ -37,6 +50,9 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can other modes cancel the signal? | [Angular momentum windows for observation on the plane](papers/angular.pdf) | [TeX](papers/angular.tex) · [Audit](audits/angular.md) |
+| Can we control every angular momentum at once? | [Observation from radial sets and uniformity in the Bessel order](papers/radial.pdf) | [TeX](papers/radial.tex) · [Audit](audits/geometries.md) |
+| Can different patterns be combined? | [Observation of planar Schrödinger waves from unions of singly periodic sets](papers/cylinders.pdf) | [TeX](papers/cylinders.tex) · [Audit](audits/geometries.md) |
 | Can one bound work for every detector of a given area? | [Uniform observation of Fourier sums in convex position](papers/convex-spectra.pdf) | [TeX](papers/convex-spectra.tex) · [Audit](audits/convex-spectra.md) |
 | How much can we erase at large scales? | [Schrödinger observation after deletions of subquadratic volume growth](papers/subquadratic-deletions.pdf) | [TeX](papers/subquadratic-deletions.tex) · [Audit](audits/subquadratic.md) |
 | What happens at the planar endpoint? | [Small planar deletions](notes/planar-endpoint.pdf) · [Density note](notes/density-deletion.pdf) | [TeX](notes/planar-endpoint.tex) · [Density source](notes/density-deletion.tex) · [Audit](audits/endpoint.md) |

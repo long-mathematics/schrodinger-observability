@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Observation from radial sets and uniformity in the Bessel order},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\C}{\mathbb C}
+\title{Observation from radial sets and uniformity\\in the Bessel order}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a radial measurable set in dimensions $d\ge2$ observes
+all free Schr\"odinger waves in every positive time exactly when
+it is thick. The estimate is uniform in the angular momentum.
+More generally, on the half-line we transfer vanishing observation
+from a bounded nonnegative weight to its fixed-radius local average,
+uniformly for all nonnegative orders of the Hankel transform.
+This allows finite unions of radial sets with unrelated centers,
+requiring thickness only of the union. The argument separates
+compact regions, steep turning points and translates to infinity.
+It does not require periodicity.
+\end{abstract}
+
+\section{Statements}
+For $\nu\ge0$ let $H_\nu$ be the nonnegative half-line realization of
+\[
+ -\partial_r^2+(\nu^2-1/4)r^{-2}
+\]
+diagonalized as multiplication by $k^2$ by the unitary involution
+with kernel $\sqrt{rk}J_\nu(rk)$ on Lebesgue measure
+\cite[Proposition 3.3 in the preprint]{WDX}.
+This specifies the extension even at $\nu=0$. For measurable
+$0\le a\le1$ on $(0,\infty)$ put
+\[
+ \Obs_T^\nu(a,f)=\int_0^T\int_0^\infty a(r)|e^{-itH_\nu}f(r)|^2\,dr\,dt,
+ \qquad
+ a_L(r)=\frac1{2L}\int_{(r-L,r+L)\cap(0,\infty)}a(s)\,ds .
+\]
+\begin{thm}\label{transfer}
+For $L,T,\epsilon>0$ there exists $C_{L,T,\epsilon}<\infty$
+such that for all $\nu\ge0$, $a$ as above and $f\in L^2(0,\infty)$,
+\[
+ \Obs_T^\nu(a_L,f)\le\epsilon\norm f_2^2+
+ C_{L,T,\epsilon}\Obs_T^\nu(a,f).
+\]
+Consequently, for $0<\eta\le1$, if $\int_r^{r+L}a\ge\eta L$ for every $r\ge0$,
+then $\Obs_T^\nu(a,f)\ge c(T,L,\eta)\norm f_2^2$ with $c>0$
+uniform in both order and weight.
+\end{thm}
+The consequence uses $a_L\ge\eta/2$. Wei, Duan and Xu \cite{WDX}
+relate thick observation on the half-line to spectral inequalities
+for the Hankel transform. In particular their frequency interval
+estimate is uniform in the interval position. The issues here
+are simultaneous uniformity in the order and the mask at a
+prescribed time, and comparison even on weights with gaps.
+See also \cite{CHW} for the one-dimensional free problem.
+
+Say $A\subset\R^d$ is $(L,\eta)$-thick if it occupies fraction
+at least $\eta>0$ of every axis-parallel cube of side $L$.
+\begin{thm}\label{radial}
+Let $d\ge2$ and $A=\bigcup_{i=1}^N A_i$ where each $A_i$ is
+radial about some point $z_i$ and measurable. If $A$ is
+$(L,\eta)$-thick then for every $T>0$
+\[
+ \int_0^T\norm{\ind_Ae^{it\Delta}f}_2^2\,dt
+ \ge c(d,N,T,L,\eta)\norm f_2^2,\qquad c(d,N,T,L,\eta)>0.
+\]
+The centers are arbitrary and the initial state need not be radial.
+Conversely observability in any positive time implies thickness.
+\end{thm}
+
+\begin{proof}[Deduction from Theorem~\ref{transfer}]
+For a radial weight $a(|x-z|)$ separate in orthonormal spherical
+harmonics of degree $l$, conjugating the radial coefficients by
+$r^{(d-1)/2}$. The polar Laplacian and the angular eigenvalue
+$l(l+d-2)$ give $H_{l+(d-2)/2}$, with the Hankel realization by
+the Fourier transform in polar coordinates \cite{SW}. Both radial
+observations split by Parseval, so the same comparison holds after
+summing. For the cube of side $L$ centered at $x$ its average of
+the weight is at most $C_d a_{\sqrt d L}(|x-z|)$. Indeed each
+sphere about $z$ meets the cube in surface measure at most
+$C_d L^{d-1}$ by splitting according to a largest normal component
+and its sign and projecting. Integrate in radius. Thus the summed
+averages of the components dominate $\eta$ and each original
+indicator is at most $\ind_A$. Apply the comparison and choose
+$N C_d\epsilon<T\eta/2$.
+For necessity, failure of thickness gives cubes of side $n$ with
+observed volume at most $1/n$. Translate a fixed unit Gaussian to
+each center. On the cube use its bounded evolved modulus and
+outside use its tails over $[0,T]$.
+\end{proof}
+
+The same proof works with probability averages of jointly measurable radial masks of
+arbitrary centers whose expected indicator is thick in the sense
+of cube averages, by integration of the comparison for cube averages.
+One can also mix these masks in the plane with the singly periodic
+components in \cite{Cyl}, since that argument gives the same
+comparison for square averages with dependence on a bound for
+the period lengths.
+
+\section{Time selection and compact radii}
+Failure of Theorem~\ref{transfer} gives a sequence of orders, weights
+and unit states with $\Obs_T^\nu(a,f)\to0$ and $\Obs_T^\nu(a_L,f)
+\ge\delta>0$. Unless needed we suppress sequence indices.
+Choose $0<\rho<\delta/16$ and a smooth norm-one time cutoff $\chi$
+supported in $(-\rho,\rho)$. Put $I=(\rho,T-\rho)$,
+$J=[2\rho,T-2\rho]$, and
+\[
+ f_\lambda=(2\pi)^{-1/2}
+ \int\chi(t)e^{it\lambda}e^{-itH_\nu}f\,dt .
+\]
+Under the probability law $\norm{f_\lambda}_2^2d\lambda$, normalized
+states have expected squared residual at $\lambda$ equal to
+$\norm{\chi'}_2^2$ by Plancherel. Their expected observation with
+any weight on a subinterval is the original observation on translates
+of the subinterval averaged against $|\chi|^2$. For $a$ on $I$ this
+tends to zero, and for $a_L$ on $J$ it is at least $\delta-6\rho$.
+As these observations are bounded by $T$, the event of retaining
+at least $\delta/4$ on $J$ has probability bounded below. By
+Markov selection we therefore have new unit states $v$, energies
+$\lambda\ge-D$ and a fixed $D$ with
+\begin{equation}\label{res}
+ u(t)=e^{-it(H_\nu-\lambda)}v,\quad
+ \norm{\partial_tu(t)}_2\le D,\quad
+ \int_I\!\int a|u|^2=o(1),\qquad
+ \int_J\!\int a_L|u|^2\ge\delta/4.
+\end{equation}
+Away from zero the equation is
+\begin{equation}\label{eq}
+ i\partial_t u=-\partial_r^2 u-b(r)u,\qquad
+ b(r)=\lambda-\gamma/r^2,\quad\gamma=\nu^2-1/4 .
+\end{equation}
+
+\paragraph{A local uniqueness argument.}
+We use the following observation on a connected open spatial
+interval $G$. Suppose solutions of \eqref{eq} (also after spatial
+translation and scalar normalization) have bounded local $L^2$
+norms together with their time derivatives on $I$ times every
+compact subinterval, and $b$ converges locally uniformly to a real
+analytic function. Suppose their observed integrals tend locally
+to zero and their weights have a weak-star limit in $L^\infty(G)$
+which is nonzero. Then the solutions converge to zero strongly in
+$L^2$ on compact subrectangles of $I\times G$.
+
+Indeed the equation gives local $L^2$ bounds for the second spatial
+derivative and hence for the first by interior interpolation. Rellich
+compactness gives a locally strong subsequential limit solving the
+limiting equation. It vanishes on the product of the time interval
+with a set of positive spatial measure by the two convergences.
+Viewed locally as a function of space with values in $L^2$ of a
+compact interior time interval, it is $H^2$, hence $C^1$.
+At an interior density point of the zero set both Cauchy traces
+vanish. Extend the restriction to one side by zero across that point.
+It is still a distributional solution there, since neither spatial
+derivative produces a boundary term.
+
+For clarity, Holmgren uniqueness \cite{H} applies to the extended
+solution across any real analytic curve with nonzero spatial
+normal component. To propagate to the right of $x_0$, the density
+point, suppose $(t_0,x_1)$ lies in the support with $x_1>x_0$.
+In a closed interior rectangle containing $[x_0,x_1]$ in its
+spatial interior and of time half-width $h$ about $t_0$, minimize
+$x+C(t-t_0)^2$ on the support, with $Ch^2>x_1-x_0$. The minimum
+is interior by the zero extension and the choice of $C$.
+The solution vanishes on one side of the level surface at contact,
+a contradiction. Reverse space for the other side. The time
+intervals can be chosen around any interior time. This proves
+the observation by subsequences.
+
+\paragraph{No contribution from a bounded radius.}
+We claim for every fixed $M$,
+\begin{equation}\label{compact}
+ \int_J\int_0^M a_L|u|^2\longrightarrow0 .
+\end{equation}
+A cutoff to $|k^2-\lambda|\le W$ in the Hankel transform loses
+at most $D/W$ in norm uniformly in time. By Cauchy--Schwarz the
+squared norm of the retained part on $(0,M)$ is at most
+\[
+ \int_0^M\int_{|k^2-\lambda|\le W,\ k>0}
+       rk|J_\nu(rk)|^2\,dk\,dr .
+\]
+Landau's uniform bound $|J_\nu(z)|\le C z^{-1/3}$ \cite{L}
+makes this $O_{W,M}(\lambda^{-1/3})$ for $\lambda\to\infty$.
+For bounded energies and fixed $W$ it tends to zero as
+$\nu\to\infty$ by the Bessel series and dominated convergence.
+It is also uniformly small near $r=0$ for bounded energies by
+first fixing $W$ large and then taking the endpoint interval
+small. If \eqref{compact} fails we may thus assume both $\nu$ and
+$\lambda$ converge to finite limits. The weak-star limit of $a$
+along a further subsequence is nonzero on $(0,M+L)$, since
+$a_L$ on $(0,M)$ is bounded by $(2L)^{-1}\int_0^{M+L}a$.
+The local uniqueness argument with $G=(0,\infty)$, followed by
+the endpoint estimate, proves \eqref{compact}.
+
+\section{Turning points and translated intervals}
+The following exclusion uses the global norm before any spatial
+normalization. When $\gamma,\lambda>0$ put
+$r_*=\sqrt{\gamma/\lambda}$ and $\sigma=2\gamma/r_*^3$.
+If $r_*\to\infty$ and $\sigma\to\infty$, then for each fixed $M$
+\begin{equation}\label{turn}
+ \int_J\int_{|r-r_*|\le M}|u|^2\,dr\,dt\longrightarrow0 .
+\end{equation}
+Set $x=r-r_*$, $h=\sigma^{-1/2}$ and $B(x)=b(r_*+x)/\sigma$,
+which converges in $C^2_{\rm loc}$ to $x$. In these coordinates
+\[
+ h^2u''+Bu=h^2F,\qquad F=-i\partial_t u .
+\]
+Primes now denote spatial derivatives. Regard $u,F$ as functions
+of $x$ with values in $L^2(J)$, with norm written $|\cdot|$.
+Testing against a squared cutoff times $\bar u$ and absorbing
+the mixed term shows $hu'$ is locally bounded in $L^2$.
+Take vague limits $\mu$ and $\zeta$ of $|u|^2dx$ and
+$h^2|u'|^2dx$. Testing against a smooth compactly supported
+function times $\bar u$ gives $\zeta=x\mu$. The identity
+\[
+ (h^2|u'|^2+B|u|^2)'=B'|u|^2+2h^2\Re\langle F,u'\rangle
+\]
+gives $2(x\mu)'=\mu$. Hence $\mu$ vanishes on $x<0$ by
+positivity, and on $x>0$ it equals $c x^{-1/2}dx$ by the
+distributional product rule. Since $\mu(\R)\le|J|$, $c=0$.
+The equation forbids an atom at zero. This proves \eqref{turn}.
+
+\paragraph{Selecting an interval.}
+Pass to subsequences so that each parameter used in defining the
+turning point either stays bounded or tends to infinity, treating
+absence of a positive root separately. For nonnegative integers $j$
+write $Q_j=[j,j+1)$ and
+\[
+ p_j=\int_J\int_{Q_j}|u|^2,\qquad
+ q_j=\int_J\int_{Q_j}a_L|u|^2 .
+\]
+Sample $j$ proportionally to $q_j$, whose sum is bounded below.
+Here $p_j$ is the normalization. The expectation of $p_j/q_j$
+is bounded, so we can require $q_j/p_j\ge c>0$ with arbitrarily
+high fixed probability by choosing $c$ small. Also for any
+nonnegative space-time density $G$ the expectation of
+\[
+ p_j^{-1}\sum_{k\ge0}(1+|k-j|)^{-2}
+                 \int_I\int_{Q_k}G
+\]
+is at most $C_\delta\int_I\int G$ by $q_j\le p_j$.
+Apply this to $|u|^2+|\partial_t u|^2$ and $a|u|^2$.
+The first expression can be kept bounded and the second made
+$o(1)$. By \eqref{compact} one may also require $j\to\infty$,
+and in the regime of \eqref{turn} also $|j-r_*|\to\infty$.
+Indeed the excluded probabilities for each fixed distance tend to
+zero, so grow the distance thresholds sufficiently slowly.
+
+Translate by this $j$ and divide by $\sqrt{p_j}$. Denote the new
+function by $v(t,x)$, its weight by $a_j(x)=a(j+x)$ and
+the coefficient by $b_j(x)=b(j+x)$. On each compact spatial
+interval $v,\partial_t v$ are bounded in $L^2$ over $I$, and
+$\int_I\int a_j|v|^2\to0$ locally. Moreover
+\begin{equation}\label{unit}
+ \int_J\int_0^1|v|^2=1,\qquad
+ \int_{-L}^{1+L}a_j(x)\,dx\ge 2Lc .
+\end{equation}
+The last bound follows by taking the supremum of $a_L$ on $Q_j$.
+
+\paragraph{The local regimes.}
+Set $M_j=\max(1,|b_j(0)|,|b_j'(0)|)$. Locally the coefficient
+divided by $M_j$ differs in $C^2$ from its affine Taylor
+polynomial at zero by $O(1/j)$, since
+$b_j'(0)=2\gamma/j^3$. If $M_j$ stays bounded we have an
+affine limit after taking a subsequence. A weak-star limiting weight is
+nonzero by \eqref{unit}, so local uniqueness contradicts the
+normalization.
+
+Otherwise take $M_j\to\infty$. Then
+$|b_j'(0)|/M_j\to0$. Indeed a subsequence bounded away from
+zero would have $\gamma/j^3\to\infty$ and
+$\lambda=\gamma/j^2+O(\gamma/j^3)$. Thus $r_*=j+O(1)$ and
+$\sigma\to\infty$, contrary to the selection using \eqref{turn}.
+Consequently $B_j=b_j/M_j$ converges locally in $C^2$ along a
+subsequence to either $1$ or $-1$. With $h=M_j^{-1/2}$ we have
+\[
+ h^2v''+B_jv=h^2 F_j,\qquad F_j=-i\partial_t v .
+\]
+The negative case is impossible by testing against a squared
+cutoff times $\bar v$, as in the proof of \eqref{turn}:
+any limit of $h^2|v'|^2dx$ must equal minus the corresponding
+limit of $|v|^2dx$, contradicting \eqref{unit}.
+
+\paragraph{Rapid oscillation.}
+In the positive case work on $K=[-L,1+L]$, still with values in
+$L^2(J)$. For large indices $1/2\le B_j\le2$ there. Define
+$ds/dx=\sqrt{B_j}$, $s(0)=0$, $w(s)=B_j(x)^{1/4}v(x)$.
+Direct differentiation gives
+\[
+ h^2 w_{ss}+w=h^2 G_j,\qquad
+ G_j=B_j^{-3/4}\big(F_j-(B_j^{-1/4})''w\big).
+\]
+Here the double prime differentiates the scalar factor in $x$.
+The right-hand coefficient $G_j$ is bounded in $L^2(ds;L^2(J))$.
+Variation of constants yields
+\[
+ w(s)=e^{is/h}c_++e^{-is/h}c_-+
+ h\int_0^s\sin((s-y)/h)G_j(y)\,dy .
+\]
+The last term is $O(h)$ uniformly in $L^2(J)$, and
+$|c_+|^2+|c_-|^2$ is bounded below by a positive constant by
+\eqref{unit}. The squared norm of the first two terms is bounded
+below by
+\[
+ (|c_+|^2+|c_-|^2)(1-|\cos(2s/h+\theta)|)
+\]
+for the appropriate phase of the scalar inner product. On $K$
+the set where $2s(x)/h+\theta$ lies within $\epsilon$ of
+$\pi\Z$ has length at most $C_L\epsilon$ for $h\le1$ by the
+bounds on $ds/dx$. Take $\epsilon$ small and fixed. By
+\eqref{unit} the complement carries weight at least $Lc$.
+This contradicts vanishing observation and proves
+Theorem~\ref{transfer}.
+
+\section{Scope}
+For instance take the planar set
+$\{x:\{|x|^2\}<1/2\}$, with braces inside the inequality denoting
+fractional part. It is thick. For each fixed second coordinate
+the first-coordinate section has length $1/2+O(1/R)$ inside
+$[R,R+1]$ as $R\to\infty$, uniformly in that coordinate.
+Substitute $s=x_1^2$ and integrate the mean-zero periodic error
+against $1/(2\sqrt s)$ by parts using its bounded primitive.
+Reflection and sufficiently large squares give thickness.
+For each fixed nonzero vector $v$, the numbers $|x+nv|^2$
+are equidistributed modulo one for almost every $x$, by Weyl's
+theorem \cite{W} since $2x\cdot v$ is irrational almost everywhere.
+Hence no positive-measure subset can have period $v$ up to null
+sets, by intersecting the conull conditions for countably many
+integer translates. This example separates radial observation
+from covering by periodic components.
+
+For a general mask the observation form couples different spherical
+harmonics. The uniform diagonal bounds proved here do not control
+the resulting cross terms. No conclusion for all thick sets follows.
+
+\paragraph{Related work.}
+In addition to \cite{WDX}, see Jaye and Sethi \cite{JS} for
+high-frequency Fourier--Bessel uncertainty and Xu \cite{Xu} for
+Bessel-type observability. The Liouville transformation and
+turning-point methods have precedents in \cite{CHW}.
+Chen, Liu and Liu \cite{CLL} treat the one-dimensional potential
+$|x|$ with measurable observation and uniformity over thick masks.
+The local two-wave estimate and compactness arguments are related
+to those methods. The comparison here concerns a family of
+operators through all orders, including orders diverging with the
+energy. We make no general priority claim.
+
+\paragraph{Provenance.}
+ChatGPT generated the working manuscript and performed internal
+checks under the contributor's direction. No human, formal or
+external verification is claimed.
+\begin{thebibliography}{99}\small
+\bibitem{CLL} L. Chen, H. Liu and H. Liu,
+Observable sets for the Schr\"odinger equation with potential
+$|x|$, \href{https://arxiv.org/abs/2610.09850}{arXiv:2610.09850}.
+\bibitem{H} L. H\"ormander, Remarks on Holmgren's uniqueness theorem,
+\href{https://doi.org/10.5802/aif.1371}{Ann. Inst. Fourier 43
+(1993), 1223--1251}.
+\bibitem{CHW} S. Huang, G. Wang and M. Wang, Observable sets,
+potentials and Schr\"odinger equations, \href{https://doi.org/10.1007/s00220-022-04454-2}{Comm. Math. Phys. 395 (2022)}.
+\bibitem{JS} B. Jaye and R. Sethi, A high-frequency uncertainty
+principle for the Fourier--Bessel transform,
+\href{https://doi.org/10.1007/s00041-026-10252-4}{J. Fourier Anal. Appl. 32 (2026)}.
+\bibitem{L} L. Landau, Monotonicity and bounds on Bessel functions,
+\href{https://ejde.math.txstate.edu/conf-proc/04/l1/abstr.html}
+{Electron. J. Differential Equations, Conf. 04 (2000), 147--154}.
+\bibitem{Cyl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.pdf}{Observation of planar Schr\"odinger waves from unions of singly periodic sets}, working manuscript (2026).
+\bibitem{SW} E. M. Stein and G. Weiss, Introduction to Fourier Analysis
+on Euclidean Spaces, Princeton University Press, 1971, Chapter IV.
+\bibitem{WDX} L. Wei, Z. Duan and H. Xu, Uncertainty principle and
+geometric condition for the observability of Schr\"odinger equations,
+\href{https://doi.org/10.1007/s00041-026-10235-5}{J. Fourier Anal.
+Appl. 32 (2026)}, \href{https://arxiv.org/abs/2307.09592v4}{preprint}.
+\bibitem{W} H. Weyl, \"Uber die Gleichverteilung von Zahlen mod. Eins,
+\href{https://doi.org/10.1007/BF01475864}{Math. Ann. 77 (1916), 313--352}.
+\bibitem{Xu} H. Xu, Observability for Bessel-type Schr\"odinger equations
+based on uncertainty principles, \href{https://doi.org/10.3934/eect.2026054}{Evol. Equ. Control Theory 22 (2026), 206--228}.
+\end{thebibliography}
+\end{document}

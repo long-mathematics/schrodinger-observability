@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={Angular momentum windows for observation on the plane},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\title{Angular momentum windows for observation\\on the plane}
+\author{Christopher D. Long}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any measurable thick detector we give a lower bound on the
+observation of a free planar Schr\"odinger wave if a positive
+fraction of its mass falls in angular momentum windows of width
+proportional to frequency. Both the origin and the angular index
+may be chosen separately on each unit energy interval. All other
+modes are unrestricted. The cost is polynomial in the relative
+width at fixed mass fraction. A Jacobian factor controls the
+overlap of translated Gaussian windows, including at tangency.
+We also treat a class with infinitely many angular bands and give
+an example against uniform decay of individual cross terms.
+We do not prove the full thickness conjecture.
+\end{abstract}
+
+\section{A bound allowing arbitrary interfering modes}
+Write $U(t)=e^{it\Delta}$, $\D=-i\nabla$, and
+$\Obs_T(A,f)=\int_0^T\norm{\ind_AU(t)f}_2^2dt$ on $\R^2$.
+A measurable set $A$ is $(L,\eta)$-thick if its area in each
+axis-parallel square of side $L$ is at least $\eta L^2$.
+Let $\J_c=(x-c)\times\D$ with $x\times z=x_1z_2-x_2z_1$.
+This is $-i\partial_\theta$ in polar coordinates about $c$.
+It commutes spectrally with $\D^2=-\Delta$ by rotation invariance.
+For $B\ge1$ put
+\[
+ P_{n,c,M}=\ind_{[n,n+1)}(\D^2)
+        \ind_{[M-B\sqrt{n+1},M+B\sqrt{n+1}]}(\J_c),
+ \qquad
+ F_B(f)=\sum_{n\ge0}\sup_{c\in\R^2,M\in\R}\norm{P_{n,c,M}f}_2^2 .
+\]
+The sum ranges over integers and $F_B(f)\le\norm f_2^2$.
+\begin{thm}\label{main}
+Fix $T,L>0$ and $0<\eta,\delta\le1$.
+There exist $b,p>0$ depending only on these four parameters such
+that whenever $F_B(f)\ge\delta\norm f_2^2$,
+\[
+ \Obs_T(A,f)\ge b(1+B)^{-p}\norm f_2^2
+\]
+for every $(L,\eta)$-thick $A$.
+\end{thm}
+In particular the wave may occupy a growing number of consecutive
+angular modes. No restriction is placed on the remaining fraction
+of its energy. Writing $f=g+h$ for the orthogonal split into the
+chosen windows and the remainder, the estimate bounds the negative
+interference in $\Obs_T(A,g)+\Obs_T(A,h)+
+2\Re\int_0^T\langle\ind_A U(t)g,U(t)h\rangle\,dt$.
+It does not assert that the last term is small.
+
+\section{Capturing a spectral projection}
+Write $R=\sqrt{n+1}$ and translate the chosen center to zero.
+Take $\norm f_2=1$ and $g=P_{n,0,M}f$. Suppose
+$\norm g_2^2\ge d>0$. For $\tau\ge1$ define a continuous family
+of multipliers
+\[
+ H_z=(2\tau/\pi)^{1/2}e^{-\tau|\D-z|^2}.
+\]
+With Lebesgue measure in $z$ one has
+\begin{equation}\label{frame}
+ \int\norm{H_z f}_2^2 dz=1,\qquad
+ \int\norm{(\D-z)H_z f}_2^2 dz=1/(2\tau)
+\end{equation}
+by Gaussian integration. Write $s=|z|$, $e=z/s$ ignoring $z=0$,
+$a=x\times e$, $b=x\cdot e$, $W=R+|b|+|x|/R$.
+For $K\ge1$ put
+\[
+ E_K=\{(x,z): |s-R|\le K,\quad |Ra-M|\le K W\}.
+\]
+We claim that with $K=C_{d,\tau}(1+B)$, for $R>2K$,
+\begin{equation}\label{capt}
+ \iint_{E_K}|H_z f(x)|^2\,dx\,dz\ge d/4 .
+\end{equation}
+For $R\le 2K$ the same holds on $\{|z|\le4K\}$ with no
+restriction on $x$.
+
+Indeed the part of $H_zg$ with $|s-R|>K$ has joint norm at
+most $C_\tau\norm g_2/K$ by Plancherel, since on the spectrum
+of $g$ the frequency length differs from $R$ by at most one.
+For the angular constraint use $p=\D-z$, $e^\perp=(-e_2,e_1)$
+and $G=H_zg$. On $R/2\le s\le2R$ the exact identity is
+\begin{align*}
+ (Ra-M)G={}&H_z(\J_0-M)g-[H_z,\J_0]g\\
+ &-\frac{a}{2s}H_z(\D^2-R^2)g
+ -b\,e^\perp\cdot pG+\frac{a}{2s}p^2G
+ -\frac{a(s-R)^2}{2s}G .
+\end{align*}
+It follows by expanding $\J_0$ and $\D^2$ about $z$. In particular
+the parallel momentum fluctuation has canceled. Divide by $W$.
+The first term has joint norm at most $B\norm g_2$. The commutator
+has multiplier bounded in modulus by $2\tau s|\xi-z|H_z(\xi)$,
+where $H_z(\xi)$ denotes the symbol, by rotation differentiation.
+The remaining terms have joint norms $O_\tau(\norm g_2)$
+since $|a|/(2sW)\le1$, $|b|/W\le1$, the residual has norm
+at most $\norm g_2$, and the Gaussian moments through order four
+are finite. For the last term use $|s-R|\le|\xi-z|+1$ on
+the projection. The calculation holds distributionally before
+division, or by smooth radial approximation in each angular mode.
+No spatial moment of $g$ is assumed.
+
+The discarded joint norm is therefore at most
+$C_\tau(1+B)\norm g_2/K$. Choose $K$ so this is at most
+$\norm g_2^2/2$. The full inner product of $H_z f$ with $H_z g$
+is $\norm g_2^2$ by \eqref{frame}. Cauchy--Schwarz on $E_K$ now
+gives \eqref{capt}. For $R\le2K$ use the radial tail alone.
+
+\section{Transport through tangencies}
+For $R>2K$ take $E$ to consist, at each $z$, of the union of
+the fixed grid squares of side $L$ meeting $(E_K)_z$. One may use
+closed squares, which gives measurable sections and only null
+boundary overlaps. Then $E\subset E_{K'}$ with $K'=C_L K$
+in the angular inequality, retaining the original radial inequality.
+Indeed $a,b,|x|$ are Lipschitz and $W\ge R\ge1$.
+Set
+\[
+ w(t,x,z)=\min(1,|(x+2tz)\cdot e|/R).
+\]
+Then, uniformly in $y\in\R^2$,
+\begin{equation}\label{overlap}
+ \int\ind_E(y-2tz,z) w(t,y-2tz,z)\,dz
+ \le C_L K^2(1+|t|).
+\end{equation}
+To see this write $r=|y|$, $u=y\cdot e$, $v=y\times e$.
+The shifted condition implies
+\[
+ |v-M/R|\le C_L K(1+|t|+|u|/R+r/R^2)
+\]
+since $R/2<s<2R$. In polar coordinates for $z$ the radial
+integration costs $O(KR)$. On the angular portion where $1+|t|$
+is the largest of the three terms, substitute $v$ on the two
+monotone semicircles. Its derivative in angle is $u$, and the
+weight is at most $|u|/R$, giving $O_L(K(1+|t|)/R)$.
+Where $|u|/R$ is largest take the angle $\theta_0$ on the same
+semicircle at which $v$ equals $M/R$ clipped to $[-r,r]$.
+Concavity of $|u|$ there gives
+\[
+ |v(\theta)-v(\theta_0)|\ge
+ \tfrac12 |u(\theta)|\,|\theta-\theta_0|.
+\]
+Thus the angular length is $O_L(K/R)$. In the remaining case
+$|u|\le r/R$, giving length $O(1/R)$ if $r>0$.
+For $r=0$ the weight vanishes. This proves \eqref{overlap}.
+For $R\le2K$ take $E=\{|z|\le4K\}$ and $w=1$ instead,
+for which \eqref{overlap} holds by area.
+
+\paragraph{Poisson estimate.}
+Put $P_\tau(t)=\tau/(\pi(\tau^2+t^2))$, $J=[0,T]$,
+$\theta(x,z)=\int_J P_\tau(t)\ind_A(x+2tz)\,dt$. We have
+\[
+ \int_\R P_\tau(t)\log\!\left(\frac{w(t,x,z)}{1+t^2}\right)dt
+ \ge -C_\tau
+\]
+on $E$. In the nontrivial case the argument of the clipped
+absolute value is affine in $t$ with slope $2s/R\ge1$,
+so its negative logarithm costs at most
+$\norm{P_\tau}_\infty\int_{-1}^1-\log|t|\,dt$.
+For $Q>1$ logarithmic submean at $-i\tau$ for the multiplier
+$e^{-i\zeta|\D-z|^2}$, followed by Jensen, gives on $E$
+\[
+ |H_z f(x)|^2 Q^{\theta(x,z)}
+ \le C_\tau\int P_\tau(t)
+ \frac{w(t,x,z)}{1+t^2}
+ Q^{\ind_J(t)\ind_A(x+2tz)} |U(t)f(x+2tz)|^2\,dt .
+\]
+The normalizing factor is absorbed in the constant. The boundary
+modulus follows by expansion of the quadratic phase. For compact
+Fourier support the holomorphic function is bounded in the lower
+half-plane and one may add a positive constant inside the
+logarithm of the squared modulus and pass to zero. Integrate,
+change variables to $y=x+2tz$ and use \eqref{overlap}. This gives
+\begin{equation}\label{jens}
+ \iint_E |H_zf|^2 Q^\theta
+ \le C_{\tau,L}K^2(1+Q\Obs_T(A,f)).
+\end{equation}
+For arbitrary $f$ use approximation in $L^2$, \eqref{frame}
+and boundedness of the weights for fixed $Q$.
+
+For every $z$ and every grid square, $\theta$ has mean at least
+$\eta\mu$, where $\mu=\int_J P_\tau$. For the modulus of $H_zf$
+the integrated squared gradient is at most $1/(2\tau)$ by
+\eqref{frame} after demodulation. Poincar\'e on the squares of $E$
+and Cauchy--Schwarz give, with $D_E=\iint_E|H_z f|^2$,
+\[
+ \iint_E\theta |H_z f|^2
+ \ge\mu\big(\eta D_E-C L/\sqrt\tau\big).
+\]
+Indeed replace the modulus by its cell means in both integrals,
+using $\theta\le\mu$. First fix $\tau$ large in terms of $d,L,\eta$
+so the error inside parentheses is at most $\eta d/8$, then fix
+$K$ as in \eqref{capt}. Thus the left side of \eqref{jens}
+is at least $(d/4)Q^{\eta\mu/2}$ by Jensen with the normalized
+mass on $E$. Choosing $Q$ a sufficiently large constant times
+$(1+B)^{4/(\eta\mu)}$ proves the required polynomial lower
+bound whenever one projection has squared norm at least $d$.
+
+\section{Summing over energy}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a unit state and fix one projection $P_n$ per interval
+with $\sum_n\norm{P_nf}_2^2\ge\delta/2$.
+Choose $\chi\in C_c^\infty(0,T/2)$ of norm one and put
+\[
+ v_\lambda=(2\pi)^{-1/2}\int\chi(t)e^{it\lambda}U(t)f\,dt .
+\]
+Then $\int\norm{v_\lambda}_2^2d\lambda=1$ and
+$\int\Obs_{T/2}(A,v_\lambda)d\lambda\le\Obs_T(A,f)$ by
+Plancherel and time translation. Each $P_n$ commutes with the
+filter. Choose a fixed $D>1$ large enough that
+\[
+ \int \sum_{|n-\lambda|\le D}\norm{P_n v_\lambda}_2^2\,d\lambda
+ \ge\delta/4 .
+\]
+Indeed outside this range the scalar filter has squared integral
+bounded by the tail of $|\widehat\chi|^2$ beyond $D-1$, uniformly
+on the energy interval. Under the probability law
+$\norm{v_\lambda}_2^2d\lambda$ the normalized sum is at most one,
+so with probability at least $\delta/8$ it is at least $\delta/8$.
+One of the at most $2D+2$ projections then captures fraction
+$d=\delta/(8(2D+2))$ or more. Apply the preceding bound with
+time $T/2$ to the entire normalized state there, and integrate.
+\end{proof}
+
+\section{Two extended spectra}
+\begin{cor}\label{dyad}
+Fix $B\ge1$ and an integer $N\ge1$. For every $R\ge1$ consider
+the nonzero Fourier-series indices in polar angle of the
+spatial Fourier transform of $f$ on
+$R/2\le|\xi|\le 2R$, about a fixed origin. Suppose that after a
+possible reflection this support is contained in intervals of
+radius $BR$ about $m_*+R s_i$, $s_i\ge0$, with at most $N$
+centers in $[0,1)$ and in each $[2^j,2^{j+1})$, $j\ge0$.
+The carrier, the centers and the reflection may depend on $R$.
+Then $\Obs_T(A,f)\ge c\norm f_2^2$ with $c>0$ depending only on
+$B,N,L,\eta,T$.
+\end{cor}
+\begin{proof}
+Otherwise filter failing unit states as above. Under the same law
+the normalized states have expected squared residual for
+$\D^2-\lambda$ equal to $\norm{\chi'}_2^2$. Select a sequence
+with bounded residual and observation tending to zero on $[0,T/2]$.
+If $\lambda$ stays bounded above, a fixed frequency ball carries
+at least half the mass. The small-radius argument of Section 3
+applies directly: on $|z|\le K$ a fixed positive mass is captured
+by \eqref{frame} and the Gaussian tail, taking $K$ large after
+$\tau$. Thus $\lambda=R^2\to\infty$ after passage to a subsequence.
+
+Cut to $R/2\le|\xi|\le2R$, losing $o(1)$ in norm, and normalize.
+These radial operations preserve the angular condition. In the
+angular variable modulate so the new index is
+$k=m-\lfloor m_*-(B+1)R\rfloor\ge R$ after reflecting both state and mask if needed.
+For every time apply the simultaneous dyadic propagation lemma
+of \cite{Cyl} to this one-sided series, with radius and time
+passive. More explicitly the lemma bounds the sum of observed
+squared norms for $b(2^{-j}k)$, $j\in\Z$, $b(s)=e^{-s}-e^{-2s}$,
+by $C d$ times the total squared norm plus $C Q^{-d}$ times the
+sum of the total squared norm and $Q^2$ times the observed one.
+Send the sequence index to infinity, $Q$ to infinity and $d$ to zero.
+Thus the summed observation vanishes. Undo the modulation.
+The multipliers in the original angular index commute with the
+evolution and with the residual operator.
+
+The sum of their squared norms is comparable to one, since
+$\sum_j b(2^{-j}k)^2\asymp1$ for $k>0$. The summed squared
+residuals are bounded as well. Choose fixed $0<a<b_0$ such that
+the total squared norm with ratios outside $[a,b_0]$ is below
+one eighth the lower bound, by geometric and exponential tails.
+Sampling by output squared norm selects one normalized output
+with bounded residual, vanishing observation and at least half
+its mass in the ratio range. This uses Markov's inequality for
+all three quantities. A bounded number of the original intervals
+meet that range. Indeed if $2^j/R$ is bounded in terms of $B,a$,
+only bounded $s_i$ can occur, and otherwise $s_i\asymp2^j/R$
+with constants depending on $a,b_0$. Thus one band of width
+$2BR$ carries a fixed mass fraction. Since $\sqrt{n+1}\ge R/2$
+on all relevant energy bins, Theorem~\ref{main} with $2B$ gives
+a contradiction.
+\end{proof}
+
+\begin{cor}
+If the entire angular spectrum lies in $\Lambda\subset\Z$ with
+at most $N$ ordered representations of each nonzero difference,
+the lower bound is uniform in $\Lambda$ given $N,L,\eta,T$.
+\end{cor}
+\begin{proof}
+Let $a(r)$ be the fractional angular coverage of $A$.
+For $H=4\sqrt2 L$, grid squares wholly inside the annulus
+$[r,r+H]$ cover the annulus shrunk by $\sqrt2 L$ at each end.
+The latter has half the area. By thickness and polar coordinates,
+$\int_r^{r+H} a(s)\,ds\ge\eta H/4$.
+Thus $\{a\ge\eta/8\}$ has length at least $\eta H/8$ on
+every such interval. On these circles Nazarov's theorem
+\cite[Theorem 3.6]{Naz} gives a uniform lower bound by the full
+angular squared norm, by truncation also for infinite spectra.
+Integrate in radius and time, then use the uniform Hankel-order
+theorem of \cite{Rad} on each angular mode.
+\end{proof}
+
+\section{Why individual cross terms need not decay}
+Fix $0<\alpha<1$ and $T>0$. Even for a single thick set,
+off-diagonal observation need not decay as the difference between
+the absolute angular orders grows. Put
+\[
+ v_m^\pm=(\pi m!)^{-1/2}r^m e^{-r^2/2}e^{\pm im\theta}.
+\]
+These are unit vectors. Take pairs $U(1)v_m^+$, $U(1)v_{m+k}^-$
+with $k\to\infty$, $k=o(\sqrt m)$. Use a subsequence so that the
+annuli
+\[
+ \sqrt m/2\le r\le 2\sqrt{1+4(1+T)^2}\sqrt m
+\]
+are disjoint. In each retain the points for which
+\[
+ (2m+k)\theta+k\arccos(\min(1,\sqrt m/r))
+       \pmod{2\pi}\ \in [\pi-\pi\alpha,\pi+\pi\alpha].
+\]
+Retain everything outside. This defines one $(1,\alpha/2)$-thick
+set for sufficiently large first index. Indeed the indicator minus
+its angular mean is the distributional divergence of the tangential
+field $r F(\text{phase})e_\theta/(2m+k)$ on each annulus, zero off
+them, where $F$ is a bounded periodic primitive of the centered
+arc indicator. Its norm is $O_T(1/\sqrt{m_{\rm first}})$.
+The identity follows by angular integration by parts, without a
+radial boundary term. Testing on smooth approximations to any
+unit square with bounded $L^1$ gradient proves the claim.
+
+At physical time $s=1+t$, the evolved factor is $(1+2is)^{-m-1} r^m\exp(-r^2/(2(1+2is)))$ in place of
+$r^m e^{-r^2/2}$. In the product of the first wave with the
+conjugate of the second the phase is
+$(2m+k)\theta+k\arctan(2s)$. The integral of the product of the
+moduli is
+\[
+ \frac{\Gamma(m+k/2+1)}{\sqrt{m!(m+k)!}}\longrightarrow1
+\]
+by Stirling's formula and $k^2/m\to0$. Under that normalized
+product measure $r^2/(1+4s^2)$ has gamma law of shape $m+k/2+1$
+and scale one. Hence $r/\sqrt m$ differs from $\sqrt{1+4s^2}$
+by $O_{\mathbb P}(m^{-1/2})$ uniformly on this time interval.
+The argument of the arccosine stays away from one with probability
+tending to one, and the phase error tends to zero in probability
+since $\arccos(1/\sqrt{1+4s^2})=\arctan(2s)$. The analogous
+diagonal gamma laws have shapes $m+1,m+k+1$, so each diagonal
+time integral tends to $T\alpha$. Angular integration and bounded
+convergence of the mean phase error in modulus after exponentiation
+give the cross integral limit
+$-T\sin(\pi\alpha)/\pi$. The normalized sum still has strictly
+positive limiting observed fraction $\alpha-\sin(\pi\alpha)/\pi$.
+
+\paragraph{Scope and prior work.}
+Nazarov's theorem gives uniform angular control for bounded
+difference multiplicity, also recalled in \cite[Theorem 2.2]{ST}.
+Consecutive intervals of growing length need not have this
+property. We use the moving windows of \cite{MW} and the
+transport approach of \cite{Lin}. The new feature sought here
+is an observation bound in terms of angular mass in the presence
+of an unrestricted remainder. For fixed $B$, any sequence defeating
+uniform observation must satisfy $F_B(f)\to0$ after normalization.
+We do not know how to exclude mass spread over arbitrarily many
+windows in a single energy bin without an angular support condition.
+The condition $F_B\to0$ is possible even after optimizing over
+centers. Take the spatial Fourier transform supported in one
+energy interval $[n,n+1)$ and in a set of directions of total
+length $o(1/\sqrt n)$. Changing the origin multiplies this
+transform by a phase. At each radius Cauchy--Schwarz bounds any
+one angular coefficient squared by the relative angular support
+length times the total squared norm there. Summing over the
+$O_B(\sqrt n)$ indices of any window proves the assertion.
+One may distribute the support among many narrow arcs. This
+example concerns the criterion alone. No solution of the
+unrestricted problem is claimed.
+
+\paragraph{Provenance.}
+ChatGPT generated this working manuscript and conducted internal
+checks under the contributor's direction. No human verification,
+formal verification or external review is claimed.
+\begin{thebibliography}{9}\small
+\bibitem{MW} C. D. Long, Moving windows and intermittent observation of
+the free Schr\"odinger equation, \href{https://hexagonmath.org/2612.07742v1}{Hexagon 2612.07742v1} (2026).
+\bibitem{Lin} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/linear-deletions.pdf}{Schr\"odinger observation after deletions of linear volume growth}, working manuscript (2026).
+\bibitem{Cyl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.pdf}{Observation of planar Schr\"odinger waves from unions of singly periodic sets}, working manuscript (2026).
+\bibitem{Rad} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/radial.pdf}{Observation from radial sets and uniformity in the Bessel order}, working manuscript (2026).
+\bibitem{Naz} F. L. Nazarov, Local estimates for exponential
+polynomials and their applications to inequalities of the uncertainty
+principle type, \href{https://www.mathnet.ru/eng/aa397}{Algebra i
+Analiz 5 (1993), no.~4, 3--66}, English translation, St. Petersburg
+Math. J. 5 (1994), 663--717.
+\bibitem{ST} M. Saucedo and S. Tikhonov, A Logvinenko--Sereda
+theorem for lacunary spectra, \href{https://arxiv.org/abs/2603.21950}{arXiv:2603.21950}.
+\end{thebibliography}
+\end{document}

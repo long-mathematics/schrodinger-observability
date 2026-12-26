@@ -2,6 +2,8 @@
 
 > The numerals VII–X here identify the four papers in Section 10. For the extension beyond linear growth, see the [subquadratic comparison](../papers/subquadratic-deletions.pdf). The [convex spectra theorem](../papers/convex-spectra.pdf) gives uniform constants at fixed spatial period. The [endpoint note](planar-endpoint.pdf) gives a test for the weak form of Problem 1. Both general questions remain open here.
 
+> Three additional results narrow the search. [Cylinder observation](../papers/cylinders.pdf) covers a bounded period in one direction and finite unions with no common period. [Radial observation](../papers/radial.pdf) covers all radial thick sets and finite unions with different centers. For arbitrary masks, the [angular momentum theorem](../papers/angular.pdf) forces any failing sequence to escape every fixed relative width in its energy-dependent angular windows. See the [scope and limitations](../audits/angular.md).
+
 *Research brief, 25 December 2026. Self-contained. Written so that another mathematician or AI can start work from this file alone.*
 
 **The two problems in one line each**
