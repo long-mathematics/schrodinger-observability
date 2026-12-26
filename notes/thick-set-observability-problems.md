@@ -1,5 +1,7 @@
 # Observing Schrödinger waves from thick sets in the plane: two open problems
 
+> **26 December update.** The [frequency-band reduction](bands.md) treats short ray intervals on planar shells and on the moving line. The [cycling arrays](comb.md) defeat both adaptive tests while remaining observable. [Audit and remaining question](../audits/bands.md).
+
 > The numerals VII–X here identify the four papers in Section 10. For the extension beyond linear growth, see the [subquadratic comparison](../papers/subquadratic-deletions.pdf). The [convex spectra theorem](../papers/convex-spectra.pdf) gives uniform constants at fixed spatial period. The [endpoint note](planar-endpoint.pdf) gives a test for the weak form of Problem 1. Both general questions remain open here.
 
 > Three additional results narrow the search. [Cylinder observation](../papers/cylinders.pdf) covers a bounded period in one direction and finite unions with no common period. [Radial observation](../papers/radial.pdf) covers all radial thick sets and finite unions with different centers. For arbitrary masks, the [angular momentum theorem](../papers/angular.pdf) forces any failing sequence to escape every fixed relative width in its energy-dependent angular windows. See the [scope and limitations](../audits/angular.md).

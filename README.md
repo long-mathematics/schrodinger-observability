@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -48,6 +48,16 @@ On the line, even an arbitrarily fast detector sees a uniform fraction of the wa
 For every fixed observation time, the worst observed fraction in this experiment converges to the infimum over all measurable moving detectors with that coverage in every lattice unit cell. Each stage has a positive bound. **Can the limit be zero for every duration at some fixed coverage?**
 
 Repeated refocusing is one way a wave might try to hide. The paper rules it out for periodic Gaussian frequency combs as bandwidth divided by period grows, even when the detector can change at every instant. The [18 numerical trials](checks/moving-line/) test more general superpositions. Their values are estimates for particular waves. The [audit](audits/moving-line.md) explains why these tests leave the limit open.
+
+### Can shorter observation intervals isolate an escaping wave?
+
+If the local packet density can be tracked on $M$ equal time blocks, a wave escaping observation must yield an escaping frequency band of width about $M$. The [band reduction](notes/bands.md) allows any energy share in a single packet. It uses a modified detector that remains uniformly thick.
+
+In the plane a bounded prediction grid gives observation on a spectral sector. For shells of radius $R$ with vanishing squared-energy width, a grid of $O(\sqrt R)$ blocks would turn a counterexample into one on the moving line. We have no proof that this grid always suffices.
+
+Two tests let the interval length change along a single ray. The [first](notes/adaptive.md) can switch between a small packet fraction and a bound on interactions of nearby frequencies. The [second](notes/squared-log.md) improves the logarithmic cost for small packets.
+
+**Can both tests fail on observable waves?** Yes. In the [cycling construction](notes/multiscale.md), the density changes so often that tracking it requires very short intervals. Adding [many tones to each packet](notes/comb.md) defeats both tests for every tight assignment of intervals. The band reduction still proves observation for every choice of phases. The [independent checks and priority comparison](audits/bands.md) explain what remains open.
 
 ### What would a wave escaping the staircase look like?
 
