@@ -1,0 +1,785 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\av}{\mathop{\rm avg}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\color{teal}\small PLANAR SCHR\"ODINGER OBSERVATION}\\[5pt]
+{\Large\bfseries Overlapping rational strips and moving detectors}\\[5pt]
+Christopher D. Long\\[3pt]
+{\small 26 December 2026 \quad $\cdot$ \quad AI-generated working paper}
+\end{center}
+\begin{abstract}
+For measurable detectors of square period $N$ with prescribed
+coverage per unit cell we prove uniform observation at sufficiently
+large times $T$ above physical frequency $c(N/T)^2$. We also prove
+the square-root small-deletion bound there. Lowering the quadratic
+cutoff by \emph{any} factor tending to zero would imply uniform
+long-time observation from arbitrary moving thick detectors on the
+line. Conversely that moving statement suffices down to
+$c(N/T)^{4/3}$. The argument separates short integer shifts inside
+overlapping strips, then chooses frequency groups according to the
+energy in each transverse window. We give an obstruction to a family
+of counterexamples and a conditional construction inside arbitrarily
+many strips. General planar thickness remains unresolved.
+\end{abstract}
+
+\section{Statements}
+Use radians, the free group $e^{it\Delta}$ and the observation
+fraction
+\[
+ \mathcal O_T(f,A)=T^{-1}\int_0^T\norm{\ind_{A_t}e^{it\Delta}f}_2^2\,dt,
+ \qquad \norm f_2=1 .
+\]
+In the plane $A_t=A$ is static, $N\Z^2$-periodic for integer $N\ge1$
+and occupies at least $\eta>0$ of every lattice unit square.
+Write $M=\max(1,N/T)$. For a nonnegative function $F$ on $[1,\infty)$
+let $\mathcal P(F)$ mean that for every $\eta$ there exist $T_0,c>0$
+such that $\mathcal O_T\ge c$ for all $T\ge T_0$, all such $N,A$, and
+all data supported in Fourier space on $|p|\ge F(M)$.
+We may require the same on every twisted square torus, with probability
+measure and frequencies $\beta+(2\pi/N)\Z^2$. Our results hold
+in both formulations.
+
+Let $\mathcal L$ mean that for every $\eta>0$ and $\ell>0$ the same
+type of uniform long-time lower bound holds on $\R$ for all measurable
+space-time sets such that almost every slice $A_t$ occupies a fraction
+at least $\eta$ of every interval of length $\ell$. There is no Fourier
+cutoff. Equivalently for each pair of parameters one common time
+suffices, by subdivision into full blocks.
+
+\begin{thm}\label{main}
+For every $c_0>0$ we have $\mathcal P(c_0 M^2)$.
+With this cutoff, for all sufficiently large $T$, a square-periodic
+deletion set $E$ of period $N$ occupying at most $\kappa$ per unit cell
+satisfies $\mathcal O_T(f,E)\le C(c_0)\sqrt\kappa$.
+\end{thm}
+\begin{thm}\label{equiv}
+For every $F$ with
+\[
+               c_0 M^{4/3}\le F(M)=o(M^2)
+               \quad\text{as } M\to\infty
+\]
+the assertions $\mathcal P(F)$ and $\mathcal L$ are equivalent.
+In fact $\mathcal P(F)$ implies $\mathcal L$ for any nonnegative
+$F=o(M^2)$. If $\mathcal L$ fails, the violating torus examples can
+have their entire spectra in a growing number of simultaneous strips
+$|p\cdot v|=o(M)$ with distinct primitive integer directions
+$|v|=o(M)$.
+\end{thm}
+For example, division of $M^2$ by $\log(2+M)$ is already as hard
+as the moving problem. Our construction chooses the period last.
+No polynomial lower bound on $T$ in terms of $N$ is imposed.
+
+If $\mathcal L$ fails, there is a single thick set in the
+plane for which observation fails at every finite time, by gluing.
+A proof of $\mathcal L$ would still leave the lower frequency
+regime of the unrestricted planar problem.
+
+\section{From a hypothetical failure to a cap}
+An invisible sequence consists of unit finite sums with
+$\int_A|u|^2=o(1)$. Masks and tori may vary. A cap of size $K$
+means a frequency subset of a disk of radius $C K$ with fixed $C$.
+\begin{prop}\label{cap}
+Suppose normalized observation tends to zero as $T\to\infty$ and
+the frequency cutoff is at least $c_0 M^{4/3}$ for large $M$.
+After passage to a subsequence there are $M\to\infty$ and
+$R\ge(c_0/2)M^{4/3}$ and invisible sums in caps of size
+\[
+               K=\max(1,M^2/R)
+\]
+on shells $\big||p|^2-R^2\big|\le o(1)$. Their tori may be new
+rectangles, with uniformly thick lifted masks. With a cutoff
+$c_0M^2$ one has $R\ge(c_0/2)M^2$.
+\end{prop}
+
+\paragraph{Preparation.}
+We use the sampling, propagation and disk selection arguments of
+\cite[Sections 2--3]{P}. Floquet decomposition gives the plane assertion
+from uniform fiber bounds, preserving the support restriction, since
+the free group is diagonal and periodic multiplication acts within
+fibers. Thus a plane failure gives fiber failures. Approximate by
+finite sums. Bounded $M$ is excluded by the linear-time theorem
+\cite[Theorem 1]{P}. Multiplying the evolution by
+$T^{-1/2}\chi(t/T)$ for a smooth unit $L^2$ cutoff in $(0,1)$ and
+Fourier transforming in time gives slices $u_\lambda$. Under the
+probability law $\norm{u_\lambda}_2^2\,d\lambda$, the normalized
+slices have expected observation $o(1)$ and expected squared
+residual at most $\norm{\chi'}_2^2/T^2$ for $-\Delta-\lambda$.
+These are Plancherel and differentiation of the cutoff.
+Choose an invisible slice with bounded scaled moment
+\begin{equation}\label{moment}
+       \sum_p T^2(|p|^2-R^2)^2 |c_p|^2\le C,\qquad R^2=\lambda ,
+\end{equation}
+by Markov's inequality. The support implies the asserted lower
+bound on $R$. Truncate to width $G/T$, $G=\sqrt T$, losing
+$O(1/G)$ in norm. Truncations of vanishing norm are followed
+by normalization.
+
+\paragraph{Affine propagation.}
+Suppose a sequence of sums is bounded in norm and invisible, meaning
+$\int_A |v|^2=o(1)$. For any affine $L(p)=a+w\cdot p$ nonnegative
+on the spectrum, the multiplier $e^{-L}$ preserves invisibility
+uniformly. Here and below masks and tori may vary.
+Indeed the upper half-plane function with factors $e^{izL(p)}$
+is bounded for each finite sum. With $P(t)=1/(\pi(1+t^2))$ and
+$\theta(x)=\int P(t)\ind_A(x+tw)\,dt$, logarithmic submean and
+Jensen give for $Q>1$
+\[
+ Q^{\theta(x)}|e^{-L(D)}v(x)|^2
+ \le\int P(t)Q^{\ind_A(x+tw)}|v(x+tw)|^2\,dt,
+ \qquad D=-i\nabla .
+\]
+On $\theta\ge d$ the integral of the unweighted left-hand square
+is at most $Q^{-d}(\norm v_2^2+Q\int_A|v|^2)$.
+Every unit time interval on each orbit spends at most $2\pi d$
+in $A\cap\{\theta<d\}$, by evaluating $\theta$ at a visit.
+Use the estimate with $Q=1$ there, change variables and sum
+the Poisson tails for a cost of $O(d)\norm v_2^2$. Take the sequence
+limit, then $Q\to\infty$ and $d\downarrow0$. Continuous functions
+of $L$ on a fixed compact range or on $[0,\infty]$ follow by polynomial approximation
+in $e^{-L}$. Products of a bounded number of these operations
+are allowed. This is the propagation argument of \cite{CS}.
+If the translations are longitudinal only, their parameters may
+depend on the transverse spatial coordinate and on auxiliary probability
+variables. Integrate first along the longitudinal circles, which
+these translations preserve. The assertion also holds for
+differences of two rescaled copies of one fixed cutoff.
+
+Apply a smooth finite partition of $p/R$ on a compact annulus into
+sectors of aperture at most $\pi/3$. Shift each coordinate to be
+nonnegative and approximate continuous functions by polynomials in
+the two exponentials. Some sector piece has nonvanishing norm,
+and after normalization still satisfies \eqref{moment}. In what
+follows $R/M\to\infty$, $K=O(\sqrt R)$ and $K\ge1$.
+
+\subsection{Extracting a group with bounded residual}
+If a disk of radius $CK$ has nonvanishing mass we are done.
+Indeed on a shell of width $w_0=o(1)$ the affine quantity
+\[
+              L_z=R^2+w_0+|z|^2-2z\cdot p
+\]
+lies between $|p-z|^2$ and $|p-z|^2+2w_0$. Apply a compact
+cutoff of $L_z/K^2$. Otherwise the maximum mass in every such
+disk tends to zero. The following rule then applies.
+
+For each fixed small $d>0$ suppose we can discard squared mass
+$O(d)$ and partition the rest into groups so that, among points
+of residual $\big||p|^2-R^2\big|\le J/T$, every difference has at
+most $C_{d,J}$ ordered representations \emph{between} groups,
+for every fixed large $J$. Then we may pass to invisible sums
+each supported on one group, retaining \eqref{moment} with a
+uniformly bounded constant.
+
+To prove this, on the whole outer state start with $b_1=1$.
+While $\sum |c_p|^2 b_i^2\ge 1/2$, choose a smallest disk of center
+$z_i$ and radius $r_i$ containing at least $q$ of this residual mass,
+where $0<q<1/16$. Set
+\[
+ g_i=e^{-L_{z_i}/r_i^2},\quad a_i=b_i g_i,\quad
+ b_{i+1}=b_i(1-g_i).
+\]
+For fixed $q$, all radii diverge. Each half-radius disk has
+residual mass less than $q$, so covering concentric annuli and
+summing Gaussian tails bounds the first moment of $g_i$ by $Cq$.
+On the chosen disk $g_i\ge e^{-2}$ eventually. Thus each step
+spends between $e^{-4}q$ and $2Cq$, and
+$\sum_i\norm{a_i(D)u}_2^2\ge h_0>0$ independently of $q$.
+The Gram entries $G_{ij}=\sum |c_p|^2 a_i a_j$ are at most
+$Cq$ since $a_j\le b_i$ for $j\ge i$, and sum to at most one by
+telescoping.
+
+The full filtered list has total observation $o(1)$ for fixed $q$.
+Restrict it to the retained points with residual at most $J/T$.
+The squared direct-sum error is $O(d+J^{-2})$ since $\sum a_i^2\le1$.
+Split these outputs by group. The difference between the summed
+intensities before and after splitting has squared $L^2$ norm at most
+\[
+ C_{d,J}\sum_{ij}G_{ij}^2\le C'_{d,J}q
+\]
+by Parseval and Cauchy--Schwarz at each cross difference. Hence the
+total split observation is at most
+$O(d+J^{-2})+C''_{d,J}\sqrt q+o(1)$.
+The total squared norm stays above $h_0/2$ and the sum of scaled
+moments stays bounded. Take $d$ small and $J$ large before choosing
+$q$, then take a diagonal sequence. Sampling outputs by squared
+norm and using Markov gives the rule.
+
+\subsection{Short shifts in overlapping strips}
+For two ordered pairs with common difference $h$, in one sector
+on a shell of squared half-width $w=o(|h|^2)$, first endpoints
+lie in a box of sides
+\begin{equation}\label{chord}
+          O(w/|h|)\ \text{parallel to }h,\qquad
+          O(w/R)\ \text{perpendicular to }h.
+\end{equation}
+Indeed the midpoints have signed parallel coordinate at most
+$w/|h|$ in modulus and squared lengths differing by at most $2w$.
+Their perpendicular coordinates have the same sign and magnitude
+comparable to $R$ by the sector restriction.
+
+Choose an absolute small $\epsilon>0$. For primitive $v\in\Z^2$
+modulo sign with $|v|\le\epsilon M/K$, use strips of threshold
+$t_v\in[\epsilon M,2\epsilon M]$ on $|p\cdot v|$.
+The enlarged strips of threshold $3\epsilon M$ are disjoint on
+the shell since two directions would have determinant bounded by
+$6\epsilon^2 M^2/(K|p|)<1$. Take uniform random thresholds and
+partition the complement by a randomly shifted square grid of
+side $K$. Delete points within $dK$ of grid or strip boundaries.
+Only one enlarged strip can matter at a point and $dK|v|\le
+d\epsilon M$, so some choice loses squared mass $O(d)$.
+
+A cross difference satisfies $|h|\ge dK$. For $w=J/T$ tile the
+box \eqref{chord} by boxes of sides
+\[
+        c\epsilon d/(T|h|),\qquad c\epsilon d/(TR).
+\]
+Their number is bounded in terms of $d,J$. Two distinct first endpoints
+$p,p'$ in one tile would give a nonzero integer
+$v'=N(p-p')/(2\pi)$ with $|v'|\le\epsilon M/K$.
+Both $p$ and $p-h$ have parallel coordinates $O(|h|)$ and
+perpendicular coordinates $O(R)$. Hence their dot products with
+$v'$ are at most $\epsilon M$ in modulus for small enough $c$.
+Both belong to the strip of the primitive part, contradicting
+crossing. The group rule applies. A grid group gives the required
+cap. It remains to treat one strip.
+
+\subsection{A transverse estimate inside one strip}
+Write $p=(x,y)$ in coordinates with transverse axis $v/|v|$.
+Choose the sign so $x>0$ throughout, possible by the sector
+condition and $|y|\le2\epsilon M/|v|=o(R)$.
+Spatial coordinates are $(a,z)$. Pass to the square cover of side
+$P=N|v|$ with edges $Nv,\pm Nv^\perp$. The induced twists
+are allowed, and probability norms are unchanged. Longitudinal
+frequencies $x_n$ lie in a coset of $(2\pi/P)\Z$.
+
+Work first with the part in width $J/T$, $|y|\ge K$.
+Split each longitudinal line by the sign of $y$. A signed line
+$l$ contributes $e^{ix_n a}f_l(z)$ where the spectrum of $f_l$
+lies within $C_J/H$ of a representative $y_l$ on that line,
+$H=TK$. This follows by subtracting squares. For a center $s$ put
+\[
+ E_l(s)=H^{-1}\int_\R (1+|z-s|/H)^{-4}|f_l(z)|^2\,dz ,
+ \qquad E(s)=\sum_l E_l(s).
+\]
+The average of $E$ over one period is a constant times the squared
+norm of this part. Smooth frequency reproduction after modulation
+and Cauchy--Schwarz give
+\[
+ |f_l(z)|^2\le C_J(1+|z-s|/H)^4 E_l(s).
+\]
+Indeed convolve with a Schwartz kernel at scale $H$ whose multiplier
+is one on the demodulated interval, inserting the weight in the
+integral and using rapid decay.
+
+For any list $\mathcal B$ of distinct ordered signed-line pairs with
+$|y_l-y_m|\ge d\max(|y_l|,|y_m|)$, form the sum $W$ of the products
+$e^{i(x_{n(l)}-x_{n(m)})a}f_l\overline{f_m}$.
+We claim
+\begin{equation}\label{local}
+ \int_0^P\int_{|z-s|\le H/2}|W|^2\,\frac{dz\,da}{HP}
+ \le C_{J,d}\sum_{(l,m)\in\mathcal B}E_l(s)E_m(s).
+\end{equation}
+Majorize by multiplying $W$ by a bandlimited Schwartz function
+of $(z-s)/H$ of modulus at least one on this interval and
+integrating on the full transverse line. Each product costs
+$O_J(E_l E_m)$ by the previous display. It suffices by
+Plancherel to bound the overlap of their Fourier supports.
+
+Fix a possible frequency $h=(h_x,h_y)$. The longitudinal difference
+is exact, and $|y_l-y_m-h_y|\le C_J/H$. Write
+$Y=\max(|y_l|,|y_m|)$, comparable to $|h_y|$ with constants depending
+on $d$. Adjust the second transverse coordinate by $O_J(1/H)$ to
+make the difference exact. The enlarged squared half-width is
+$O_{J,d}(|h_y|/H)$ since $Y\ge K$. This is $o(|h|^2)$.
+By \eqref{chord} possible first transverse coordinates vary by
+$O_{J,d}(1/H)$. Subtracting squared radii, the first longitudinal
+coordinates vary by $O_{J,d}(|h_y|/(RH))$. Thus the number of
+possible first lines is bounded by
+\[
+ 1+C_{J,d}\frac{P |h_y|}{R H}
+ \le 1+C'_{J,d}\frac{M^2}{R K}=O_{J,d}(1).
+\]
+The second longitudinal line is determined and there are at most
+four sign choices. This proves \eqref{local}. The estimate holds
+for lists chosen separately at each $s$.
+
+\subsection{Selecting a transverse band without a logarithmic loss}
+If $|y|\le CK$ carries nonvanishing mass for some fixed $C$,
+a cap suffices since $|R-x|\le(y^2+G/T)/R$. Otherwise discard
+$|y|<2K$ at cost $o(1)$ in norm. Put
+\[
+                 F_0=2R(R-x)+G/T .
+\]
+This nonnegative affine function satisfies
+$F_0=y^2+(R-x)^2+R^2-|p|^2+G/T$ and hence
+$F_0/y^2=1+o(1)$ uniformly for $|y|\ge K$.
+Make bands in $\log_2\sqrt{F_0}$ of unit spacing with uniform random
+offset, omitting a distance $d<1/10$ on both sides of the boundaries.
+Fix an offset losing $O(d)$ squared mass. Also omit residuals above
+$J/T$. These retained bands have disjoint longitudinal lines, and
+distinct bands satisfy the separation in \eqref{local} with $c d$
+in place of $d$. In particular, no further splitting of a signed
+line is needed after defining it on the retained data.
+
+For each $s$, give a band weight $\sum_{l\text{ in band}}E_l(s)$.
+Group consecutive bands as follows. Isolate every band above
+$qE(s)$ as a singleton. Greedily accumulate the others until their
+weight reaches $qE(s)$, ending a group also at a singleton or the
+end. There are $O(1/q)$ groups and each nonsingleton weighs at most
+$2qE(s)$. Empty cases may be grouped trivially. Let $u_i$ denote
+the retained bands and $U_g$ their group sums.
+
+Here it is essential to apply the filters to the \emph{whole}
+state first. For each $s$ choose a smooth longitudinal partition by
+taking differences of monotone cumulative cutoffs of $F_0$, each
+a rescaling of the same function for fixed $d$ with transition
+inside a separating gap. Include constants at the two ends.
+The multipliers are nonnegative and sum to one. On retained lines
+they select exactly the specified groups. Average on
+\[
+     s\in[0,P],\quad z=s+r,\quad |r|\le H/2,\quad a\in[0,P]
+\]
+with product probability measure, evaluating the mask at $(a,z)$.
+The original observed mass is unchanged. Affine propagation
+along $a$ gives total observation $o(1)$ for the filtered list at
+fixed $d,J,q$. At each $(s,r)$, longitudinal Parseval and the
+pointwise sum of squares bound give a squared direct-sum cost
+$O(d+J^{-2})+o(1)$ after integration for replacing the full inputs
+by the retained state. This estimate is independent of $q$.
+
+Now $\sum_g|U_g|^2-\sum_i|u_i|^2$ is a sum as in \eqref{local}
+over pairs from different bands in a common nonsingleton group.
+The sum of products of their weights is at most $2qE(s)^2$.
+Cauchy--Schwarz on the local probability rectangle and averaging
+$s$ therefore give
+\[
+          \sum_i\int_A |u_i|^2
+          \le C(d+J^{-2})+C_{J,d}\sqrt q+o(1).
+\]
+Here the individual bands are independent of $s$, so the left side
+is the original torus integral. Choose parameters in the order
+used in the group rule. The retained mass tends to one and the
+total scaled moment is bounded. Select one normalized invisible
+band retaining \eqref{moment}. Its frequencies satisfy
+\begin{equation}\label{Y}
+       cY\le |y|\le Y,\qquad Y\ge K,\qquad |v|Y\le C M .
+\end{equation}
+
+\subsection{A final rectangular count}
+Put $H_1=TY$. For a uniform center $s\in[0,P]$ copy
+$\rho(z/H_1)u(a,z+s)$ onto a rectangle of sides $P,H_1$, centered
+transversely at zero, with inherited longitudinal twist and zero
+transverse twist. Here $\rho$ is smooth of unit norm supported in
+$(-1/2,1/2)$. Copy the shifted mask on the same rectangle.
+The lifts are uniformly thick. The longitudinal seam is genuine,
+and a square of side 12 in the rotated axes contains a square
+of side five in one transverse copy, hence a whole original unit
+cell. Both sides tend to infinity. Expected squared norm is one
+and expected observation is $o(1)$.
+
+Let $S_n$ be the original transverse frequencies on line $n$.
+At grid point $y'_k=2\pi k/H_1$ the coefficient is
+\[
+ C_{nk}(s)=\sum_{y\in S_n} c_{ny} e^{iys}
+ \widehat\rho(2\pi k-H_1 y),\qquad
+ \widehat\rho(t)=\int\rho(z)e^{-itz}\,dz .
+\]
+Orthogonality in $s$, \eqref{moment} and rapid decay give
+\[
+ \mathbb E\sum_{n,k}|C_{nk}|^2
+ \left(T^2(x_n^2+(y'_k)^2-R^2)^2+
+ H_1^2{\rm dist}(y'_k,S_n)^2\right)\le C.
+\]
+Indeed with $r=2\pi k-H_1y$ the added scaled energy error is at
+most $2|r|+r^2/(TY^2)$. Choose a center by biasing its law by
+the squared norm, then using Markov on normalized quantities.
+Keep scaled energy error and scaled distance at most $G$, losing
+$O(1/G)$ in norm. The new invisible sums satisfy \eqref{moment}.
+
+For fixed $J$ restrict further to scaled energy error at most $J$.
+On any line there are $O_J(1)$ possible grid positions, since
+$|y'_k|\asymp Y$ and subtracting squares gives span
+$O_J(1/(TY))$ on each sign. For a fixed difference $|h|\ge dK$,
+\eqref{chord} gives transverse span $O_{J,d}(1/(TK))$ of possible
+first endpoints. Their longitudinal span is $O_{J,d}(Y/(RTK))$
+by subtracting squared radii. As in \eqref{local}, this gives
+$O_{J,d}(1)$ lines. Apply the group rule with a shifted grid of
+side $K$ after deleting boundary layers $dK$ as before.
+This gives a cap and completes Proposition~\ref{cap}.
+\hfill$\square$
+
+For $R\ge(c_0/2)M^2$ these caps have bounded radius, impossible
+by the Logvinenko--Sereda inequality \cite[Theorem 3]{Kov}.
+For a twisted sum, modulate off the disk center, multiply its
+lift by a translated bandlimited Schwartz bump, apply sampling
+on the plane and integrate the center over a period. The common
+bump factor cancels by tiling. This proves the lower part of
+Theorem~\ref{main}.
+
+\section{Small deletions}
+For the upper estimate, use a bandlimited Schwartz majorant in
+time of modulus at least one on $[0,1]$, dilated by $T$.
+Temporal Plancherel reduces to squared half-width $J/T$ for
+fixed $J$. The bounded $M$ case follows from \cite[Theorem 1]{P}.
+For large $M$ one has $R\ge (c_0/2)M^2$, hence $1\le K\le C(c_0)$.
+All arguments below hold for sufficiently large $M,T$, with
+constants allowed to depend on $c_0$.
+
+Work in one sector as before. If an intensity or signed sum of
+products has bounded $L^1$ norm, its part cut off smoothly to
+frequencies $|h|\le 2K$ costs $O(\kappa)$ in absolute integral on
+$E$, by convolution with the absolute Schwartz kernel and summation
+of cell suprema. Use a cutoff equal to one up to $K$. Whenever
+each larger difference occurs boundedly often among the remaining
+ordered pairs, the high part costs $O(\sqrt\kappa)$ by Parseval
+and Cauchy--Schwarz for unit inputs.
+
+For a unit sector sum $u$ form the disjoint strips of Section 2.2
+at threshold $\epsilon M$ without boundary deletions. Subtract
+all strip intensities from $|u|^2$. The resulting signed function
+has $L^1$ norm at most two. Each difference longer than $K$
+among the pairs left has bounded multiplicity by the tile argument
+with $d=1$, since two in the same tile would both be internal to
+strips. It suffices to bound the restriction on each strip uniformly.
+
+On the cover discard $|y|<K$ by the squared triangle inequality
+and the bounded-disk estimate above with a larger cutoff.
+Split the rest into sharp dyadic bands in $|y|$ starting at $K$.
+Here subdivide each signed line by its dyadic band first.
+Its transverse span is $O_J(1/(TK))$, so at most two pieces
+occur. Use their separate weights in \eqref{local}. Their total
+integrated weight is unchanged by orthogonality and the overlap
+count increases by at most a factor four.
+The products between bands at least two indices apart satisfy
+\eqref{local} with fixed separation. For a unit strip sum their
+combined absolute integral on $E$ is $O(\sqrt\kappa)$: each
+$P$ by $TK$ averaging window has deletion fraction $O(\kappa)$
+by covering it with original unit cells, and the right side of
+\eqref{local} is at most $C E(s)^2$. Average after taking the
+square root. For the diagonal and adjacent bands it suffices by
+$2|ab|\le |a|^2+|b|^2$ to bound the sum of individual restricted
+squared norms.
+
+On a band \eqref{Y} use the same $P$ by $H_1$ rectangle, copying
+the shifted deletion without tapering the sum. The copied lift
+has deletion area $O(\kappa)$ per unit square since each square
+meets at most two transverse copies. Round each $y$ to its nearest
+grid point $y^\circ$ of step $2\pi/H_1$ and put
+$\theta_y=H_1(y-y^\circ)$. The rounded spectrum has squared
+half-width $(J+C)/T$ and the last count of Section 2.5 applies
+for $|h|\ge K$. On $|z|\le H_1/2$ write
+\[
+ u_{\rm band}(a,z+s)=\sum_{j\ge0}\frac{(iz/H_1)^j}{j!}
+ \sum_{n,y}c_{ny} e^{iys}\theta_y^j e^{i(x_n a+y^\circ z)}.
+\]
+The inner sum has restricted norm at most $C\kappa^{1/4}$ times
+its full norm by the low and high estimates. Its expected squared
+norm is at most $\pi^{2j}\norm{u_{\rm band}}_2^2$ by orthogonality
+in $s$, even when grid points merge. The triangle inequality in
+the joint probability space costs only $\exp(\pi/2)$. Square and
+sum the band and strip bounds by orthogonality, then combine the
+six sectors. This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{Two transfers between the plane and the line}
+\subsection{From a cap to a moving detector}
+Suppose $\mathcal P(F)$ fails for $F(M)\ge c_0M^{4/3}$ at large $M$.
+By Proposition~\ref{cap}, $K=O(\sqrt R)$. For each fixed $m$
+cover the cap by $O(m^2)$ disks of radius $\sqrt R/m$.
+One has mass at least $c/m^2$. Apply the affine disk cutoff of
+Section 2.1 and normalize. Taking $m\to\infty$ diagonally gives
+invisible sums in caps of size $o(\sqrt R)$. Rotate toward a
+retained frequency so that $x>0$ and $|y|\le Y=o(\sqrt R)$.
+
+Transfer these sums to unit plane functions by multiplying by
+$L^{-1}g(\cdot/L)$ for unit Schwartz $g$ with compact Fourier
+support, then normalizing. Periodic averaging of the squared
+moduli, also against the mask, preserves invisibility if $L$ is
+taken sufficiently large for each sum. The squared half-width
+remains $o(1)$ by taking $L\gg R$ with $R/L\to0$.
+After demodulating by $e^{iRa}$, the resulting $f(a,z)$ satisfies
+\[
+ \norm{\partial_a f}_2=o(1),\qquad
+ \norm{(2R D_a+D_z^2)f}_2=o(1)
+\]
+since $|x-R|\le(Y^2+o(1))/R=o(1)$ and the omitted term
+$(x-R)^2$ is also $o(1)$.
+
+Choose a fixed side $b$ with coverage at least $\eta'>0$ in
+every square of that side in these coordinates. Average the
+indicator along $a$ on $[a,a+b]$. Observation against this weight
+is still $o(1)$ by the derivative bound and translation. Threshold
+the weight at $\eta'/2$ to get a mask $B(a,z)$ with observation
+$o(1)$ and fraction at least $\eta'/2$ in every $z$-interval of
+length $b$ at each $a$ (up to null slices).
+
+Set $g_1(t,z)=\sqrt{2R} f(2Rt,z)$. Its space-time norm is one,
+its observation against $B(2Rt,z)$ vanishes in the limit and
+$\varepsilon=\norm{(i\partial_t+\partial_z^2)g_1}_2=o(1)$.
+Duhamel and Cauchy--Schwarz give
+\[
+ \frac1S\int_\R\int_0^S
+ \norm{e^{ir\partial_z^2}g_1(s)-g_1(s+r)}_2^2\,dr\,ds
+ \le S^2\varepsilon^2/3 .
+\]
+Choose $S\to\infty$ slowly. Integrate the observed fractions of
+these exact evolutions with the corresponding shifted masks,
+weighting the normalized trials by $\norm{g_1(s)}_2^2\,ds$.
+Their average tends to zero. This contradicts $\mathcal L$.
+
+\subsection{Winding a moving failure through many strips}
+Conversely suppose $\mathcal L$ fails. By a fixed parabolic
+rescaling we can assume coverage at least $\eta$ on every interval
+of length $1/2$. Take times $L\to\infty$, unit Schwartz initial data
+(by approximation), solutions $u(t,z)$ on the line and masks
+$B(t,z)$ with vanishing observed fractions. Write
+$B_0=1+\norm{\partial_z u(0)}_2$. Take smooth cutoffs $\chi$
+of unit norm supported in $(0,1)$ and $0\le\varphi\le1$ supported
+in $(-2,2)$, one on $[-1,1]$. Put
+\[
+ g(t,z)=\chi(t/L)\varphi(z/Z)u(t,z),\qquad
+ V(a,z)=(2RL)^{-1/2}e^{iRa}g(a/(2R),z).
+\]
+Choose $Z$ large enough for the cutoff to lose $o(1)$ relative
+norm and for $B_0/Z+Z^{-2}\le 1/L$. Next choose
+$H_0\ge 10(Z+1)+L^3 B_0$. Finally take an arbitrarily large
+integer $Q$ and put
+\[
+ S=\sqrt{Q^2+1},\quad N=\lceil H_0 S\rceil,\quad
+ P=NS,\quad H=N/S,\quad R=P/(10L),\quad T=\sqrt L .
+\]
+Use longitudinal direction $(Q,1)/S$ and transverse direction
+$(-1,Q)/S$. The centered rectangle $P$ by $H$ is a fundamental
+domain for the square torus of period $N$ with a longitudinal
+shift across its transverse seam. Indeed $N(Q,1)$ is primitive
+in the period lattice, and $N(-1,0)$ completes a basis with
+transverse component $H$. The support lies strictly inside, with
+$0<a<P/5$ and $|z|\le2Z$.
+
+On $0<a<P/5$, $|z|\le2Z$ take the detector $B(a/(2R),z)$,
+filling the rest of the rectangle. Each unit square meeting a
+nontrivial part lies in one copy for large parameters by the
+margins. It contains a rotated square of side $1/2$, so Fubini
+gives fraction at least $\eta/4$. With ordinary area measure
+$\norm V_2=1+o(1)$ and its observed mass is $o(1)$. On applying
+$\Delta+R^2$ the demodulated expression inside the prefactor is
+\[
+          (i\partial_t+\partial_z^2)g+(4R^2)^{-1}\partial_t^2g .
+\]
+The scaled norm of the first term is $O(1/L)$ by the cutoff
+bounds and that of the second can be made at most $1/L$ by
+increasing $Q$ for this fixed trial. Also
+$\norm{D_z V}_2\le C B_0$ and $\norm{(D_a-R)V}_2=o(1)$
+by the same choice. Project to
+\[
+       \big||p|^2-R^2\big|\le L^{-3/4},\qquad x>0,\qquad
+       |y|\le L B_0 .
+\]
+This loses $O(L^{-1/4})$ in norm. Normalize in the torus convention.
+Over $[0,T]$ the evolution differs from a scalar phase multiple
+by at most $T L^{-3/4}=o(1)$, proving vanishing observation.
+
+Here $M=N/\sqrt L$ and $R/M^2=1/(10H)$.
+For any prescribed $F=o(M^2)$ choose $Q$ so large at each stage
+that $F(M)<R/2$ and $\log H=o(\log M)$. The frequency margin
+also permits broad-envelope transfer to the plane: for each of
+the finitely many modes the evolved envelope differs from the
+stationary one by $O_g(T/L_1^2+T|p|/L_1)$ in norm at scale $L_1$.
+Choose $L_1$ last and average periodically as before.
+
+For $0\le j\le L^{1/4}$ take $v_j=(-1,Q+j)$. These are primitive,
+adjacent determinants have modulus one, and uniformly
+\[
+ \frac{|p\cdot v_j|}{M}
+ \le C\left(\frac{L^{3/2} B_0}{H}+\frac{j}{\sqrt L}
+                 +\frac{jL^{3/2}B_0}{N}\right)=o(1),
+ \qquad \frac{|v_j|}{M}=o(1).
+\]
+This proves Theorem~\ref{equiv}. The strips are distinct but
+their angles shrink. For the single-set consequence, take trials
+with total observation tending to zero on intervals of integer
+lengths tending to infinity, by selecting full subintervals and
+translating initial time. Capture each trial up to vanishing
+integrated tail in a finite lattice box, translate the boxes
+to disjoint locations by integer vectors and fill their complement.
+Coverage on lattice cells persists and gives thickness on all
+squares of side two. This is the gluing principle of \cite{Sl}.
+
+\section{Counterexample tests}
+\subsection{A family that cannot hide}
+The following exclusion allows arbitrary correlations between
+carrier and shift indices.
+\begin{prop}\label{cart}
+Suppose all frequencies belong to $A+B$ where the full finite
+sumset lies in one sector of aperture $\pi/3$ on a shell of
+squared half-width $w\to0$ and radius $R\to\infty$. Assume the
+carriers $A$ have pairwise separation at least one and diameter
+$D\ge1$. On twisted tori with uniformly thick lifts, no invisible
+unit sequence exists, even with arbitrary coefficients and missing
+terms from this sumset.
+\end{prop}
+\begin{proof}
+Translate the factors oppositely so $0\in B$. Use the midpoint
+of a diameter pair as longitudinal direction. Then all carrier
+transverse coordinates are $O(D)$. Applying \eqref{chord} to
+that pair and its translate by any $b\in B$ gives $|b|\le Cw/D$.
+Subtracting squared lengths at the two endpoints gives
+$|p\cdot b|\le w+|b|^2/2$ there, hence $|b_x|\le Cw/R$
+by averaging.
+
+Copy the sum to a rectangle of sides $R/w,D/w$ using two smooth
+tapers as in Section 2.5, translating the center uniformly over
+the original torus. We may take $w>0$. Both new periods tend
+to infinity. A square of side 24 times the original thickness
+length contains, within one copy, an intact square of that
+original length in its original orientation. Norm and observation
+average as before, by translation invariance, with no rational
+alignment required. In the coefficient formula use the product
+of the two taper transforms. Averaging over the center kills all
+distinct input frequencies. Thus the normalized second moment of
+distance to the nearest input in coordinates scaled by
+$(R/w,D/w)$ is bounded at a center of vanishing normalized
+observation, by rapid decay and norm bias.
+
+Keep scaled distances up to $w^{-1/4}$ at vanishing norm cost.
+The new squared half-width is $O(w^{3/4}+w^{3/2})$ by the component
+bounds. The sector enlarges by $o(1)$, harmless in \eqref{chord}.
+For fixed $J$ keeping only distances up to $J$ loses at most
+$C/J$ in norm and leaves $O_J(1)$ points per carrier within
+squared half-width $O_J(w)$. For each difference of length at
+least one, \eqref{chord} confines first endpoints to diameter
+$O_J(w)$, hence to one carrier cluster. Thus each such difference
+has bounded multiplicity. Apply the group rule of Section 2.1
+with $K=1$, randomly shifted unit boxes, and boundary deletion
+$d$. For differences between $d$ and one the same count holds
+with constants depending on $d$. In that rule use scaled distance
+in place of the scaled residual, since only its tail and second
+moment enter. The resulting bounded cap contradicts sampling.
+\end{proof}
+
+\paragraph{Explicit double overlap.}
+For this example use cycles, so multiply squared errors by
+$4\pi^2$ to return to radians. Take integers $s\ge8$, $Q\ge4s$,
+$T\ge1$, $N=Qs^2T$, $M=Qs^2$. Set
+\[
+ p_0=(Q^2s,-Qs),\quad R=|p_0|,\quad
+ x_j=Q^2s+2j/Q,\quad
+ y_j=\operatorname{round}_{1/N}(-\sqrt{R^2-x_j^2})
+ \quad (0\le j\le\lfloor s/4\rfloor).
+\]
+Use carriers $p_j=(x_j,y_j)$ and shifts
+\[
+ B=\{(kv+lu)/N:0\le k,l\le\lfloor\sqrt s\rfloor,\ k,l\in\Z\},
+ \qquad v=(1,Q),\quad u=(1,Q+1).
+\]
+The unrounded transverse derivative in $j$ is between two and
+three, directly by differentiation, so the carriers are separated.
+Their squared errors are at most $2/(sT)$, and both carrier
+dot products with $v,u$ have magnitude at most $Qs$.
+Consequently $|b|\le3/(s^{3/2}T)$, $|p_j\cdot b|\le2/(\sqrt s T)$
+and all squared errors are at most $6/(\sqrt s T)$.
+Both strip dot products are at most $2Qs$. Each carrier difference
+has at least $(\lfloor\sqrt s\rfloor+1)^2$ representations.
+For $Q=s^s$, $T=Q^2$, we have $R=M^{2-o(1)}$ with
+$R/M^2\sim s^{-3}$. This gives growing multiplicities just below
+the quadratic scale. Proposition~\ref{cart} excludes the entire
+family. The hypothesis on the \emph{full} sumset is crucial.
+
+\subsection{Moving trials}
+We also optimized moving masks directly on periodic lines.
+For period $n$ use modes $2\pi m/n$, $|m|\le bn$,
+$8b$ pixels per unit and $32b^2 T$ time intervals. For each
+time slice and cell select the prescribed fraction of least
+intense pixels. Take a step by subtracting the midpoint
+observation matrix applied to the vector, then restore equal
+mass in every residue class modulo $n/2$. This prevents collapse
+onto a single period-two pattern. Use three starts and thirty
+steps. The table reports the balanced trial with best midpoint
+score, evaluated by integrating over all pixels and time intervals
+using sinc factors and checked by separate Gaussian quadrature.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$b$&$T$&Half covered&Quarter covered\\\midrule
+12&2&2&.193493&.056152\\
+24&3&4&.188516&.052286\\
+48&4&8&.184330&.050059\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are local trials with simultaneous changes in bandwidth,
+period and time. They give no limiting estimate. A periodic trial
+transfers to the line by broad-envelope localization, and exact
+coverage per lattice cell implies fixed thickness on intervals
+of length two.
+
+\subsection{A static consequence}
+Fix $c_0,\eta>0$. There are $w_*,c>0$ such that for every
+$0<w\le w_*$ and
+\[
+              R\ge c_0\max(1,Nw)^2
+\]
+every normalized twisted sum on $\big||p|^2-R^2\big|\le w$ has
+$\int_A|u|^2\ge c$ under the original cell condition.
+Indeed a failure gives $w\to0$ and invisible sums. Take $T=1/w$
+in the proof of Proposition~\ref{cap}, starting at \eqref{moment}.
+Bounded radii are covered by sampling. If $Nw$ is bounded and
+$R\to\infty$, pass to a sector as before. For $|h|\ge d$ the
+box \eqref{chord} has diameter $O_d(w)$, so lattice separation
+gives bounded multiplicity. The group rule on a shifted unit
+grid yields the same contradiction. For $Nw\to\infty$ the full
+strip argument gives a bounded cap directly.
+
+This statement isolates the dependence on the size of a square
+torus for narrow spectral windows. Compare the spectral-window
+question of Egidi and Veseli\'c \cite[Question 1.7]{EV}. Their
+question includes potentials and arbitrary widths and uses
+equidistributed balls. Our consequence concerns a free operator,
+measurable cell coverage, and the displayed coupling of radius,
+width and period.
+
+\clearpage\section{Scope and prior work}
+The distinction between fixed and varying detectors matters.
+On the line, Huang, Wang and Wang \cite{HWW} characterize static
+observation at some time by thickness. In $\mathcal L$ the
+detector can change measurably at every time.
+Anantharaman and Maci\`a \cite{AM} analyze resonant propagation
+on tori. Burq and Zworski \cite{BZ} treat rough fixed controls
+on two-tori. Le Balc'h and Martin \cite{LM} obtain periodic
+planar control including bounded periodic potentials. Burq and
+Zhu \cite{BuZ} treat space-time observation on tori, including
+the one-dimensional case. A fixed measurable set on a fixed torus
+does not supply the uniform constants required for $\mathcal L$.
+For related Euclidean propagation see Green and Kleinhenz \cite{GK}.
+The lifting idea already appears in \cite{Sl}. Our additional
+requirements are control of the period, projection above a prescribed
+cutoff and simultaneous strip membership. The affine and disk
+arguments are adapted from \cite{CS,P}. Relative to \cite{P},
+the endpoint proof uses short shifts and the local estimate
+\eqref{local} to avoid a power loss and an assumption $T\ge N^\alpha$.
+No priority claim or independent human verification is intended.
+
+\begin{thebibliography}{BuZ}\small
+\bibitem{EV} M. Egidi and I. Veseli\'c, \href{https://doi.org/10.1007/s00023-020-00957-7}{Scale-free unique continuation estimates and Logvinenko--Sereda theorems on the torus}, Ann. Henri Poincar\'e 21 (2020). \href{https://arxiv.org/abs/1609.07020}{arXiv:1609.07020}.
+\bibitem{HWW} S. Huang, G. Wang and M. Wang, \href{https://doi.org/10.1007/s00220-022-04454-2}{Observable sets, potentials and Schr\"odinger equations}, Commun. Math. Phys. 395 (2022).
+\bibitem{P} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/periods.pdf}{How far must a periodic counterexample go?}, working paper.
+\bibitem{BuZ} N. Burq and H. Zhu, \href{https://arxiv.org/abs/2509.23965}{Observability of Schr\"odinger propagators on tori in rough settings}, arXiv:2509.23965.
+\bibitem{GK} W. Green and P. Kleinhenz, \href{https://arxiv.org/abs/2604.11695}{Observability of Schr\"odinger equations in Euclidean space}, arXiv:2604.11695.
+\bibitem{AM} N. Anantharaman and F. Maci\`a, \href{https://doi.org/10.4171/JEMS/460}{Semiclassical measures for the Schr\"odinger equation on the torus}, J. Eur. Math. Soc. 16 (2014), 1253--1288.
+\bibitem{BZ} N. Burq and M. Zworski, \href{https://doi.org/10.5802/ahl.19}{Rough controls for Schr\"odinger operators on 2-tori}, Ann. H. Lebesgue 2 (2019).
+\bibitem{CS} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/convex-spectra.pdf}{Uniform observation of Fourier sums in convex position}, working paper.
+\bibitem{Sl} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/slices.pdf}{Observing free Schr\"odinger waves through hyperplane slices}, working paper.
+\bibitem{Kov} O. Kovrijkine, \href{https://arxiv.org/abs/math/0012186}{Some results related to the Logvinenko--Sereda theorem}, Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\bibitem{LM} K. Le Balc'h and J. Martin, \href{https://arxiv.org/abs/2304.08050}{Observability estimates for the Schr\"odinger equation in the plane with periodic bounded potentials from measurable sets}, arXiv:2304.08050.
+\end{thebibliography}
+\end{document}

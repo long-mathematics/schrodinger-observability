@@ -1,0 +1,19 @@
+s 8 Q bits 6 carriers 3 copies 9
+s 8 Q bits 25 carriers 3 copies 9
+s 9 Q bits 6 carriers 3 copies 16
+s 9 Q bits 29 carriers 3 copies 16
+s 16 Q bits 7 carriers 5 copies 25
+s 16 Q bits 65 carriers 5 copies 25
+s 25 Q bits 7 carriers 7 copies 36
+s 25 Q bits 117 carriers 7 copies 36
+s 32 Q bits 8 carriers 9 copies 36
+s 32 Q bits 161 carriers 9 copies 36
+s 49 Q bits 8 carriers 13 copies 64
+s 49 Q bits 276 carriers 13 copies 64
+s 64 Q bits 9 carriers 17 copies 81
+s 64 Q bits 385 carriers 17 copies 81
+s 100 Q bits 9 carriers 26 copies 121
+s 100 Q bits 665 carriers 26 copies 121
+s 144 Q bits 10 carriers 37 copies 169
+s 144 Q bits 1033 carriers 37 copies 169
+Winding identities passed

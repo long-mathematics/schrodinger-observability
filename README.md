@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -25,12 +25,16 @@ The same bound has to work for arbitrarily high frequencies. **The general plana
 
 ### Can a wave hide as the period grows?
 
-Suppose $N$ is an integer and a detector covers at least a fraction $\eta$ of every lattice unit square. Its pattern can change completely as $N$ increases. The [growing-period argument](papers/periods.pdf) treats two regimes for patterns repeated on an $N$ by $N$ square.
+Suppose $N$ is an integer and a detector covers at least a fraction $\eta$ of every lattice unit square. Its pattern can change completely as $N$ increases. For a square pattern repeated every $N$ units along both axes, two results give a positive lower bound on the average signal.
 
-* At $T\ge \tau N$ every wave gives a positive average signal, with a lower bound depending only on $\tau$ and $\eta$ for unit data.
-* At $N^\alpha\le T\le N$ the same conclusion holds for waves supported above frequency $(N/T)^{2+\delta}$, for any fixed $0<\alpha<1$ and $\delta>0$. The bound may depend on these exponents.
+* At $T\ge \tau N$, the [growing-period theorem](papers/periods.pdf) covers every wave. Its bound depends only on $\tau$ and $\eta$ for unit data.
+* For all sufficiently large $T$, the [overlapping-strip theorem](papers/strips.pdf) covers waves supported above frequency $c_0 M^2$, where $M=\max(1,N/T)$ and $c_0>0$ is fixed. The starting time and bound can depend on $c_0$ and $\eta$. At $T=\sqrt N$ the cutoff is proportional to $N$.
 
-In both regimes a deletion occupying at most a fraction $\kappa$ of each cell captures at most $C\sqrt{\kappa}$ of the average signal. At $T=\sqrt N$ the lower frequencies below $N^{1+\epsilon}$ still need to be understood.
+In both regimes, a deletion occupying at most a fraction $\kappa$ of each cell captures at most $C\sqrt{\kappa}$ of the average signal.
+
+**What would it take to lower the quadratic cutoff?** Imagine a detector on the line that may move or change shape at every instant, while covering a fixed fraction of every interval of a given length. Must it capture a uniform fraction of every wave over sufficiently long times?
+
+The paper shows that even dividing the planar cutoff by $\log(2+M)$ would answer this moving question affirmatively. Conversely, a positive answer on the line would lower the planar cutoff to $c_0 M^{4/3}$. A negative answer would give a counterexample to the full planar thickness conjecture. The [moving-detector experiments](checks/strips/) and the [proof audit](audits/strips.md) explain what remains open.
 
 An explicit twelve-wave example shows how small the signal can be. Even with half of every unit square covered, the observed fraction can fall below **3.33%** for any prescribed duration. The [counterexample search](checks/periods/) also explores waves on several nearby energy circles. None of the trials shows that the fraction can approach zero at fixed coverage.
 
@@ -84,6 +88,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Why does the quadratic cutoff matter? | [Overlapping rational strips and moving detectors](papers/strips.pdf) | [TeX](papers/strips.tex) · [Audit](audits/strips.md) |
 | Can a wave hide as the period grows? | [How far must a periodic counterexample go?](papers/periods.pdf) | [TeX](papers/periods.tex) · [Audit](audits/periods.md) |
 | What if rough rays cross at many scales? | [Planar observation at the scale of ray intersections](papers/intersections.pdf) | [TeX](papers/intersections.tex) · [Audit](audits/intersections.md) |
 | What if the angular momentum is spread out? | [Diffuse angular momentum and observation of planar Schrödinger waves](papers/diffuse.pdf) | [TeX](papers/diffuse.tex) · [Audit](audits/diffuse.md) |

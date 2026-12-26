@@ -1,0 +1,43 @@
+# Overlapping rational strips and moving detectors
+
+[Working paper](../papers/strips.pdf) · [Source](../papers/strips.tex) · [Finite checks](../checks/strips/)
+
+Internal adversarial audit, 26 December 2026. Separate AI reviewers examined the positive argument, counterexample construction and final manuscript. The review found a boundary issue in the deletion proof, repaired below. These checks do not amount to formal verification, human review or certification of priority.
+
+## Conclusions and limits
+
+Let $M=\max(1,N/T)$ for a square period $N$. All asymptotic lower bounds are for sufficiently large time with fixed thickness parameters and constants uniform over the masks and twists. The numerical value of the starting time is unspecified.
+
+* A constant multiple of $M^2$ suffices for the observation lower bound and square-root deletion estimate. The exponent loss and time-growth hypothesis of [the previous note](../papers/periods.pdf) are removed in this large-time regime.
+* A lower bound for **any** cutoff $F(M)=o(M^2)$ implies uniform long-time observation for moving thick detectors on the line. The reverse holds above every fixed positive multiple of $M^{4/3}$. This is a conditional equivalence in the stated range. It proves neither moving observability nor the optimality of the quadratic cutoff.
+* The winding example uses arbitrarily large periods chosen after the moving trial. It gives no fixed relation such as $T=\sqrt N$. A failure on the moving line would also disprove the general planar conjecture. The argument cannot send a general planar failure back to the line.
+* A counterexample cannot use a separated array of carriers with a common set of shifts whose **full sumset** remains in one thin sector, even if the coefficient matrix is unrestricted. A subset whose missing sums lie outside the shell is a different problem.
+
+## Adversarial tests of the proof
+
+1. **Uniformity and frequency support.** First select the temporal slice by its norm, then truncate. Multiplication by a periodic detector never supplies a claim that an arbitrary frequency projection of an invisible state is invisible. The temporal cutoff stays inside the observed interval. The upper proof alone uses a global time majorant.
+2. **False disjointness.** Strips of width $JM$ can overlap at the endpoint. The proof only separates directions of length at most $\epsilon M/K$ and thresholds below $3\epsilon M$, where $K=\max(1,M^2/R)$. Their determinant would have magnitude below one. All other shifts are handled by tiling the chord box. For a long cross difference two realizations in the same tile would force both endpoints into one of the separated strips. The tile count is permitted to depend on the fixed inner width $J$ and boundary fraction $d$.
+3. **Too many filtered outputs.** Disk selection telescopes. The pointwise sum of the squared filter multipliers is at most one. The summed error of discarding boundaries and large residuals is consequently independent of the number of groups. Choose $d$ small and $J$ large before taking the selection threshold $q$ small. The normalized residual moment is preserved by norm-weighted selection.
+4. **Variable groups.** The transverse center is an auxiliary variable, held fixed while integrating over the full longitudinal circle and one transverse interval. The adaptive filters involve only the longitudinal frequency. The associated translations preserve the auxiliary variables and probability measure. The full-state filters precede all deletions. Reversing this order could amplify the error.
+5. **Possible logarithmic loss.** In a window of length $TK$ the transverse uncertainty for separated signed lines is $O_J(1/(TK))$. Correcting a difference to its exact transverse value enlarges the squared width by order $Y/(TK)$, where $Y$ is comparable to the transverse gap. The chord estimate confines longitudinal coordinates to order $Y/(RTK)$. Counting with spacing $2\pi/(N|v|)$ costs at most a constant times $1+M^2/(RK)$. This count works simultaneously across the retained bands. A separate triangle inequality over all dyadic scales would not suffice.
+6. **Changing the torus.** The first rotation uses a genuine finite cover. The second rectangle is an artificial period with a compactly supported taper. Shift averaging kills coincident grid terms from different input frequencies. The term $r^2/(TY^2)$ in the scaled residual cannot be omitted. Rapid decay controls it. Probability weighting by the copied squared norm prevents normalization of a nearly empty window. Seams still leave a full original thickness square in every sufficiently enlarged square.
+7. **Deletion repair.** A sharp dyadic cut in transverse frequency may split a signed line. Section 3 now subdivides before applying the local estimate. Since its span is $O_J(1/(TK))$, it meets at most two bands, giving at most four choices per pair. The total integrated energy is unchanged. The Taylor series handles rounding without an additive remainder, important for arbitrarily small deletion fractions.
+8. **Borderline $4/3$.** The cap can have width comparable to $\sqrt R$. At that width, a direct quadratic approximation leaves a nonvanishing error. Cover by disks narrower by a fixed factor $m$, select by an affine cutoff, then diagonalize $m$ slowly. The longitudinal derivative and quartic remainder both vanish. Averaging the detector longitudinally before thresholding is essential because thickness alone says nothing about each slice.
+9. **Winding.** The two period generators in Section 4.2 form a unimodular basis after dividing by $N$. The transverse seam includes a shift. The data and nontrivial mask lie away from it. Choose the transverse support, then the width, then the winding integer. With $R/M^2=1/(10H)$ and $H$ approaching a finite value for each fixed trial, the frequency cutoff can be exceeded even for arbitrarily slowly vanishing $F(M)/M^2$. The spectral projection costs $O(L^{-1/4})$ and dephasing costs the same. Integers with nearby strip directions have vanishing angular separation, so no claim of uniformly transverse directions is justified.
+10. **Static consequence.** Failure of uniformity for all sufficiently small widths would produce widths tending to zero. When $Nw$ stays bounded, the chord box and lattice spacing give bounded multiplicity above each fixed gap. Otherwise the cap reduction starts with the given static state. This covers the narrow-window consequence on square tori, with no assertion for all widths or potentials.
+
+## Prior work
+
+The search included web-indexed arXiv, Hexagon and journal sources, and earlier manuscripts in this repository. It covered rough time-dependent control, uniformity over masks and tori, scale-free spectral sampling, annular projectors, resonant directions, and Euclidean thickness.
+
+| Reference | What must be distinguished |
+| --- | --- |
+| [Huang, Wang and Wang](https://doi.org/10.1007/s00220-022-04454-2) | Static thick sets for the free equation on the line. Our unresolved assertion allows the detector to vary at each time. |
+| [Egidi and Veselić](https://doi.org/10.1007/s00023-020-00957-7), [Question 1.7](https://arxiv.org/abs/1609.07020) | Uniformity in the spectral center and the dependence on torus size. Section 5.3 treats a particular small-width regime under a cell condition. |
+| [Anantharaman and Macià](https://doi.org/10.4171/JEMS/460) and [Burq and Zworski](https://doi.org/10.5802/ahl.19) | Resonance methods and rough controls on tori have substantial prior literature. |
+| [Le Balc'h and Martin](https://arxiv.org/abs/2304.08050) | Fixed planar periodic observation including bounded periodic potentials. Our constants must work as both period and mask vary. |
+| [Burq and Zhu](https://arxiv.org/abs/2509.23965) | Space-time observation on tori, including positive measure in dimension one. A result for a given set on a fixed torus does not imply the required uniform line assertion. |
+| [Green and Kleinhenz](https://arxiv.org/abs/2604.11695) | Euclidean sufficient conditions and semiclassical propagation. |
+| [Slices](../papers/slices.pdf), [convex spectra](../papers/convex-spectra.pdf), [growing periods](../papers/periods.pdf) | Earlier lifting, gluing, affine selection, rational strips and changes of period. The winding construction adds an imposed period-to-frequency relation and a simultaneous strip constraint. |
+
+No exact match was located for the endpoint and the two-way reduction under these quantifiers. The search cannot rule out unpublished or differently formulated results. The strongest priorities for outside review are Sections 2.3–2.5 and 4.
