@@ -10,17 +10,29 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
 | Geometry | Result |
 | --- | --- |
+| Growing square periods | When a pattern repeats every $N$ units along both axes, a time proportional to $N$ suffices uniformly. At shorter times the proof covers high frequencies. |
 | Rings and shells | In every dimension from two upward, thickness characterizes observation from measurable radial sets at every positive time. The initial wave can have arbitrary angular dependence. |
 | A pattern repeating in one direction | A single period suffices in the plane. The bound uses an upper limit on its length. There is no condition of repetition in the other direction. |
 | Overlapping detectors | A finite union of radial or singly periodic components in the plane can be thick even if each component has arbitrarily large gaps. The components may have different centers, directions and periods. |
 | Arbitrary thick planar detector | We can observe a wave with a positive fraction of its energy in a single angular window per energy interval, or with enough energy spread across angular momentum within narrow directions. The remaining modes may interfere arbitrarily. |
 | Moving detector on the circle | A lower bound depends only on the observed space-time area fraction over one period. Some time slices can be empty. The convex-spectrum proof is an alternative to a deduction from [Nazarov’s theorem](https://www.mathnet.ru/eng/aa397). |
+
+### Can a wave hide as the period grows?
+
+Suppose $N$ is an integer and a detector covers at least a fraction $\eta$ of every lattice unit square. Its pattern can change completely as $N$ increases. The [growing-period argument](papers/periods.pdf) treats two regimes for patterns repeated on an $N$ by $N$ square.
+
+* At $T\ge \tau N$ every wave gives a positive average signal, with a lower bound depending only on $\tau$ and $\eta$ for unit data.
+* At $N^\alpha\le T\le N$ the same conclusion holds for waves supported above frequency $(N/T)^{2+\delta}$, for any fixed $0<\alpha<1$ and $\delta>0$. The bound may depend on these exponents.
+
+In both regimes a deletion occupying at most a fraction $\kappa$ of each cell captures at most $C\sqrt{\kappa}$ of the average signal. At $T=\sqrt N$ the lower frequencies below $N^{1+\epsilon}$ still need to be understood.
+
+An explicit twelve-wave example shows how small the signal can be. Even with half of every unit square covered, the observed fraction can fall below **3.33%** for any prescribed duration. The [counterexample search](checks/periods/) also explores waves on several nearby energy circles. None of the trials shows that the fraction can approach zero at fixed coverage.
 
 ### Why angular interference matters
 
@@ -72,6 +84,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can a wave hide as the period grows? | [How far must a periodic counterexample go?](papers/periods.pdf) | [TeX](papers/periods.tex) · [Audit](audits/periods.md) |
 | What if rough rays cross at many scales? | [Planar observation at the scale of ray intersections](papers/intersections.pdf) | [TeX](papers/intersections.tex) · [Audit](audits/intersections.md) |
 | What if the angular momentum is spread out? | [Diffuse angular momentum and observation of planar Schrödinger waves](papers/diffuse.pdf) | [TeX](papers/diffuse.tex) · [Audit](audits/diffuse.md) |
 | Can other modes cancel the signal? | [Angular momentum windows for observation on the plane](papers/angular.pdf) | [TeX](papers/angular.tex) · [Audit](audits/angular.md) |
