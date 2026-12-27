@@ -1,0 +1,780 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Observation through arbitrarily many frequency scales},pdfauthor={Christopher D. Long}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\w}{\omega}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\begin{center}
+{\color{teal}\small MOVING DETECTORS ON THE LINE}\\[5pt]
+{\Large\bfseries Observation through arbitrarily many frequency scales}\\[5pt]
+Christopher D. Long\\[3pt]
+{\small 27 December 2026 \quad $\cdot$ \quad AI-generated working paper}
+\end{center}
+\begin{abstract}
+For the free Schr\"odinger equation we study whether a moving detector
+that is thick at almost every time must record a uniform positive
+fraction of the energy. We prove an observation criterion on frequency
+trees of unbounded depth. One band reduction changes the detector.
+All subsequent levels share a single estimate for the sum of their
+interference terms. We also construct waves on which every fixed number
+of successive predictions of local frequency densities fails. The resulting waves are observable uniformly in their phases. The unrestricted staircase problem remains open.
+\end{abstract}
+
+\section{The question and the two tests}
+
+Write $D_x=-i\partial_x$, $u=e^{-itD_x^2}f$, $\norm f_2=1$.
+We work on $0\le t\le1$. For fixed $\ell,\eta>0$ assume that the
+measurable detector $A$ satisfies
+$|A_t\cap J|\ge\eta\ell$ for every interval $J$ of length $\ell$
+at almost every time. An invisible sequence has $\int_A|u|^2\to0$.
+The data and detectors may vary. We take compact Fourier support,
+without a common bound, which suffices by approximation.
+Any fixed time interval can be treated by parabolic rescaling.
+
+The staircase theorem of \cite{moving} identifies the infimum for
+coverage in each lattice unit cell with a limit for translations of a
+single open set. The long-time question asks for a positive infimum
+at some common duration for each coverage. A negative answer would
+disprove the static planar thickness conjecture \cite{strips}.
+A positive answer alone would leave other planar regimes.
+
+Use the nonnegative smooth partition $\sum_{k\in\Z}\psi(\xi-k)=1$,
+$\supp\psi\subset(-1,1)$ of \cite{stairs}. Define
+\[
+ \begin{gathered}
+ u_k=\psi(D_x-k)u,\quad w(y)=(1+y^2)^{-10},\quad
+ D_k(t,x)=(w*|u_k(0)|^2)(x-2kt),\\
+ D=\sum_k D_k,\qquad \dd\mu=D_k\,\dd t\,\dd x
+ \end{gathered}
+\]
+with counting measure on $k$. For an index interval $I$ put
+$u_I=\sum_{k\in I}u_k$, $D_I=\sum_{k\in I}D_k$ and
+$E_I=\int D_I$, integrating on the time slab unless stated otherwise.
+Then $\mu(\mathrm{all})=\int D\asymp 1$. Inactive indices may be
+ignored. For $1\le P\le\infty$ put $D^{[P]}_k=\sum_{|l-k|\le P}D_l$.
+
+A density $V_k$ is \emph{predictable on $H$ blocks} if, on each
+of $H$ equal intervals $J$ of time, there are positive measurable
+labels $a_{k,J}(x-2kt)$ such that
+\[
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \mu_n\{V_k/a_{k,J}\notin [1/L,L]\}=0.                         \tag{1}
+\]
+Here $n$ indexes the sequence. Bounded multiplicative changes of
+labels are harmless. For $D$ one may reduce to labels constant on
+unit ray cells by taking conditional medians, as in \cite{stairs}.
+
+\paragraph{Results used.}
+The bounded-grid theorem of \cite{stairs} excludes invisibility if
+$D$ is predictable on a bounded number of blocks. We also use the line
+case of the band reduction \cite{bands}. If an invisible sequence
+has $D$ predictable on $M\to\infty$ dyadic blocks, there are detectors
+$B$ with uniform positive slice thickness such that
+\[
+ \E_{\mathrm{shift}}\sum_{|I|=M}\int_B |u_I|^2=o(1).            \tag{2}
+\]
+The shift of the disjoint partition is uniform modulo $M$.
+The mask $B$ is common to all shifts and may differ from $A$.
+These are dependencies on earlier working proofs. The interference
+estimate in Section~\ref{sec:tree} and the construction below do
+not use (2).
+
+\begin{thm}[A fixed number of predictions]\label{finite}
+Fix $r$. Suppose
+$\infty=P_0>P_1>\cdots>P_r=1$ with finite entries dyadic and
+allowed to vary along the sequence. If $D^{[P_i]}_k$ is predictable
+on $P_{i+1}$ blocks for every $i<r$, observation has positive lower
+limit uniformly over detectors of fixed thickness.
+\end{thm}
+
+Theorem~\ref{depth} below works at unbounded depth under a different
+hypothesis. It suffices to place an intermediate density between that
+of a frequency group and that of the full wave, with explicit costs.
+Theorem~\ref{example} shows why the distinction matters. Even a wave
+with separated carriers can force the number of steps in
+Theorem~\ref{finite} to grow without bound.
+
+\section{What passes to a frequency band}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Induct on $r$. The bounded case follows from the first result above.
+Otherwise pass to an invisible subsequence with $M=P_1\to\infty$.
+Use (2), and choose a shift with both small observation sum and
+small total energy in the indices within distance three of the cuts.
+The latter has expectation $O(1/M)$. We have
+$1/2\le\sum_I n_I\le1$, $n_I=\norm{u_I(0)}_2^2$, by nonnegativity
+and overlap at most two.
+
+Write $a_k=D_k$ and $b_{I,k}$ for the packet density of $u_I$
+after applying the original smooth partition again, before normalization.
+For $k$ interior to $I$ this is exactly $a_k$. Outside the interior
+the total integrated daughter density over all $I,k$ is $o(1)$.
+Indeed only the adjacent boundary symbols can contribute there, and
+Plancherel bounds their sum by a constant times the boundary energy.
+For this assertion take interior to mean distance greater than one
+from either cut, measured from the integer index to the half-integer
+cut. A packet outside $I$ that meets its symbol then also lies in
+the boundary strip.
+
+The daughter's full density must be compared with $D^{[M]}_k$.
+For the other tests compare the daughter's radius-$P$ sum with
+$D^{[P]}_k$ for $P=P_i\le M$, $i\ge2$.
+In either comparison partition $I$ into cells $J$ of $P$ indices,
+using $P=M$ for the full density. For $k\in J$ let $A_k,B_{I,k}$
+denote the parent and daughter quantities being compared. The first
+contains $a(J)$ and is bounded by the sum of $a$ on $J$ and its two
+neighbors in the full grid. The second contains $b_I(J)$ and has
+the same upper bound with $b_I$ on that grid, including any spill
+outside $I$. Thus pointwise
+\[
+ \sum_{I,J}\sum_{k\in J^\circ} a_k\frac{A_k}{B_{I,k}}\le3D,\qquad
+ \sum_{I,J}\sum_{k\in J^\circ} a_k\frac{B_{I,k}}{A_k}
+      \le3\sum_{I,k} b_{I,k}.                                    \tag{3}
+\]
+Here $J^\circ$ consists of indices of $J$ interior to $I$, so that
+$a_k=b_{I,k}$, and zero-weight terms are omitted.
+Both ratios are therefore tight for the combined daughter measure,
+by Markov and the boundary estimate. The original labels work for
+the normalized daughters after division by $n_I$ in the following
+averaged sense.
+
+Draw $I$ with probability proportional to $n_I$, ignoring zeros.
+The expected normalized observation tends to zero and for each
+remaining test the expected bad mass tends to zero in the order
+of (1). To select one sequence, for $j\ge1$ choose thresholds $L_j$
+with limiting upper expected bad mass, summed over the remaining
+tests, below $2^{-3j-4}$. On a diagonal subsequence enforce these
+bounds with a factor two for $j\le n$. Markov and a union bound
+give a choice with all these bad masses at most $2^{-j}$ and
+observation tending to zero. This contradicts induction with $B$
+as detector. Only finitely many changes of thickness were used.
+\end{proof}
+
+\section{One estimate for all lower levels}\label{sec:tree}
+
+A finite tree partitions the active indices into consecutive groups,
+allowing empty frequency gaps. Its root is $R_0$. Children of any
+internal node $C$ have pairwise index separation at least $G_C\ge256$.
+Put
+\[
+ H_C=|u_C|^2-\sum_{I\in\ch(C)}|u_I|^2,\qquad
+ \CC=\{C:\ C\text{ internal},\ C\ne R_0\}.
+\]
+For each $C\in\CC$ take a partition into $N_C$ time intervals $J$
+of arbitrary lengths, and positive scalars $s_C(t)=s_{CJ}$ on them.
+Take $0<q_C\le1$. Define
+\[
+ \begin{split}
+ U_C&=\int D_C\ind_{\{\sup_{Q(x)}D_C>s_C(t)\}},\\
+ L_C&=\int D_C\ind_{\{s_C(t)> q_C\inf_{Q(x)}D/2\}},\\
+ \mathcal E&=\left(\sum_C q_C E_C\right)^{1/2}
+       +\sum_C\left(\frac{N_C}{G_C}E_C+
+                          \sqrt{E_C U_C}+L_C\right).
+ \end{split}                                                     \tag{4}
+\]
+Here $Q(x)$ is the lattice unit cell containing $x$, and the extrema
+are spatial at time $t$. All node sums in this section run over $\CC$ unless specified.
+The bounds compare each intermediate group directly with the full
+density, even if its immediate parent is almost the same size.
+
+\begin{thm}[Collective interference]\label{depth}
+With an absolute constant for the fixed partition,
+\[
+ \left\|\sum_{C\in\CC}H_C\right\|_{L^1([0,1]\times\R)}
+                  \lesssim\mathcal E .                          \tag{5}
+\]
+In particular suppose $\mathcal E\to0$, the terminal groups have
+uniformly bounded index diameter, and $D$ is predictable on
+$M\to\infty$ dyadic blocks. Suppose the root children have maximal
+index diameter $o(M)$ and $G_{R_0}>2M$. Then observation has
+positive lower limit uniformly over detectors of fixed thickness.
+There is no upper bound on tree depth.
+\end{thm}
+
+\begin{proof}[Observation from (5)]
+If observation tends to zero, use (2). Each band meets at most one
+root child. Each child remains intact with probability $1-o(1)$
+uniformly, so positivity gives $\int_B\sum_{I\in\ch(R_0)}|u_I|^2=o(1)$.
+By telescoping and (5) the terminal square sum has vanishing observation
+on the same $B$. Demodulate each terminal piece and apply spatial
+Logvinenko--Sereda sampling \cite{kov} in almost every slice.
+The terminal energies sum to one by orthogonality, a contradiction.
+\end{proof}
+
+\subsection{Local estimates}
+In any unit spatial interval $Q$ and at any $t\in[0,1]$,
+\[
+ |u_k|^2\lesssim D_k,\qquad
+ \int_Q |u_I|^2\lesssim \inf_Q D_I,\qquad
+ \int_Q |H_C|\lesssim\inf_Q D_C.                               \tag{6}
+\]
+Demodulate the packet, translate by $2kt$ and use a smooth cutoff
+of $[-1,1]$ times the free multiplier. Cauchy--Schwarz with the
+weight $w$ gives the first bound, with polynomial growth in $|t|$
+on the entire time axis. For the second, multiply by a translate
+of a bandlimited Schwartz function bounded below on $Q$. Apply
+bounded frequency overlap and the first estimate, using
+$D_k(t,x+v)\lesssim(1+|v|)^{20}D_k(t,x)$. Sum the second estimate
+over the children for the third.
+
+The cell extrema in (4) allow (6) to be used on whole cells.
+They change density comparisons by at most an absolute factor.
+
+\subsection{A cutoff depending on the intervening packets}
+For a pair $k,l$ in different children of $C$ put
+$D_{kl}=\sum_{\min(k,l)\le i\le\max(k,l)}D_i$.
+Take $F$ smooth, one on $[0,1]$, zero on $[2,\infty)$.
+On each $J$ take a smooth $0\le\rho_J\le1$ supported in its interior,
+equal to one beyond distance $2/G_C$ from the endpoints, with
+derivatives of order $a$ bounded by $O_a(G_C^a)$. Short intervals
+may have zero taper. Put
+\[
+ V_{CJ}=\rho_J(t)\sum_{k,l}F(D_{kl}/s_{CJ})u_k\overline{u_l}.
+                                                                    \tag{7}
+\]
+In this and subsequent pair sums use ordered pairs in different
+children. A pair occurs at just one node. Where $D_C\le s_{CJ}$
+on $J$, (7) equals $\rho_J H_C$ exactly.
+
+Here are two estimates for (7). Write $V_{CJ}=W_{CJ}+Z_{CJ}$, with
+the splitting specified below. Then
+\[
+ \begin{aligned}
+ \sum_{C,J}\norm{Z_{CJ}}_{L^1([0,1]\times\R)}
+     &\lesssim\sum_C E_C/G_C,\\
+ \sum_{C,J}s_{CJ}^{-1}\norm{W_{CJ}}_{L^2(\R^2)}^2
+     &\lesssim\sum_C E_C,                                       &\quad(8)\\
+ \sum_{\lambda\in 2^\Z}\lambda^{-1}
+   \left\|\sum_{C,J:\ s_{CJ}\le q_C\lambda}W_{CJ}\right\|_{L^2(\R^2)}^2
+     &\lesssim\sum_C q_C E_C .                                  &\quad(9)
+ \end{aligned}
+\]
+The first two hold for any single $C$ as well. We prove these with
+a taper supported slightly away from each endpoint so its translated
+tails have bounded total. The argument for (9) must sum the time
+pieces before taking the squared norm.
+
+\paragraph{Frequency localization.}
+For dyadic $m\le |k-l|<2m$ project the coefficient in (7) in
+coordinates with displacements $(v+2kw/m,w/m)$ in $(x,t)$.
+Use a smooth Fourier cutoff to radius two, one through radius one,
+then differences of consecutive dyadic dilates, indexed by $b=2,4,\ldots$.
+For $b=1$ use the initial cutoff. The resulting coefficients $B_{klJb}$
+have spatial and temporal frequencies $(\zeta,\sigma)$ satisfying
+\[
+ |\zeta|\le2b,\qquad |\sigma+2k\zeta|\le2bm.
+\]
+For any fixed large $a$ we have
+\[
+ |B_{klJb}(t,x)|\lesssim_a b^{-a}
+     (1+D_{kl}/s_{CJ})^{-a}\,\theta_{Jm}(t),\qquad
+ \theta_{Jm}(t)=(1+m\,\mathrm{dist}(t,J))^{-a}.                  \tag{10}
+\]
+Indeed $|i-k|\le 2m$ for every intervening index. The weight $w$
+bounds all its own derivatives up to constants and changes by at
+most a polynomial factor in $1+|v|+|w|$ under these displacements
+(here the displacement variable $w$ is scalar). Hence the scaled
+derivatives of $D_{kl}$ are bounded by multiples of $D_{kl}$.
+Also $G_C\le2m$. For $b>1$ subtract a Taylor polynomial through
+degree $a-1$ under the convolution. The derivatives can contribute
+only on the support of the taper with $D_{kl}\le2s_{CJ}$ at an
+intermediate point. Both last factors in (10) follow at polynomial
+cost in the displacement, absorbed by the Schwartz kernels. For
+$b=1$ use the support directly. Ignore zero tapers. The remaining
+intervals have length at least $1/G_C$, so
+$\sum_J\theta_{Jm}(t)\lesssim_a(1+|t|)^{-a+2}$, by spacing
+and $m\ge G_C/2$.
+
+Use $b>m/8$ for $Z$. At each gap scale count $O(m)$ offsets,
+bound $|u_k u_l|\lesssim D_k+D_l$ on the slab, and sum (10) in
+$J,b,m$ using $m\ge G_C/2$. This proves the first line of (8).
+
+\paragraph{The joint square estimate.}
+For $b\le m/8$ a product $B_{klJb}u_k\overline{u_l}$ has output
+frequencies satisfying
+\[
+ |\zeta-(k-l)|\le 2+2b,\quad |\zeta|\asymp m,\quad
+ |\sigma+2k\zeta-\zeta^2|\lesssim bm .                           \tag{11}
+\]
+Subtract the two frequencies on the parabola and add the coefficient
+shift. The unshifted first frequency differs from $k$ by at most one.
+Thus at fixed $b$ there are $O(1)$ gap scales, $O(b)$ choices of $k$
+and $O(b)$ choices of $l$ at an output. This count covers the entire
+tree because the least common ancestor is determined by $k,l$.
+It does not count $J$. For the sum over retained $J$, Cauchy--Schwarz
+in (10) costs $\sum_J\theta_{Jm}$ and leaves one factor $\theta_{Jm}$
+inside the squared estimate.
+
+The decay in (10) absorbs the polynomial packet growth.
+Plancherel and (11) at fixed $b$, followed by
+$\sum_{\lambda\ge s_{CJ}/q_C}\lambda^{-1}\le2q_C/s_{CJ}$,
+bound the left side of (9) at this $b$ by a constant times
+\[
+ b^{2-2a}\sum_C q_C
+ \iint_{\R^2}(1+|t|)^{-3}
+ \sum_{k,l,J}D_kD_l\frac{\theta_{Jm}(t)}{s_{CJ}}
+                (1+D_{kl}/s_{CJ})^{-2a}\,\dd x\,\dd t .           \tag{12}
+\]
+For a fixed $C$, use $\theta_{Jm}\le\theta_{J,G_C/2}$ before summing
+the gaps. For each $k,J$, on either side of $k$ the increments
+$D_l$ of $D_{kl}$ give
+\[
+ \sum_l D_l(1+D_{kl}/s_{CJ})^{-2a}
+        \le 2\int_0^\infty(1+v/s_{CJ})^{-2a}\dd v\lesssim s_{CJ}.
+\]
+Now sum in $J$ and integrate $\sum_k D_k$, whose spatial integral
+is constant in time. Summing the norms in $b$ proves (9).
+The proof of the second line of (8) uses Plancherel separately
+for each $C,J$ with weight $1/s_{CJ}$ and the same increment estimate.
+There is no loss from the number of scales.
+
+\begin{proof}[Completion of (5)]
+On $G_\lambda=\{\lambda\le D<2\lambda\}$ compare
+$\sum_C H_C$ to $\sum_{C,J:s_{CJ}\le q_C\lambda} V_{CJ}$.
+Tapering costs $O(\sum_C N_C E_C/G_C)$ by (6).
+Omitting inactive terms of the tapered $H_C$ costs $O(\sum_C L_C)$,
+since $s_{CJ}>q_C\lambda$ implies $s_{CJ}>q_CD/2$.
+The remaining changes occur only where $D_C>s_{CJ}$ on $J$.
+There the old terms cost $O(\sum_C U_C)$ by (6). For fixed $C$ the
+new $W$ terms on these sets cost $O(\sqrt{E_C U_C})$ by (8) and
+$\sum_J s_{CJ}|\{t\in J,\ D_C>s_{CJ}\}|\le U_C$, with area in
+space and time understood. All $Z$ terms cost the first line
+of (8), since the $G_\lambda$ are disjoint. Finally (9) and
+$\sum_\lambda\lambda|G_\lambda|\le\int D\lesssim1$ control the
+retained sum of $W$ terms in $L^1$. This proves (5).
+\end{proof}
+
+\paragraph{Scope of the estimate.}
+All lower levels use the original packets. No daughter is normalized
+in (5). For a tree with unit total energy at each generation it
+suffices, for example, to make $q_C$, the taper losses, the square
+roots of the upper bad fractions and the lower bad fractions
+summably small by generation. The estimate gives no automatic
+control of (4) for arbitrary data.
+
+\section{Nested packets with fast changes of overlap}\label{sec:example}
+
+\begin{thm}\label{example}
+There are finite sums of modulated translates of one Schwartz packet,
+with arbitrary unimodular coefficients and normalized in $L^2$,
+having the following properties uniformly over the coefficients.
+\begin{enumerate}
+\item They are observable with positive lower limit for every fixed
+pair of slice thickness parameters.
+\item Fix $d\ge1$, or take $d=\log_2 m$ as $m\to\infty$ through
+powers of two. A chain of $d+1$ predictions exists, with (1)
+uniform for the individual steps. For $d$ steps the mass on which all
+predictions work within any fixed factor tends to zero, even for
+adaptive choices described below.
+\end{enumerate}
+\end{thm}
+
+We give the construction with explicit orders of choice. It builds on
+the thinned random tree of \cite{cycle}. The clock for a new layer runs
+much faster than the entire frequency range of the preceding layer.
+At a fixed earlier clock reading, all possible changes on faster clocks
+together are smaller on the logarithmic scale than one step of the
+current clock. This will control even radii chosen after seeing the
+densities.
+
+\subsection{Clocks and deterministic parameters}
+Let $m\to\infty$ run through powers of two and take $1\le d\le\log_2 m$.
+Number layers from $1$ at the bottom to $d$ at the root.
+Set $W_0=100$, $T_0=1$, $A_0=1$ and $M_0=1$.
+Here $T_j$ is a raw count of leaves before deletions.
+At stage $j$ let $W=W_{j-1}$, $T=T_{j-1}$.
+Take a power of two $P_j>(m W M_{j-1})^{10}$
+and $M_j=mP_j$. Divide time into $P_j$ cycles, each with $m$
+successive equal blocks of types $h_j=1,\ldots,m$.
+The earlier types are constant on each new cycle. Put
+\[
+ a_j=m(m^2)^{d-j},\qquad A_j(t)=A_{j-1}(t)2^{a_j(m+h_j(t))}.         \tag{13}
+\]
+Thus $A_j/A_{j-1}\ge 2^{m^2}$, and
+\[
+ 0\le\log_2(A_d/A_j)\le 2m a_j/(m^2-1)<a_j/3
+\]
+for large $m$. Every $A_j$ is constant on each of the $M_j$ blocks.
+
+Choose a large power of two $n$ at this stage. For a block $J$
+of length $1/M_j$ take $nA_j(J)$ equally spaced midpoints.
+Their total number is $L=n\sum_J A_j(J)$. Order them arbitrarily
+and use $t_i$ for the midpoint at level $i$, $1\le i\le L$.
+Define, with natural logarithm,
+\[
+ b_*=\left\lceil (T/W) M_j n\log n\right\rceil,\qquad
+ S=B^L,\qquad T_j=T S/b_*,\qquad W_j=100WS,                     \tag{14}
+\]
+where $B$ is a sufficiently large integer multiple of $b_*$.
+The full count $T_j$ includes the previous stages. Every edge at level $i$ carries an independent uniform variable
+$U$ on $[0,1]$. Take $B$ children at each level except the last,
+which has $B/b_*$ children. A terminal path produces the position
+and velocity
+\[
+ (X,V)= W\sum_{i=1}^L B^{L-i+1}U_i(-t_i,1).                     \tag{15}
+\]
+Each path carries a fresh independent copy of the previous layers.
+All positions and velocities add along paths. The stage-zero leaf
+has $(X,V)=(0,0)$. Round only at the end to $(x_p,2k_p)$ with
+$x_p,k_p$ integers. Before rounding, absolute positions and velocities
+in a stage-$j$ copy are at most $W_j/10$. Throughout this proof
+we may increase $n$ after fixing $m,W,T,M_j,A_j$ and then increase
+$B$ after fixing $n$. Bounds tending to zero in these choices can
+all be made smaller than $m^{-100}$ at that stage.
+
+\paragraph{Separation.}
+Delete both paths of any pair in (15) whose velocities are within
+$100(W+M_j^{4})$. Per path the expected number of such partners
+is at most
+\[
+ C (1+M_j^4/W)L/b_*.
+\]
+Indeed with $r=L-i+1$ at the first split there are at most $B^r/b_*$
+partners and one uniform shift of length $WB^r$. The displayed
+quantity tends to zero as $n$ increases because $L/n$ is fixed.
+Apply this deletion within all copies, discarding the corresponding
+descendants too. The expected deleted fraction is at most $d m^{-100}$.
+The surviving children at stage $j$ have disjoint frequency ranges,
+separated in packet indices by at least $G_j=M_j^4$.
+The raw tree of $L$ levels is used only in the construction.
+The tree in (5) has one generation for each complete stage.
+
+\subsection{Two estimates for each projection}
+Use the unrounded centers $z_p(t)=X_p+tV_p$ including all levels
+below the indicated node. In one copy at stage $j$ put
+$Z(t,x)=\sum_p w(x-z_p(t))$ before deletion. Write $M=M_j$.
+For this stage remove the fractions $m^{-40}$ at the ends of each
+time block and the neighborhoods of each midpoint of radius
+$m^{-40}/(Mn A_j(J))$. The excluded length is $O(m^{-40})$.
+At the remaining times
+\[
+ \sum_{i=1}^L |t-t_i|^{-1}\asymp Mn A_j(t)\log n.                  \tag{16}
+\]
+In the current block the grid spacing is $1/(Mn A_j(J))$.
+The harmonic sum gives (16), with the nearest term bounded by
+$m^{40}$ times the reciprocal spacing. All other blocks cost at
+most $m^{40}ML$. Take $\log n$ sufficiently large compared with
+$m^{40}L/n$, which is independent of $n$. Removing the last
+summand preserves the comparison. Call times good through stage $j$
+if they pass these tests at stages $1,\ldots,j$.
+
+At each such time, for $R\ge1$,
+\[
+ \E\int Z^2\,\dd x\lesssim T_j A_j(t),
+ \qquad
+ \E\left|\bigcup_p[z_p(t)-R,z_p(t)+R]\right|
+                         \lesssim R T_j/A_j(t).                  \tag{17}
+\]
+For the first inequality, pairs inside the same preceding copy
+give the preceding per-leaf bound. At split level $i$ there are
+at most $T B^{L-i+1}/b_*$ partners per leaf. Conditioning on all
+but one independent shift bounds the expected integral of their
+two envelopes by $O(1/(W B^{L-i+1}|t-t_i|))$.
+By (14)--(16) the additional per-leaf cost is $O(A_j(t))$.
+The stage-zero cost is bounded. The sum over preceding full stages
+is $O(A_{j-1}(t))$ by (13), without a depth factor.
+
+For the second inequality rescale by $W B^L$ and work backwards
+as in \cite{cycle}. At a level $i<L$ the set is the union of $B$ independent translated
+copies of the next set contracted by $1/B$. All possible locations
+lie in an interval of length
+$D_i'=|t-t_i|+C(1+R)/B$ by the geometric series in (15) and the
+preceding stage diameter. For expected rescaled lengths $v_i$,
+independence at a point and Jensen give
+\[
+ v_i\le D_i'[1-(1-v_{i+1}/(BD_i'))^B],\qquad
+ \frac1{v_i}\ge\frac1{v_{i+1}}+\frac1{4D_i'} .
+\]
+Here $1-(1-u/B)^B\le u/(1+u/4)$ on $[0,B]$, by comparison with
+$B=2$ through $u=2$ and with one thereafter.
+For sufficiently large $B$, $D_i'\lesssim R|t-t_i|$ at every good
+time. Sum through the penultimate level and undo the rescaling.
+Equation (16) gives the second bound in (17) directly, without a
+multiplicative loss from preceding stages.
+
+\subsection{Realization and simultaneous bounds}
+The partition symbol $\psi$ equals one in a neighborhood of zero
+because its support is compact in $(-1,1)$. Take a unit Schwartz
+function $g$ with smooth Fourier support in this neighborhood
+inside $(-1/4,1/4)$. For $T'$ surviving leaves set
+\[
+ f(x)=(T')^{-1/2}\sum_p c_p e^{ik_p x}g(x-x_p),\qquad |c_p|=1.
+\]
+Integer separation makes the summands orthogonal, and only index
+$k_p$ occurs for leaf $p$. Hence $T'D_{k_p}$ is comparable above
+and below to $w(x-z_p(t))$ on the slab.
+For the lower bound integrate $|g|^2$ on a bounded interval of
+positive mass and use moderation. For the upper bound use Schwartz
+decay. Rounding changes the centers by a bounded distance.
+
+We detail the choice of one tree. In raw coordinates weight a first
+leaf and a point by
+$T_d^{-1} w(x-z_p(t))\,\dd t\,\dd x$ with counting measure on leaves.
+At stage $j$ use the copy containing the first leaf. Denote by $Z'$
+the sum in this copy after deleting leaves. For $v\ge1$, on times
+good through $j$, the raw-normalized exceptional mass of surviving
+first leaves for $Z'/A_j\notin[1/v,v]$ is bounded by the average
+over the raw copies of
+\[
+ X_j(v)=\frac1{T_j}\int_{\mathrm{good}}\left[
+ \frac1{v A_j(t)}\int Z^2\,\dd x+
+ \frac{A_j(t)}{v}
+ \left|\bigcup_p[z_p(t)-v^{1/8},z_p(t)+v^{1/8}]\right|
+ \right]\dd t+C v^{-19/8}.                                    \tag{18}
+\]
+The first term is the second moment bound. For the lower tail
+integrate the threshold on the raw union and sum the tails of $w$
+outside. The bound is valid for any deletions. All variables on its
+right use only the raw copy and are invariant under translating it
+along a ray. Hence
+\[
+ \E X_j(v)\lesssim v^{-7/8},\qquad
+ \E\sum_{v=1,2,4,\ldots}v^{1/2}X_j(v)\lesssim1 .                 \tag{19}
+\]
+
+One can bound the copy averages of these last sums by a common
+absolute constant at all stages. For $j<d$ the copies are independent
+before deletion and identically distributed. Their laws in (18)
+involve only choices through stage $j$. Increase the final stage
+parameters so the counts $T_d/T_j$ are large enough for the weak law
+of large numbers and a union bound over $j<d$, at the fixed $m$.
+For $j=d$ use Markov. Also require the deleted fraction to be at most
+$m^{-10}$, which has probability tending to one. The three requirements
+have positive joint probability. This proves existence without assuming
+independence after the deletions.
+
+Fix this realization. Since $T'/T_d\to1$, (18)--(19) apply to $\mu$
+up to absolute factors. Outside common exceptional indexed mass
+$O(m^{-10})$, all complete stage densities $D_C$ along the path
+of the sampled leaf satisfy
+\[
+               m^{-41}A_j(t)\le T'D_C(t,x)\le m^{41}A_j(t)
+                       \qquad (1\le j\le d).                      \tag{20}
+\]
+Indeed use the dyadic test $v=m^{40}$ and sum its $O(m^{-20})$
+exceptional mass and the excluded time lengths. The conclusions are
+uniform over all phases.
+
+\paragraph{Observation.}
+The full root test gives (1) on $M_d$ blocks with labels
+$A_d(t)/T'$. At each stage $1\le j<d$ the groups $C$ have
+$G_C=G_j$, $N_C=M_j$. Take
+\[
+ s_C(t)=m^{50} A_j(t)/T',\qquad q_C=m^{-4}.
+\]
+Equation (20) tolerates an additional absolute factor for spatial
+unit-cell extrema. By (13) the sums of $U_C$ and of $L_C$ at any one stage are
+$O(m^{-10})$. The $E_C$ sum to $O(1)$ at each stage. Cauchy--Schwarz
+in that stage and $d\le\log_2 m$ give $\mathcal E=o(1)$.
+The root children have diameter at most $W_{d-1}=o(M_d)$,
+separation greater than $2M_d$, and the terminal groups are single
+packets. Theorem~\ref{depth} gives the first assertion of
+Theorem~\ref{example}.
+
+\paragraph{The matching upper bound on prediction depth.}
+Use the chain
+$\infty,M_d,M_{d-1},\ldots,M_1,1$.
+The radius $M_j$ around a sampled leaf includes its complete
+stage-$(j-1)$ copy and no other leaves by separation. For $j>1$
+use the label $A_{j-1}(t)/T'$ on $M_{j-1}$ blocks. Equation (19)
+gives tightness uniformly in the step. At the last step the single
+packet density itself is constant along the ray. The first step
+was verified above. For fixed $d$ this already proves observation by
+Theorem~\ref{finite}. For growing $d$ the estimate (5) supplies the
+uniform conclusion.
+
+\paragraph{Adaptive lower bound on depth.}
+At each step and on each ray $(k,y)$ permit an arbitrary partition
+of $[0,1]$ into intervals, up to null sets, with a fixed label on
+each interval. Use $H=1/|J|$ as the radius for the next step at
+that point. Start at radius $\infty$ and require the final output
+radius to be one. Take all choices measurable. The ordinary chains
+are included. Even if an input radius $K$ varies within an interval,
+whenever $K\ge W_j$ at a point satisfying (20) we have
+\[
+       m^{-41}A_j(t)\le T'D^{[K]}_k(t,x)\le m^{41} A_d(t).
+\]
+This follows just by positivity and inclusion of the complete
+stage-$j$ copy. It covers cutoffs splitting any of the higher layers.
+
+Within one cycle of clock $j$, $A_{j-1}$ is fixed. In logarithms to
+base two the admissible ranges for distinct types $h_j$ are spaced
+by $a_j$ before allowing an upward variation at most $a_j/3$
+and an error $41\log_2 m$ on either side. Thus a fixed label fits
+within any fixed factor for at most one type, for large $m$.
+On intervals with $H\le\sqrt{P_j}$ the total time of success
+with $K\ge W_j$ outside the exceptional set is at most
+$1/m+2/\sqrt{P_j}$ on each ray. Indeed complete cycles cost at
+most the fraction $1/m$, and at most $\sqrt{P_j}$ intervals each
+lose at most two partial cycles. Integrate with the constant ray
+weight and take the union over all $j$ and at most $d$ steps.
+The resulting mass is $O(d^2/m+d^2/\sqrt{P_1})+o(1)=o(1)$.
+
+Everywhere else a successful step starting at $K\ge W_j$ must
+produce $H>\sqrt{P_j}>W_{j-1}$. Starting with $j=d$, at most
+$d$ successful steps cannot reach one. This proves the second
+assertion of Theorem~\ref{example}. For fixed $d$, (1) at each of
+$d$ steps would imply simultaneous success outside arbitrarily
+small mass by a union bound. For growing $d$ the result concerns
+simultaneous success, with no claim that one individual
+step has a uniformly large exceptional fraction. \hfill$\square$
+
+\section{Touching frequency intervals}\label{touch}
+
+There is a version with no frequency separation whatsoever. Its cost
+uses a single scalar per node in place of the time schedule in (4).
+Allow arbitrary disjoint consecutive children, including adjacent
+indices. Put $s_C>0$ and keep $L_C$ from (4). Write
+\[
+ B_C=\int D_C\min(1,D_C/s_C),\qquad
+ \mathcal E_*=\left(\sum_C q_C E_C\right)^{1/2}
+      +\sum_C\big(\sqrt{E_C B_C}+L_C\big).
+\]
+Let $H_C^{>}$ denote the sum in $H_C$ restricted to $|k-l|>32$.
+\begin{prop}\label{touchthm}
+For every such finite tree,
+$\|\sum_C H_C^{>}\|_{L^1([0,1]\times\R)}\lesssim\mathcal E_*$.
+Suppose $D$ is predictable on $M\to\infty$ dyadic blocks. Take as
+root children the bands of length $M$ in (2). If for a fraction
+bounded below of shifts one can complete the tree to uniformly
+bounded terminal diameters with $\mathcal E_*=o(1)$ uniformly on those
+shifts, then observation has positive lower limit.
+\end{prop}
+
+\begin{proof}
+The local estimate (6) still holds for $H_C^{>}$, since removing
+at most 64 neighbors per index costs $O(D_C)$ pointwise.
+Use (7) for the retained pairs with the one scalar $s_C$ and with
+a common Schwartz time cutoff $\chi$ with Fourier support in $[-1,1]$
+and $|\chi|\ge1$ on the slab. Compare to $\chi H_C^{>}$ and divide
+on the slab at the end. There is no endpoint error. The low-$b$
+proof of (8)--(9) is unchanged, with rapid time decay from the
+Schwartz bounds. For $b>m/8$ we have $b>1$. Projection of
+$F(D_{kl}/s_C)-1$ times the time cutoff is bounded on the slab by
+\[
+ C_a b^{-a}\min(1,D_C/s_C).
+\]
+Indeed in the Taylor argument a nonzero term requires
+$D_{kl}\ge s_C$ at the displaced point, and moderation gives
+the small factor at polynomial cost. The projection
+of $\chi$ alone vanishes for $b>1$. The estimates with rapid time
+decay follow by the same Taylor argument using the Schwartz bounds.
+Consequently the first line of (8) costs $O(\sum_C B_C)$.
+Since $U_C\lesssim B_C$ by spatial moderation, the proof of (5)
+gives the assertion.
+
+For the observation statement choose a good shift with vanishing
+observation sum by (2). Subtract $\sum_C H_C^{>}$ from that square
+sum. The result has bounded spatial bandwidth, being a sum of
+terminal squares and products with bounded index gaps. It has
+spatial integral at least $1/2$ at each time by orthogonality of
+the removed pairs. Its absolute integral on $B$ tends to zero.
+Spatial $L^1$ sampling \cite{kov} gives a contradiction. Positivity
+of this last bounded-bandwidth function is unnecessary.
+\end{proof}
+
+\paragraph{A direct test on the original wave.}
+For instance it suffices that $D$ be predictable on $M\to\infty$ dyadic blocks and
+that for some numbers $s>0$ varying along the sequence,
+\[
+              D^{[M]}_k/s\longrightarrow0,\qquad
+              s/D\longrightarrow0 \quad\text{in $\mu$-measure}.
+                                                                    \tag{21}
+\]
+Indeed take just one further split into singletons inside each band.
+Then $\sum B_C=o(1)$ by bounded convergence in measure since
+$D_C\le D^{[M]}_k$ for $k\in C$. Take $q_C=q\downarrow0$ slowly
+enough for $\sum L_C=o(1)$, using spatial moderation.
+Cauchy--Schwarz finishes the estimate uniformly in the shift.
+This test involves no restriction on how many tones lie within a band.
+
+\section{What remains}
+
+For any compactly supported spectrum, predictions with a common
+absolute factor are always possible at unrestricted depth. Take the
+first resolution to be a dyadic $P$ larger than the diameter of the
+active packet indices. Then halve the radius until reaching one.
+On a ray with index $k$, each center with $|l-k|\le P$ moves
+relatively by at most four over a block of length $2/P$.
+Moderation of $w$ bounds the ratio of the sums at any two times
+of the block. The first step uses the same argument for the full
+density. Thus a theorem using just (1) uniformly over these chains,
+with no loss depending on the chain length, would give the full
+fixed-duration moving assertion. The costs in (4) are additional
+hypotheses.
+
+The construction separates a limitation of successive predictions
+from actual failure of observation. A general argument would still
+have to treat waves for which no useful first band partition is
+available or for which the costs in (4) cannot be made small.
+In particular adjacent groups of comparable density can persist
+across many scales. The proof does not provide the required
+intermediate levels in that case. The example uses large gaps,
+and its conclusion holds for every choice of phases.
+
+
+\paragraph{Related work.}
+Huang, Wang and Wang \cite{hww} treat the static line.
+Burq and Zhu \cite{bz} obtain measurable space-time observation
+on a fixed one-dimensional torus. Kim and Ko \cite{kk} give weighted
+upper estimates on the parabola. Our difference count uses the
+same curvature responsible for classical square function bounds.
+The level cutoff and interval increments derive from
+\cite{intersections,stairs}. The new estimate uses the uniqueness
+of a pair's splitting node across all generations, with the
+activation condition $s_{CJ}\le q_C\lambda$.
+Zhang \cite{zh} and Vardakis and Volberg \cite{vv} study projection
+lengths in random Cantor models. Here several prescribed rates of overlap
+vary on nested time grids. The earlier example
+\cite{cycle} only required the complete projection at one stage.
+No priority claim is intended.
+
+\newcommand{\source}[2]{\href{https://github.com/long-mathematics/schrodinger-observability/blob/d218d65931150c960519dd1bea356ef6f2c433de/#1}{#2}}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{bz} N. Burq and H. Zhu,
+\href{https://arxiv.org/abs/2509.23965}{Observability of Schr\"odinger propagators on tori in rough settings}, arXiv:2509.23965.
+\bibitem{hww} S. Huang, G. Wang and M. Wang,
+\href{https://doi.org/10.1007/s00220-022-04454-2}{Observable sets, potentials and Schr\"odinger equations},
+Comm. Math. Phys. 395 (2022), 1297--1343.
+\bibitem{kk} J. Kim and H. Ko,
+\href{https://arxiv.org/abs/2511.04503v3}{Weighted wave envelope estimates for the parabola}, arXiv:2511.04503v3.
+\bibitem{kov} O. Kovrijkine,
+\href{https://doi.org/10.1090/S0002-9939-01-05926-3}{Some results related to the Logvinenko--Sereda theorem},
+Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\bibitem{intersections} C. D. Long,
+\source{papers/intersections.tex}{Planar observation at the scale of ray intersections}, working paper, 2026.
+\bibitem{strips} C. D. Long,
+\source{papers/strips.tex}{Overlapping rational strips and moving detectors}, working paper, 2026.
+\bibitem{moving} C. D. Long,
+\source{papers/moving-line.tex}{Moving thick detectors, convex paths and Talbot refocusing}, working paper, 2026.
+\bibitem{stairs} C. D. Long,
+\source{papers/stairs.tex}{Observation at changing scales of packet overlap}, working paper, 2026.
+\bibitem{bands} C. D. Long,
+\source{notes/bands.md}{From short ray intervals to frequency bands}, research note, 2026.
+\bibitem{cycle} C. D. Long,
+\source{notes/multiscale.md}{A rapidly cycling packet array}, research note, 2026.
+\bibitem{vv} D. Vardakis and A. Volberg,
+\href{https://doi.org/10.1016/j.jmaa.2023.127622}{The Buffon's needle problem for random planar disk-like Cantor sets},
+J. Math. Anal. Appl. 529 (2024), 127622.
+\bibitem{zh} S. Zhang,
+\href{https://arxiv.org/abs/1801.06904}{The exact power law for Buffon's needle landing near some random Cantor sets},
+Rev. Mat. Iberoam. 36 (2020), 537--548.
+\end{thebibliography}
+\end{document}

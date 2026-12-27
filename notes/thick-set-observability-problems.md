@@ -1,5 +1,7 @@
 # Observing Schrödinger waves from thick sets in the plane: two open problems
 
+> **27 December update.** The [nested observation paper](../papers/nested.pdf) proves a strict hierarchy of prediction tests and a conditional bound that works at unbounded depth. The nested arrays are observable. [Audit and limitations](../audits/nested.md).
+
 > **26 December update.** The [frequency-band reduction](bands.md) treats short ray intervals on planar shells and on the moving line. The [cycling arrays](comb.md) defeat both adaptive tests while remaining observable. [Audit and remaining question](../audits/bands.md).
 
 > The numerals VII–X here identify the four papers in Section 10. For the extension beyond linear growth, see the [subquadratic comparison](../papers/subquadratic-deletions.pdf). The [convex spectra theorem](../papers/convex-spectra.pdf) gives uniform constants at fixed spatial period. The [endpoint note](planar-endpoint.pdf) gives a test for the weak form of Problem 1. Both general questions remain open here.
@@ -409,4 +411,3 @@ These are ideas, not results.
 | Working note: Planar Schrödinger observation after deletions of small density (Section 5 here) | [PDF](https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/density-deletion.pdf) · [TeX](https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/density-deletion.tex) | Not submitted |
 
 The author of the project papers is Christopher D. Long.
-

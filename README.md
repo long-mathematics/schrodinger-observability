@@ -10,7 +10,7 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Nested frequency scales](papers/nested.pdf) · [Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
 ## What the detector can see
 
@@ -48,6 +48,16 @@ On the line, even an arbitrarily fast detector sees a uniform fraction of the wa
 For every fixed observation time, the worst observed fraction in this experiment converges to the infimum over all measurable moving detectors with that coverage in every lattice unit cell. Each stage has a positive bound. **Can the limit be zero for every duration at some fixed coverage?**
 
 Repeated refocusing is one way a wave might try to hide. The paper rules it out for periodic Gaussian frequency combs as bandwidth divided by period grows, even when the detector can change at every instant. The [18 numerical trials](checks/moving-line/) test more general superpositions. Their values are estimates for particular waves. The [audit](audits/moving-line.md) explains why these tests leave the limit open.
+
+### How many times must we narrow the frequency band?
+
+A wave packet can meet many other packets for a short time. If the combined density can be predicted on $M$ equal time intervals, a wave that escapes observation would give another escaping wave in a frequency band of width about $M$. Can we keep narrowing the band until ordinary spatial sampling applies?
+
+The [nested observation paper](papers/nested.pdf) proves that a fixed number of these predictions suffices. It also gives a different test that works with arbitrarily many levels. Change the detector once, then add up the interference from all the lower levels. Each pair of frequencies separates at just one node. The proof gives a joint bound when the densities at the different levels satisfy the estimates in (4). A second version permits adjacent bands using a time-independent threshold in each group.
+
+**For every fixed $d$ we constructed waves that need exactly $d+1$ predictions.** Even choosing time intervals separately on each ray cannot reduce that number to $d$. The depth can grow without bound and the waves are still observable for every choice of phases. This rules out a counterexample based solely on forcing more prediction steps.
+
+The [audit](audits/nested.md) and [finite phase searches](checks/nested/) explain the limitations. We do not know how to control the total interference cost for arbitrary waves. Uniform staircase observation and the full planar thickness question remain open.
 
 ### Can shorter observation intervals isolate an escaping wave?
 
@@ -119,6 +129,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| How many predictions are needed? | [Observation through arbitrarily many frequency scales](papers/nested.pdf) | [TeX](papers/nested.tex) · [Audit](audits/nested.md) · [Checks](checks/nested/) |
 | Can a wave hide where many packets cross? | [Observation at changing scales of packet overlap](papers/stairs.pdf) | [TeX](papers/stairs.tex) · [Audit](audits/stairs.md) |
 | Can a detector move too fast? | [Moving thick detectors, convex paths and Talbot refocusing](papers/moving-line.pdf) | [TeX](papers/moving-line.tex) · [Audit](audits/moving-line.md) |
 | Why does the quadratic cutoff matter? | [Overlapping rational strips and moving detectors](papers/strips.pdf) | [TeX](papers/strips.tex) · [Audit](audits/strips.md) |
