@@ -9,6 +9,7 @@ python3 checks/plane-line/check_tiles.py
 python3 checks/plane-line/check_ray_recurrence.py
 python3 checks/plane-line/check_sparse_bands.py
 python3 checks/plane-line/check_selected_rays.py
+python3 checks/plane-line/check_marked_bands.py
 python3 checks/plane-line/check_magnetic.py
 python3 checks/plane-line/check_fast_clocks.py
 ~~~
@@ -21,6 +22,7 @@ python3 checks/plane-line/check_fast_clocks.py
 | [Ray recurrence](check_ray_recurrence.py) | [Tests](ray-tests.txt) | Weighted telescopes, grid probabilities and sampling clocks |
 | [Sparse bands](check_sparse_bands.py) | [Tests](sparse-tests.txt) | Finite band separation, refocusing, overlap and sampling diagnostics |
 | [Selected rays](check_selected_rays.py) | [Exact results](check_selected_rays.out) | Mixed tree form, unbalanced choices, ordered-interval sum and offset projection for [the ray estimate](../../notes/transfer/levels/selected-rays.md) |
+| [Moving bands](check_marked_bands.py) | [Exact results](check_marked_bands.out) | Nested marks, exterior terms, charges, selection and shift counts for [the maximal test](../../notes/transfer/levels/marked-bands.md) |
 | [Magnetic line integral](check_magnetic.py) | [Results](check_magnetic.out) | Hilbert sign, derivative, Hermite projections and Gaussian norm in [the oscillator test](../../notes/transfer/levels/magnetic.md) |
 | [Fast clocks](check_fast_clocks.py) | [Exact results](check_fast_clocks.out) | Shifted grids, variance telescope and the square-step obstruction in [the clock argument](../../notes/transfer/partitions/fast-clocks.md) |
 

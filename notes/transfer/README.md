@@ -22,7 +22,7 @@ In the tree results below the input has Fourier support in bands of radius one c
 
 | Setting | Conclusion and proof |
 | --- | --- |
-| Arbitrary spectra at one density range | [Single-density theorem](levels/onelevel.pdf) and [moving boxes](levels/boxes.md). The [ray selection estimate](levels/selected-rays.md) allows each ray to choose its own range, weighted by the mass of that packet. The sum over all ranges on a ray is open. |
+| Arbitrary spectra at one density range | [Single-density theorem](levels/onelevel.pdf) and [moving boxes](levels/boxes.md). The [ray selection estimate](levels/selected-rays.md) allows each ray to choose its own range, weighted by the mass of that packet. The [moving band tests](levels/marked-bands.md) take the largest response over all nearby bands and widths before averaging in packet mass. The sum over all ranges on a ray is open. |
 | Binary tree | [Proof and limits](binary/). For example, at each split it suffices that the gap be at least a large fixed multiple of the sum of child widths raised to any fixed power greater than one. |
 | At most $B$ children at each split | [Statement](branching/) and [unequal gaps](branching/unequal.md). The same power condition suffices for fixed $B$. The more general theorem controls widths a fixed number of generations down. |
 | Arbitrarily many children at each split | [Progression theorem](progressions/). Child sites lie within $b\ge1$ of centers $v+iG$ drawn from a progression of length $M$, with $G\ge A M b^2$. The occupied labels have uniformly bounded multiplicity of each nonzero difference. |
