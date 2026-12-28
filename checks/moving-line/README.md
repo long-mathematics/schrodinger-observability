@@ -2,6 +2,16 @@
 
 See the [working paper](../../papers/moving-line.pdf) and the [audit](../../audits/moving-line.md). The periodic trials are candidates for small observed fractions on the line by broad spatial truncation. They do not certify lower bounds.
 
+## Certified periodic examples
+
+[Persistent zeros and sine waves](sine.md) gives the small-coverage power for every fixed finite periodic input, and constructs moving detectors with certified upper bounds at three coverage fractions for any prescribed duration. To reproduce [the certificate](sine_certificate.txt) run with Python 3.10 or later, assertions enabled, and NumPy.
+
+~~~sh
+python3 sine_certificate.py
+~~~
+
+## Earlier search
+
 Run with Python 3, NumPy and SciPy, leaving assertions enabled.
 
 ```sh

@@ -63,6 +63,8 @@ For every fixed observation time, the worst observed fraction in this experiment
 
 Repeated refocusing is one way a wave might try to hide. The paper rules it out for periodic Gaussian frequency combs as bandwidth divided by period grows, even when the detector can change at every instant. The [18 numerical trials](checks/moving-line/) test more general superpositions. Their values are estimates for particular waves. The [audit](audits/moving-line.md) explains why these tests leave the limit open.
 
+[Finite periodic waves and persistent zeros](checks/moving-line/sine.md) give three rigorous upper bounds on the line. At half coverage a moving detector can see less than **12.5139%** of the energy for any prescribed duration. For each fixed finite periodic input, the optimal full-period measurement as coverage tends to zero has linear or cubic order. The cubic case occurs exactly when there is a persistent line of zeros.
+
 ### How many times must we narrow the frequency band?
 
 A wave packet can meet many other packets for a short time. If the combined density can be predicted on $M$ equal time intervals, a wave that escapes observation would give another escaping wave in a frequency band of width about $M$. Can we keep narrowing the band until ordinary spatial sampling applies?
