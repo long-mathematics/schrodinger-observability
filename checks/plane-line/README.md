@@ -18,6 +18,7 @@ python3 checks/plane-line/check_theta_rank.py
 python3 checks/plane-line/check_window_entropy.py
 python3 checks/plane-line/check_magnetic.py
 python3 checks/plane-line/check_landau.py
+python3 checks/plane-line/check_angular_prefix.py
 python3 checks/plane-line/check_projected_shells.py
 python3 checks/plane-line/check_fast_clocks.py
 ~~~
@@ -38,6 +39,7 @@ python3 checks/plane-line/check_fast_clocks.py
 | [Fixed lattice dimension](check_theta_rank.py) | [Results](check_theta_rank.out) | Symplectic transformations, quotient volumes, Gaussian ratios and phases in [the fixed-dimensional estimate](../../notes/transfer/levels/theta-rank.md) |
 | [Window entropy](check_window_entropy.py) | [Results](check_window_entropy.out) | Widths, rotations, test densities and broadening for [the entropy bounds](../../notes/transfer/levels/window-entropy.md) and [the lower examples](../../notes/transfer/levels/window-sharpness.md) |
 | [Hermite windows](check_landau.py) | [Exact results](check_landau.out) | Two-copy coefficients and radial moments for [the uniform window bound](../../notes/transfer/levels/landau.md) |
+| [Angular prefixes](check_angular_prefix.py) | [Results](check_angular_prefix.out) | Squeezed windows, Poisson kernels and the transition example in [the initial angular orders](../../notes/transfer/levels/angular-prefix.md) |
 | [Projected shells](check_projected_shells.py) | [Results](check_projected_shells.out) | Annulus geometry, Jacobians, Hermite eigenvalues and projections for [the band estimate](../../notes/transfer/levels/projected-shells.md) |
 | [Magnetic line integral](check_magnetic.py) | [Results](check_magnetic.out) | Hilbert sign, derivative, Hermite projections and Gaussian norm in [the oscillator test](../../notes/transfer/levels/magnetic.md) |
 | [Fast clocks](check_fast_clocks.py) | [Exact results](check_fast_clocks.out) | Shifted grids, variance telescope and the square-step obstruction in [the clock argument](../../notes/transfer/partitions/fast-clocks.md) |
