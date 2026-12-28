@@ -13,6 +13,10 @@ Use the unit time slab and the separated frequency tree from the [progression th
 
 The first proof uses [time rotation at one split](combs.md#2-transfer-for-one-moving-progression-with-temporal-sidebands), then controls all exceptional parents on the same detector. The second proof fixes a finite number of large Fourier coefficients before taking limits. It does not require a uniform rate of decay of the absolute coefficient tails.
 
+## A quantitative estimate for arbitrary spectra
+
+[Moving stripes](../../../checks/moving-line/stripes.md) gives a sharp time estimate for near-total concentration at one spatial phase. The choice of frequency can vary arbitrarily within a factor of two. There is also a version with bounded variation of the squared wavelength, and a consequence for complements consisting of a bounded number of narrow stripes in each period. This test uses the same period throughout a spatial slice and has no frequency-tree hypothesis.
+
 ## Linear estimates for arbitrary spectra
 
 The [tangent synthesis argument](../progressions/tangent-synthesis.md) would imply unrestricted transfer if its exponential phase obeyed the required norm bound. The four notes below study the linearized problem. The [angular review](audit-angular.md) covers these four steps.

@@ -1,0 +1,9 @@
+5000 exact commutator phases
+768 cyclic covariance tests
+1024 step functions and 53215 blocks, variation bound verified
+R=64, 2479 disjoint intervals at each of 4 thresholds
+R=79, 3780 disjoint intervals at each of 4 thresholds
+R=128, 9910 disjoint intervals at each of 4 thresholds
+R=257, 40088 disjoint intervals at each of 4 thresholds
+R=512, 159226 disjoint intervals at each of 4 thresholds
+81 line-wave sinc and phase comparisons

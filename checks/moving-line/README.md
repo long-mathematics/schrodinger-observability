@@ -10,6 +10,14 @@ See the [working paper](../../papers/moving-line.pdf) and the [audit](../../audi
 python3 sine_certificate.py
 ~~~
 
+## Time spent in moving stripes
+
+[The stripe calculation](stripes.md) tests how often a wave can place nearly all its energy near a single phase of some period in a prescribed octave. It gives a bound linear in the Fourier deficit, matching examples and a version controlled by the variation of the squared wavelength. The [test script](stripes.py) uses NumPy and compares against [this output](stripes.txt).
+
+~~~sh
+python3 stripes.py
+~~~
+
 ## Earlier search
 
 Run with Python 3, NumPy and SciPy, leaving assertions enabled.
