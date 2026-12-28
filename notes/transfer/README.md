@@ -31,6 +31,8 @@ In the tree results below the input has Fourier support in bands of radius one c
 For the last four rows the result is (V) in the indicated class. The proofs in fact bound the transported sum of the individual packet densities. It has a positive integral on every moving thick detector, which gives a positive lower bound for the original measured energy.
 
 
+A different class permits [coherent Gaussian packet sums with any fixed number of lattice directions](levels/theta-rank.md). The steps, overlap and quadratic phases may vary freely subject to convergence. For a [single one-index series](levels/theta-line.md) the error at penalty $e^s$ in (V) is at most $C/s$. The [matching examples](levels/theta-tail.md) also disprove a proposed bound on reverse relative entropy.
+
 ## What changes when the detector has spatial structure?
 
 The [detector guide](detectors/) gives observation bounds when the separated progressions above have unrestricted labels, including consecutive ones. It covers [cellwise periodic patterns](detectors/combs.md) and [signed Fourier minorants](detectors/wiener.md). Both hypotheses allow the frequencies to vary in time and space. A [separate draft](detectors/lift.md) treats arbitrary input spectra with finitely many common detector frequencies. Its nonlinear estimate still awaits review.
