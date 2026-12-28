@@ -1,5 +1,7 @@
 # Observing Schrödinger waves from thick sets in the plane: two open problems
 
+> **28 December update.** [Theorem 1 of the plane–line paper](../papers/plane-line.pdf) shows that Problem 2 is equivalent to observation on the line by arbitrary moving thick detectors. It treats some finite time and prescribed time separately. The [transfer notes](transfer/) prove restricted cases with unbounded depth and branching. The unrestricted problem remains open. [Audit](../audits/plane-line-audit.pdf) · [Checks](../checks/plane-line/).
+
 > **27 December update.** The [nested observation paper](../papers/nested.pdf) proves a strict hierarchy of prediction tests and a conditional bound that works at unbounded depth. The nested arrays are observable. [Audit and limitations](../audits/nested.md).
 
 > **26 December update.** The [frequency-band reduction](bands.md) treats short ray intervals on planar shells and on the moving line. The [cycling arrays](comb.md) defeat both adaptive tests while remaining observable. [Audit and remaining question](../audits/bands.md).

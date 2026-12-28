@@ -1,0 +1,130 @@
+\subsection{Failure of a rule allowing a different stop at every time}
+\label{sec:talbotstop}
+
+Here is a second obstruction for the same equal-coefficient examples.
+It distinguishes a predetermined block partition from a choice of
+partition made after looking at the time. It also matters whether all
+the blocks must use the same observation set.
+
+\begin{proposition}\label{prop:talbotstop}
+Use the unit inputs of Proposition~\ref{prop:fastbeat} with $S$ an
+integer multiple of $2\pi$, $N=2^{2^d}$ for integers $d\to\infty$,
+and the same conditions on $B,R$.
+For the quadratic or circle phase the full wave $u$ satisfies
+\[
+ \liminf_{N\to\infty}\ \inf_{A}\frac1S\int_0^S\int_{A_t}|u|^2\,dy\,dt
+       \ \ge\ 1-1/\sqrt{2}
+\]
+over all masks of coverage $3/4$ on translated rectangles of spatial
+length $2\pi$ and time length $b_N=o(S)$.
+Yet there are measurable dyadic sizes $s(t)\le\sqrt N$, tending to
+infinity in normalized time measure, and masks $A_I$ for the dyadic
+nodes, each covering a fraction $1-o(1)$ of every spatial interval
+of length $2\pi$ uniformly in the node and time, such that
+\[
+ \frac1S\int_0^S
+     \sum_{I:\,|I|=s(t)}\int_{(A_I)_t}|u_I|^2\,dy\,dt\longrightarrow0 .
+\]
+Here the same size is used for all nodes at a given time. The sizes
+are drawn from the iterated square roots $N^{1/4^j}$ with
+$1\le j\le\lfloor d/4\rfloor$. For each value $s$, its selected
+set of times is a union of complete grid intervals of length
+$2\pi/s^2$. In particular
+one can take $b_N=\pi/R$ in the circle setting. Intersecting each $A_I$
+with any one common detector of coverage $3/4$ retains the vanishing
+measurement and loses only $o(1)$ in the fraction covered on every
+detector rectangle.
+\end{proposition}
+
+\begin{proof}
+Write $w_B(y)=B^{-1}|g(y/B)|^2$, and let
+$T_I(t,y)=|I|^{-1/2}\sum_{k\in I} e^{iky-itk^2}$.
+Uniformly in $t\in[0,S]$ and $I$, Plancherel and disjointness of
+packet spectra give
+\[
+ \Big\|u_I(t)-\sqrt{|I|/N}\,B^{-1/2}g(\cdot/B)T_I(t)\Big\|_2
+ \le C_g\sqrt{|I|/N}\left(SN/B+SN^4/R^2\right),
+\]
+with the second term omitted for the quadratic. Indeed on each
+support the neglected phase is bounded by a constant times the
+parentheses. The squared errors sum to $o(1)$ on any partition.
+Integration against $w_B$ of any bounded $2\pi$-periodic spatial
+function equals its spatial mean, since the periodization of $w_B$
+is constant by Fourier support and has integral one on a period.
+
+For the full polynomial $T$ the time average of this spatial mean
+of $|T|^4$ is $2-1/N$. Equality of the sums and the sums of squares
+of two pairs of integers forces the unordered pairs to agree.
+Tiling the trial by full detector rectangles gives
+\[
+ \frac1S\int_0^S\int_{A_t^c} w_B(y)\,dy\,dt
+ \le \tfrac14+O(b_N/S+\|w_B'\|_1)=\tfrac14+o(1).
+\]
+Indeed replacing the weight by its cell mean costs at most
+$2\pi\|w_B'\|_1$ per unit time. Cauchy--Schwarz applied on the
+complement with measure $w_B\,dy\,dt/S$ proves the first claim.
+
+Put $\theta=t/(2\pi)\bmod 1$. Fix an integer $m\ge 4$.
+Inspect the indicated sizes $s$ in \emph{increasing} order.
+At each size mark the half-open grid cells of length $1/s^2$
+in $[0,1)$ containing a reduced fraction $a/q$ with
+$s/(2m)\le q\le s/m$. Distinct such fractions have separation
+at least $m^2/s^2$. Select the first successful size for each
+$\theta$, assigning any remaining failures to the largest size.
+Because the grids are nested, the assertion about the selected
+time intervals follows.
+
+We verify that failures have small measure. In any interval of
+length $l$ in $[0,1)$ the number of admissible reduced fractions
+at size $s$ is at least
+\[
+ c l(s/m)^2-C(s/m)\log(2s)
+\]
+with absolute $c,C>0$ for $s\ge 2m$. Indeed with $X=s/m$
+the count before imposing coprimality is
+$(3/8)l X^2+O(X)$ by summation in $q$. The count with a common
+divisor is at most the sum, for integers $2\le h\le X$, of
+$(3/8)l(X/h)^2+O(X/h)$. Use $\sum_{h\ge2}h^{-2}<1$.
+The set of previously unsuccessful times in the unit period
+is a union of at most $\sqrt s$ grid intervals, since the preceding
+size was $s^{1/4}$. Each marked cell containing such a fraction
+lies entirely in this set if the fraction belongs to it.
+Multiplying the count by $s^{-2}$ and summing the errors gives
+a decrease of at least $c/m^2$ times the unsuccessful measure,
+up to $O(\log(2s)/(m\sqrt s))$ per step. The smallest $s$ is
+at least $2^{2^{d/2}}$. Hence even with $m=\lfloor d^{1/4}\rfloor$
+the sum of errors is $o(1)$ and
+$(1-c/m^2)^{\lfloor d/4\rfloor}=o(1)$.
+The parameter $\theta$ is uniform over the trial.
+
+At a successful time, for a block starting at $k_0$, modulation and translation
+replace the summation indices by $0,\ldots,s-1$ and the spatial
+argument by $y-2k_0t$. Write $\theta=a/q+\beta$
+with $|\beta|\le s^{-2}$. The rational quadratic phase is periodic
+in the index modulo $q$. On the set
+\[
+       \{y:\operatorname{dist}(q(y-2k_0t),2\pi\mathbb Z)
+                                  \ge\pi m^{-1/4}\}
+\]
+each partial sum of the rational polynomial,
+divided by $\sqrt s$, has mean square $O(m^{1/2}q/s)$.
+Indeed all its complete periods contribute the first $q$-term
+polynomial times a geometric sum of modulus $O(m^{1/4})$ divided
+by $\sqrt s$. The incomplete period has total mean square at most
+$q/s$. Reinserting the factors $e^{-2\pi i\beta n^2}$,
+$0\le n<s$, preserves the bound up to a constant by summation by
+parts and the triangle inequality in spatial $L^2$, since these
+factors have total variation $O(|\beta|s^2)=O(1)$.
+Use the displayed set for $(A_I)_t$ and the whole line at unused times.
+The omitted fraction on each spatial period is at most $m^{-1/4}$.
+The periodization identity now bounds the sum of the model measurements
+by $O(m^{-1/2})$
+at each successful time. On the remaining times the sum is at most
+one. Restoring the $L^2$ errors proves the second assertion.
+\end{proof}
+
+Thus even when the selected blocks typically span many modes, observation
+of the full wave need not be inherited by these time-selected blocks
+after vanishingly small block-dependent deletions. The example uses
+different deleted sets for different blocks. It gives no disproof for
+an unchanged common detector.

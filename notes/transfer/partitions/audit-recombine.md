@@ -1,0 +1,38 @@
+# Independent audit of the recombination argument
+
+The periodic argument of [recombine.md](recombine.md) through (1)–(4) passes the audit. Its conclusion is a first-moment implication. This distinction is needed even for singleton intervals. For the unit-normalized Dirichlet polynomial of $N$ consecutive modes take $E_N=\{|x|\le 1/N\}$. The sum of measured singleton squares tends to zero, while the measured square of the sum stays bounded below by integrating the elementary lower bound $N^{1/2}\cos(1)$ on that arc.
+
+## Verification
+
+The analytic real part $P_r1_E$ is bounded between zero and one and has the assigned almost everywhere boundary limit. This is enough for the limit of the horizontal squared norms of $F e^{LG}$, since their integrands use only this real part. For $\rho=\Re G$ one has $2\partial_z\rho=G'$ and $\Delta(\rho^2)=2|G'|^2$, giving the stated completed square. The mean of $V=e^{\rho^2}|H|^2$ is bounded and convex, so its derivative is nonpositive. Integration against $r-r_0$ from $r_0$ to $R$ gives at most the initial mean at $r_0$, and monotone convergence in both limits proves the area estimate. On the selected height region both terms in $F'=e^{-LG}(H'-LG'H)$ are controlled with the advertised factor. All constants are independent of endpoint locations and the event.
+
+Each demodulated endpoint polynomial has positive integer frequencies, including when the interval is a singleton. Using the two endpoints prevents spillover into neighboring intervals. The partition multipliers vanish off their original intervals on the integer lattice, with bounded overlap in the scales and $1/2<rd<4$ on the support of each inverse derivative multiplier. In the pairing, only the second multiplier needs the cutoff. The full first multiplier costs just one area integral on each side by the disjoint height intervals. Reality of the cutoffs makes the conjugation on the second multiplier harmless. On the right side the conjugated endpoint polynomial has coefficient $\overline{a_k}$ at $h-k$, giving the correct modulus identity for the derivative.
+
+For nonempty terms $w>3s/4$ and $w\ge2$, so $w-1\ge3s/8$. Left endpoints are $3s/8$-separated, as are right endpoints. They need to be treated in two separate sums. The rescaled kernel family is uniformly Schwartz by $\psi$'s compact support and $s/w\le4/3$. Its Gram matrix after multiplying by $\langle z\rangle^A$ has summable rows and columns by two integrations by parts. The periodic extension of $g$ tested against $\langle z\rangle^{-A}$ is a legitimate $L^2(\mathbb R)$ vector with the stated decay off its support. This yields (3) and the tail in (4), using zero contribution at distance zero. No bound on the number of nonempty size classes is used.
+
+The first low-density cells are disjoint and cost at most $\tau$ on the event. For every retained point a dyadic arc through it has ordinary length between $1/s$ and $2/s$, even at $s=1$ on the length $2\pi$ torus. The lower Poisson bound holds throughout that arc on the near region. A point within $(T+1)/s$ suffices, irrespective of whether the nearest point exists. The constants after square roots in the far tail are harmless because the exponent in (4) is arbitrary. The order of limits is correct.
+
+For the periodic free-wave consequence, full-period orthogonality of the ordered off-diagonal frequency pairs gives a fourth moment at most two. Consequently the first-moment conclusion on the event implies vanishing squared measurement there by interpolation. One can now apply the previously checked one-density theorem after broadening the normalized periodic wave with a unit Schwartz envelope of width $B$ and taking the frequency step to be a fixed sufficiently large integer. Over a fixed space-time region of spatial length comparable to $B$ where the envelope is bounded below on its rescaled argument, the local smoothed intensity is comparable to $1/B$. For each finite polynomial one may take $B$ arbitrarily large before the sequence limit, since all model errors are then uniformly negligible. The full-period indicator repeats spatially and temporally, so its positive lower normalized area gives a positive smoothed measurement in that one range. This contradicts the one-density conclusion. Covering by a fixed whole number of periods or parabolic rescaling removes an inessential time normalization.
+
+## Spatial cell extension on the line
+
+For the smooth packet setup of [onelevel.tex](../levels/onelevel.tex) take an arbitrary partition of the integer indices into intervals separately on each unit spatial cell $Q$ and at each time. For the packet sums on that cell, vanishing
+
+$$
+\sum_Q\int_{E\cap Q}\sum_{I\in\mathcal P_Q}|u_I|^2
+$$
+
+implies vanishing $\int_E\sqrt D |u|$, with the same assertion integrated over the unit time slab. The first sum uses pointwise packet projections before restricting to cells.
+
+To see this, multiply all the functions on $Q$ by a common translated Schwartz cutoff $\chi_Q\ge1$ there of fixed bounded Fourier radius. The sum $A_Q^2=\sum_{I\in\mathcal P_Q}\|\chi_Q u_I\|_2^2$ is at most a constant times the center density $D_Q$ by local packet Bessel and moderation on neighboring cells. It is essential here that the packet projections are smooth. The broadened frequency intervals retain fixed bounded overlap after enlargement by one and can be colored into boundedly many disjoint families by a greedy interval coloring. In each family the same argument applies on $\mathbb R$, using the endpoints of the enlarged intervals so the distances of all active frequencies to the endpoints are at least one. The area computation holds by horizontal $L^2$ integration, using that all derivatives of $G$ and its real part are bounded above any positive height and the exponential factor is bounded in modulus. The mean-square monotonicity follows also by convexity and uniform boundedness, and the boundary limit by $L^2$ convergence of the analytic finite-band input and dominated convergence for the bounded real weight. For (4) use $F_0\subset Q$ and (3) on $\mathbb R$. The summed tail is bounded by $C_N T^{-N}(1+\operatorname{dist}(x,Q))^{-2}$ by taking two additional powers in (3), since $s\ge1$. Select low-density failures within $Q$, using the whole unit interval at $s=1$.
+
+By normalization and the uniform implication this gives for each $\epsilon>0$
+
+$$
+\int_{E\cap Q}|u|\le\epsilon A_Q+
+     C_\epsilon \left(\int_{E\cap Q}\sum_{I\in\mathcal P_Q}|u_I|^2\right)^{1/2}.
+$$
+
+Multiplying by $\sqrt{D_Q}$, summing and using Cauchy–Schwarz proves the assertion. Neither the number of intervals nor any common choice across cells enters the bound. The argument also accommodates a fixed number of distinct choices on measurable parts of each cell.
+
+I also checked the later proof of (5)–(7) now in [recombine.md](recombine.md). The alternative deletion $|u|>1$ in (5) has vanishing area and leaves a squared observation bounded by the first moment. A smooth unit partition can be chosen identically one on all sufficiently narrow individual frequency bumps by taking the base cutoff with a central plateau and normalizing its integer translates. Uniform lower bounds through the slightly enlarged spatial range follow from continuity and positivity of the envelope modulus on the given compact interval. In (6) the stated real-frequency argument with enlarged supports is valid even for noninteger fixed $C$. For the frequency-domain integration of the Cauchy–Riemann equation one can multiply by $e^{r\xi}$ on compact frequency intervals before taking the uniform horizontal bound. The convexity calculation using spatial cutoffs is also valid. Formula (7) then follows by the unit-cell extension above.

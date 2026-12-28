@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hx}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\gh}[1]{\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/#1}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{Adversarial audit of the planar reduction}
+\author{Internal AI review of the plane--line reduction}
+\date{27 December 2026}
+\hypersetup{pdftitle={Adversarial audit of the planar reduction},pdfauthor={Internal AI review}}
+\begin{document}
+\maketitle
+\noindent\textbf{Verdict.}
+The equivalence in Theorem 1 survived the checks below. The draft
+does not establish observability for all thick sets or produce a
+counterexample. The first unsupported strengthening of its main
+estimate is (U) in Section 8. It is sufficient for a solution.
+Its necessity is unknown. The audit used separate AI proof,
+counterexample and adversarial review efforts. The conclusions
+are provisional, with no formal proof or independent human review.
+
+\section{Which implications were checked?}
+\paragraph{Some finite time.}
+For unit lattice squares and fixed coverage $\eta$, failure of a
+uniform estimate at all times gives shrinking spectral shells via
+the sine cutoff. A shell lower bound $b$ at squared-energy width $\delta$ gives
+$\sqrt b\le\sqrt{2{\cal M}_T}+2\pi(1+\sqrt b)/(\delta T)$
+for arbitrary unit data.
+The estimate is useful only for sufficiently large $T$. Conversely,
+unit shell trials of mass and width at most $n^{-3}$ have physical
+integrals at most $2n^{-2}+(2/3)n^{-3}$ on $[0,n]$.
+Disjoint finite lattice boxes with exterior integrated losses below
+$1/n$ suffice for a single bad detector. Unit-cell coverage gives
+translated side two at fraction $\eta/4$. The argument also works
+if admissible patterns are approximated from above within the open
+cell interiors. Boundaries have zero area.
+
+\paragraph{Circle calculation.}
+On the positive sector the other factor is
+$(\xi_x+\sqrt{R^2-k^2})/(2R)$. The change of variables contributes
+$2R$ to area and $\sqrt{2R}$ to amplitude. With
+$h=\sqrt{R^2-k^2}$ and $\tau=-p_R(k)+w$, the full symbol becomes
+$wh/R+w^2/(4R^2)$. This checks both derivatives of the cutoff.
+A cutoff of duration $S$ gives error $O(S^{-1}+R^{-2}S^{-2})$,
+and projection to width $S^{-1/2}$ changes the state by
+$O(S^{-1/2})$ in norm. In the forward direction the averaged
+squared Duhamel error is at most $S^2\|e\|_2^2/3$.
+Starting times are selected with mass $\|v(t)\|_2^2dt$,
+whose total is one. This avoids division by an unweighted
+small slice. Actual lower bounds for (G) quantify over all
+sufficiently large radii. Its negation permits requiring $R\ge n$
+on trial $n$. A positive bound on one duration bounds all
+larger durations up to a factor two by subdivision.
+
+\paragraph{Coverage after rotation.}
+A rotated square of side $3L$ contains an old square of side
+$3L/\sqrt2\ge2L$, hence at least one full lattice cell.
+The path from a planar lattice failure to a moving failure sends
+$(L,\eta)$ to $(3L,\eta/9)$ and then $(6L,\eta/72)$.
+Conversely the travelling product preserves translated parameters.
+No lower bound on a single time slice follows just from (G)'s
+rectangular hypothesis.
+
+\clearpage
+\section{Stress tests of the dense block estimate}
+Theorem 3 requires no gaps, sparsity, special coefficient phases
+or minimum block mass. The following issues could otherwise introduce
+dependence on the bandwidth $H$ or the number of blocks.
+
+\paragraph{Local norms and analytic propagation.}
+The disjoint unit bins need no smooth boundaries. Insert a smooth
+cutoff equal to one on each bin \emph{after} taking its projection.
+A kernel of decay order 16 absorbs the input square weight of
+order 20 by Cauchy--Schwarz. A spatial Schwartz bump with compact
+Fourier support recovers the square sum by bounded overlap.
+After the shear $y=z+p'(v)t$, multiplication by
+$e^{it(p(v)-vp'(v))}$ gives $-B_v$ as temporal frequency. Downward
+continuation thus damps the spectrum. The denominator has its pole
+in the opposite half-plane. The Poisson estimate on the exceptional
+set uses a length-$h$ interval containing a point of low Poisson
+density. It holds even as $h$ tends to zero. The approximation by
+tangent exponentials is uniform because $W^{j-2}\|p^{(j)}\|_\infty$
+stays bounded for $j\ge2$ and $W\lesssim H$. The Gaussian width and
+the number of exponentials are fixed before the sequence limit.
+
+\paragraph{Choosing the filters after the shift.}
+Every nonsingleton support at one step is covered by four shorter
+intervals. Its \emph{current residual} squared mass is at most
+$4q$. For the sum over later rows one must include the residual
+factor at that step. The reverse order of the two rows costs a
+factor two. A singleton contributes no off-diagonal entry.
+The total loss in diagonal coefficients is at most $q$.
+Rounding or smoothing uses one shifted grid for all tests. A given
+packet can incur the large rounding error only on a fixed
+boundary event of probability $O(\alpha+1/P)$, $P=\sqrt H$.
+This argument allows the tests to depend on the shift.
+
+\paragraph{Small masses, support and overlap.}
+For $p_I>0$, Jensen gives
+$f_I^{-1}\le1+\kappa_\delta*a_I^2/p_I$.
+In the sheared variables the cost of translating the averaging
+kernel is at most $C(1+|w|/P)^{60}p_I$ on the original rectangle.
+For fixed $\delta$, both probability kernels have this moment.
+Taking $P\to\infty$ first removes the dependence on $\delta$
+in the integrated reciprocal bound. Empty blocks give zero.
+The Fourier width of $f_J$ is $\delta P$ in space and
+$\delta P^2$ in the tangent time coordinate. In the ordinary
+time coordinate the latter assertion could fail. The signed
+shift in a mixed product is $-p'(c_J)a+O(P^2)$ when the
+spatial output is shifted by $a$. This gives the chord condition
+in the proof. Removing only boundary packets of the first factor
+for adjacent blocks costs $O(\sqrt\delta)$ with a constant
+independent of $q$. After that removal the chord derivative
+has modulus at least $c|\zeta|$, with $|\zeta|\ge\delta P$.
+The resulting overlap may depend on $\delta$.
+
+\paragraph{Limit order.}
+After normalization $p_*=1$, take $H\to\infty$ at fixed $q,\delta$
+and fixed approximation tolerances. Send the approximation errors
+to zero for those parameters. The limiting diagonal bound is
+$C\sqrt\delta+C_\delta\sqrt q+Cq$. Send $q$ to zero, then
+$\delta$ to zero. For losses of a fraction $\gamma$ of a spatial
+cell the conversion to full energy costs $O(\gamma^{-1/2})$.
+Choose $\gamma$ tending down only after vanishing for every fixed
+$\gamma$. No rate uniform in iterated depth follows.
+
+
+\clearpage
+\section{The transfer, fixed time and dimensions}
+\paragraph{Why two frequency splits are used.}
+The first shear can have a center of order $R$. There the third
+derivative is of order $R^{-1}$. A refinement of width
+$o(\sqrt R)$ alone can still give a large error $SW^3/R$.
+For example $W=R^{2/5}$ and fixed $S$ do so around $a=R/5$.
+This objection led to the second split. The resulting
+$W=O(R^{1/4})$ gives row freezing error $O_L(R^{-1/2})$
+and quadratic approximation error $O(R^{-1/8})$ on
+$S\le R^{1/8}$. Long trials may be shortened to this scale while
+their durations still diverge.
+
+Each split uses a single shift across all working tiles. Their
+midpoint masses sum to $O_L(H S)$ by spatial translation bounds and
+unitarity. Since the selected Fourier projection has nonzero squared
+norm and observation divided by that norm no larger than the summed
+fraction, normalization is harmless. The spatial Chebyshev deletion
+on each time slice loses at most $\gamma L$ per lattice cell and
+$2\gamma L$ per translated interval, also after any shear. Two
+splits therefore leave at least $\eta/2$ on the original translated
+rectangles. This conclusion would not follow just by deleting a small
+fraction of each coarser space-time tile.
+
+The final shear shifts a length-$2L$ interval by at most $L/2$
+over a detector row. Its copies contain a common length-$L$
+interval. The mean of the averaged mask on the longer interval
+is at least $\eta/4$, so threshold $\eta/8$ leaves at least
+that fraction. The time dilation by $\beta\in[1,2]$ allows
+restriction back to a prescribed $T$ with cost at most two.
+
+\paragraph{Fixed physical time.}
+The stationary calculation gives no converse at a prescribed time.
+For the direct proof the Hardy area identity integrates
+$r|\xi|^2e^{-2r|\xi|}$ to $1/4$ for $\xi\ne0$.
+The bad Poisson-density term uses the derivative at half the height,
+which costs a factor four in this area identity. The dyadic height
+intervals have disjoint interiors. To pass to compact annuli one
+approximates a quotient by the heat difference and retains the
+difference as a factor. A scalar approximation error per annulus
+without this factor might have divergent sum.
+
+The initial window has width $M=\sqrt R+R\sqrt\epsilon=o(R)$
+and $\epsilon R/M\to0$. Both the observation and the second moment
+divided by $R^2$ enter the selection. The change to $\rho=\xi_x^2+k^2$
+has Jacobian $2\xi_x$, giving $\|b\|_2^2=\int(R/\xi_x)|\widehat f|^2$.
+The estimate for $\partial_\rho b$ uses the selected moment
+\emph{after} normalization. With positive-sign temporal transform
+the limiting phase shift is $-rs$ and hence recovers $\chi(s)$.
+The endpoint strips cost $2\alpha\|b\|_2^2$ before selection.
+The new duration $RT/\sqrt\lambda$ differs from $T$ by $o(1)$
+uniformly on the retained support.
+
+\paragraph{Higher dimensions.}
+In the reverse embedding the longitudinal width $w$ can be chosen
+between $1+\sup|h-h_0|$ and $R$ in asymptotic order. Its terminal
+time leakage is bounded by $O(w/R)$ after integration against the
+Schwartz weight. In transverse dimension at least two, the chord
+equation can leave a continuum of centers. This limits the
+higher-dimensional conclusion to $(G_d)$ and the product implications.
+
+\clearpage
+\section{Two alternate proof attempts and their obstructions}
+\paragraph{A single quadratic test window on the line.}
+After the parabolic dilation in Section 8, (U) would yield the
+full energy on the unchanged measured set for blocks of width
+at most two in the original coordinates. The proved estimate
+controls the minimum of this energy and a fixed multiple of
+the midpoint mass. The two-packet example gives squared product
+integral at least $cP$ while $p_Ip_J\le1$. It tests the exact
+step where the proof uses $|f_Ju_J|\le C_\delta\sqrt{p_J}$.
+This calculation puts no lower bound on cancellation on a common
+detector. It cannot decide (U).
+The translation reformulation (V) first truncates the Fej\'er
+kernel tail in the modulated sum, where the local bound is uniform.
+Shifting the input before truncating could bring in distant
+uncontrolled mass. Only finitely many convolutions are needed
+at each fixed translation range.
+
+\paragraph{The second edge of the recurrence argument.}
+In Section 6 of \emph{Ray recurrence and a telescoping interference
+bound}, write $h=h^D h^B$ for the two decreasing cutoffs, applied
+to the packet mass $D$ and a monotone majorant $B$. The contribution
+from changing the latter on a parent--child edge is
+\[
+ h_J^D(h_I^B-h_J^B)
+ \ \le\ C\ind_{\{D_J\le 2\delta\lambda\}}
+                         (B_J-B_I)/(q^2\lambda^2).
+\]
+After localization to $\lambda\asymp D$, the available cost on
+a maximal small subtree rooted at $R'$ is exactly
+$\sum D_I(B_J-B_I)=D_{R'}B_{R'}$ when the formal leaf
+correction is counted. Indeed each leaf contributes its mass
+times the total decrease along its path. Superadditivity then
+leaves the bound $C\delta D\,\mathcal T/q^2$ in expectation.
+Here $\mathcal T$ is the draft's average of the path maxima of
+$r_I/a_I^2$, where $r_I=D_I/D$ and $a_I$ is a ray average of
+the weighted share. The draft exhibits observable arrays with
+divergent ratios. Thus treating the ratio as bounded has no general
+justification. The unrestricted raw square in the new note instead
+pays at least $c q\log N$ on broad envelopes. Many charged levels
+are away from their own density ranges. No objection to a
+selected-level error decomposition follows.
+
+\paragraph{Interference and nested trials.}
+Proposition 6 charges actual spatially filtered products to
+increments of $\sum_{B\subset I}D_B\min(a,D_B/D_I)$.
+The degree bound enters when a terminal mass can be charged by
+multiple edges of a split. In Proposition 7, choosing a different
+spacing at each instant permits order one cost per scale.
+Proposition 8 uses the same coefficients on every trial.
+Its reduced fractions are sufficiently separated that their
+marked cells are distinct. The total rounding error in the
+success recurrence tends to zero since successive sizes are
+fourth powers. At a successful time the deleted sets translate
+by $2k_0t$ depending on the block. For a common detector the
+opposite bound follows from the exact variance $(s-1)/N$ and
+the sum over all dyadic $s\le\sqrt N$. This rules out treating
+separate deletions at time-selected scales as a single detector.
+The smallest selected bandwidth need not be bounded.
+
+The sparse-band draft requires $G\ge4W$, polynomially bounded
+$H/W$ in $G/W$ and $|J|\ge c/G^2$ for its separation theorem.
+Its return to full observation additionally needs control of
+$W^2|t-\tau(t)|$ and of the sampled time distribution.
+A collection of successful short trials with unverified weights
+does not supply these hypotheses. The proof of Theorem 3
+rederives the filter argument it uses.
+
+
+\clearpage
+\section{Periodic test, source comparison and reproduction}
+\paragraph{One fixed irrational direction.}
+Corollary 5 uses periodic \emph{sets} with data on $\R^2$.
+The center $r_N e$ has no lattice constraint. For the indicated
+direction, $|m_2+\sqrt2 m_1|\le\sqrt3|m|$ gives
+$|m\cdot e^\perp|\ge 1/(3|m|)$.
+Intersecting enlarged copies would force
+$N^2/3\le C(Z+\ell)(2r_NS+C(Z+\ell))$.
+The right side is $o(N^2)$ since the trial and tail tolerance
+are chosen before $N$. The enlarged margins exceed the diameter
+of a side-$2\ell$ square. A smaller aligned square of side
+$\ell$ gives the factor $1/4$ in coverage. Compact Fourier
+approximations at each trial fit even very slowly growing $b_N$.
+The cutoff comparison at the end of Section 7 uses thresholds
+for a countable list of durations. It requires no monotonicity
+in the prescribed function $F$.
+
+\paragraph{Comparison as of 27 December 2026.}
+The following are scope checks, independent of the proofs of
+Theorem 1 and Corollary 5.
+\begin{itemize}
+\item[$\bullet$] \href{https://doi.org/10.1016/j.jfa.2004.02.001}{Miller}
+gives the resolvent framework. Martin and Pravda-Starov
+(\ax{2007.04096}, Theorem 2.6) give a necessity result.
+Huang, Wang and Wang
+(\href{https://doi.org/10.1007/s00220-022-04454-2}{Commun. Math. Phys.})
+and Su, Sun and Yuan
+(\href{https://doi.org/10.1016/j.jfa.2024.110695}{J. Funct. Anal.})
+give the relevant static line results, including short time in the
+latter. The detector here may vary arbitrarily with time.
+\item[$\bullet$] Le Balc'h and Martin (\ax{2304.08050}) and Burq and Zhu
+(\ax{2509.23965}) treat periodic or torus settings.
+Corollary 5 needs a common lower bound as periods and masks vary.
+Green and Kleinhenz (\ax{2604.11695}) impose comb geometry.
+Le Balc'h and Yu (\ax{2602.18371}) use decaying scales.
+Saucedo and Tikhonov (\ax{2603.21950}) require lacunary spectra.
+None of those additional hypotheses follows in the present reduction.
+\item[$\bullet$] Kim and Ko (\ax{2511.04503}) study weighted upper estimates.
+Cairo and coauthors (\ax{2611.22465}) exhibit power losses for local
+Mizohata--Takeuchi estimates. Large weighted ratios alone cannot
+force almost all the normalized energy into a complement obeying
+every cell constraint.
+\item[$\bullet$] Long's \hx{2612.07742v2} and \hx{2612.07763v2},
+the \gh{notes/bands.md} prediction hypothesis and the period
+comparison in \gh{audits/strips.md} were also checked.
+The \href{https://github.com/openai/math/blob/main/history.md}{OpenAI mathematics index}
+was reviewed through December 25. This bounded search found no
+matching resolution. It does not establish priority.
+\end{itemize}
+\paragraph{Reproduction.}
+The source archive includes three diagnostic scripts and their outputs.
+The rational tests checked 2,525 phase identities and 12,262 admissible
+charge inequalities. The grid calculations use shifted and refined
+quadrature with a normalization check. Both original December 27
+drafts' scripts also reproduced their reference outputs. The
+computations test finite instances and signs. All limiting arguments
+are analytic.
+\end{document}
+

@@ -1,0 +1,18 @@
+720 filter budgets checked, including singleton and diffuse cases
+17640 pair probabilities and overlap cancellations checked in exact arithmetic
+167034 box sweep tests, largest overlap/(1+P/|zeta|) 11.785714285714286
+640 iteration depth bounds verified
+1050 crowding inequalities by exact subset enumeration
+162 anchor lists and 6794 anchor/shift tests verified
+241866 one-sided overlap tests, maximum ratio to B*(1+P/|zeta|) 29.485714285714284
+100 shell telescopes, largest squared sum 0.3267349758086404
+tones    c=N^-3           c=1              c=2pi
+    4    0.0756397134     0.5103992579     0.5000000000
+    8    0.0392101707     0.5064369925     0.5000000000
+   16    0.0198181573     0.5054296097     0.5000000000
+   32    0.0099375184     0.5024294088     0.5000000000
+   64    0.0049723792     0.5010892548     0.5000000000
+  128    0.0024866443     0.5005691156     0.5000000000
+  256    0.0012433790     0.5002827372     0.5000000000
+  512    0.0006216966     0.5001420727     0.5000000000
+ 1024    0.0003108492     0.5000710093     0.5000000000

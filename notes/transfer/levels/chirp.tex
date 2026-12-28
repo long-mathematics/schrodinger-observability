@@ -1,0 +1,325 @@
+\section{A translation estimate for quadratic chirps at arbitrary periods}
+\label{sec:chirps}
+
+Here we verify the translation test on a class of coherent arrays
+with arbitrarily many modes. Both the period and the quadratic phase
+of the coefficients can change with the number of modes. This includes
+many choices giving strong, repeated refocusing.
+
+\begin{theorem}\label{thm:chirps}
+Fix a nonzero Schwartz function $F$ on the line, normalized by
+$\|F\|_2=1$. For $N\to\infty$, $L>0$, $\alpha\in\mathbb R$, write
+\[
+ Z_N=\sum_{n\in\mathbb Z}|F(n/N)|^2,\qquad
+ P(t,y)=Z_N^{-1/2}\sum_{n\in\mathbb Z}F(n/N)
+    e^{\pi i\alpha n^2-4\pi^2it n^2/L^2+2\pi iny/L}.
+\]
+Put $J=[-1/2,1/2]$. Then, uniformly in $L,\alpha$,
+\begin{equation}\label{eq:chirp}
+ \lim_{K\to\infty}\limsup_{N\to\infty}\sup_{L,\alpha}
+ \int_J\!\int_0^1\!\int_{-1}^1
+  \left(|P(t,Lx+w)|^2-K|P(t,Lx)|^2\right)_+
+        \frac{dw}{2}\,dx\,dt=0 .
+\end{equation}
+The same conclusion holds with $Lx$ replaced by $y$ and $dx$
+replaced by $dy$ on the whole line, for the exact free evolution of
+the unit input $B^{-1/2}g(y/B)P(0,y)$, along sequences with
+$B/L\to\infty$ and $B/(1+N/L)\to\infty$. Here $g$ is a fixed
+unit Schwartz function with compact Fourier support.
+\end{theorem}
+
+The positive part in \eqref{eq:chirp} is taken before averaging
+the shift. By Jensen this implies the version with the shift
+average inside the positive part, equivalently the inequality
+for every common measurable test set. The theorem requires a
+fixed profile $F$ and imposes no sign or reality condition on it.
+
+\begin{proof}
+Use the $2\pi$ Fourier convention in this section for the auxiliary
+one-dimensional Fourier transforms.
+Write $b=N/L$ and $\theta=\alpha-4\pi t/L^2$.
+The spatial mean of $|P|^2$ is one.
+We may work along sequences with $K,N\to\infty$ and
+$b\to b_0\in[0,\infty]$. If $b_0=0$, the spatial mean square of
+$\partial_yP$ is $O_F(b^2)$ by Riemann sums, so Cauchy--Schwarz
+gives \eqref{eq:chirp}. Otherwise suppose the expression stays
+above a fixed $d>0$ and take $b$ bounded below.
+
+\paragraph{A small time average.}
+Choose $\sigma$ uniformly in a fixed interval $[0,\sigma_0]$
+with $\sigma_0>0$ small, and evaluate both fields at
+$t+\sigma/(4\pi b^2)$. The change in the integral is at most
+$2\sigma_0/(4\pi b^2)$ because the integral in $x,w$ is at most
+one at every time. Choose $\sigma_0$ so the new expression is
+at least $d/2$. This replacement changes $\theta$ to
+$\theta-\sigma/N^2$.
+
+\paragraph{Lattice formula.}
+Define the Schwartz function
+\[
+ A_F(p,q)=\int_{\mathbb R}
+   F(s+p/2)\overline{F(s-p/2)}e^{-2\pi iqs}\,ds,\qquad
+ S_\sigma(p,q)=(p,q+\sigma p).
+\]
+At base time $t$ form the determinant-one lattice
+\[
+ \Lambda=\{(h/N,N(m-\theta h)): (h,m)\in\mathbb Z^2\}.
+\]
+Poisson summation in the second index of the squared polynomial
+gives the intensity at the shifted time as
+\begin{equation}\label{eq:chirplattice}
+ \frac N{Z_N}\sum_{h,m\in\mathbb Z}(-1)^{hm}e^{2\pi ihx}
+          A_F\big(S_\sigma(h/N,N(m-\theta h))\big).
+\end{equation}
+Indeed for a difference $h$ the midpoint of the two indices
+runs over $\mathbb Z+h/2$. The shift by $h/2$ accounts for the
+sign. Also $N/Z_N\to1$.
+
+\paragraph{Two small exceptional sets when $b\to\infty$.}
+Here and below $p=h/N$, $q=N(m-\theta h)$ denote the coordinates
+of a primitive lattice vector. We may change its sign to take
+$h>0$, since $h=0$ gives $|q|\ge N$.
+For fixed $C\ge1$, $a>0$ and $0<\varepsilon<1$, the set of
+base times having such a vector with
+\[
+   |q|\le C,\qquad 0<p\le\varepsilon,\qquad h/L\ge a
+\]
+has measure at most
+\begin{equation}\label{eq:chirpcount}
+ C_1(C)\big(\varepsilon+(ab)^{-1}\big)
+\end{equation}
+for $b$ sufficiently large in terms of $C,a$.
+In fact centers determined by $\theta=m/h$ for distinct reduced
+fractions of denominator at most $D$ are spaced by at least
+$L^2/(4\pi D^2)$ in time. For $h\le L$ the possible intervals
+have radius at most $C L^2/(4\pi Nh)\le C/(4\pi ab)$ and
+only boundedly many centers can occur. For $h>L$ group
+$H<h\le 2H$ with $H=2^j L$, $j\ge0$. There are $O(H^2/L^2)$
+centers in the slightly enlarged trial and radii at most
+$CL^2/(4\pi NH)$. The sum is $O_C(\varepsilon)$.
+
+The same argument shows that existence of a vector of length
+$\lambda\le\varepsilon$ with $h/(L\lambda)\ge a$
+costs at most $C_2(\varepsilon+(ab)^{-1})$ in measure.
+Indeed in the range $h\le L$ use $|q|\le\lambda\le h/(aL)$
+to obtain the same radius bound. For $h>L$ use $|q|\le1$.
+
+For precision, discard the events in both estimates with
+$C=j$, $a=1/j$ and $\varepsilon=\varepsilon_j$, for positive
+integers $j$ up to a bound tending sufficiently slowly to infinity.
+First choose the $\varepsilon_j$ so the sum of all their costs
+from the first terms is below $d/16$. Then make the bound grow
+slowly enough that the other costs total at most $d/16$.
+The remaining times have the following properties along any
+subsequence of chosen base times. Every bounded primitive vector
+whose first component tends to zero has $h/L\to0$.
+If its length $\lambda$ tends to zero then $h/(L\lambda)\to0$.
+When $b_0<\infty$ no discarding is needed and only the first
+property is asserted, immediate from $h/L=bp$.
+
+Since the spatial and shift integrals averaged over $\sigma$ are
+at most one, we may select a base time at each step obeying
+these requirements for which that average is at least $d/4$.
+Pass to a subsequence on which the shortest lattice length
+$\lambda$ has a limit.
+
+\paragraph{Compact lattice shapes.}
+Suppose first $\lambda$ stays bounded below. Complete a shortest
+vector to an oriented lattice basis and reduce the parallel
+component of the other vector modulo the shortest. Its perpendicular
+component has length $1/\lambda$ and its parallel component has
+length at most $\lambda/2$. This also bounds $\lambda$ above
+by minimality. The basis matrices $D_N$ therefore converge on a
+subsequence to a determinant-one matrix $D$.
+Write the corresponding integer columns as $(h_i,m_i)$, $i=1,2$,
+and $H=(h_1,h_2)$. The parity in \eqref{eq:chirplattice} in these
+coordinates is $(-1)^{jk+\ell_1 j+\ell_2 k}$ for the lattice index
+$(j,k)$ and a pair $\ell$ of bits, which may be fixed on a subsequence.
+Indeed the mixed coefficient of the product $hm$ is odd by the
+determinant. Thus \eqref{eq:chirplattice} is $N/Z_N$ times
+\[
+ \Phi_{S_\sigma D_N}(z)=\sum_{j,k\in\mathbb Z}
+    (-1)^{jk} e^{2\pi i(j z_1+k z_2)}
+             A_F(S_\sigma D_N(j,k)),\qquad z=xH+\ell/2\bmod1 .
+\]
+These functions converge uniformly on the torus and on our
+$\sigma$ interval, by Schwartz decay.
+The law of $z$ converges to Haar measure there.
+In fact $H$ is primitive, $|H|\to\infty$ since the first row of
+$D_N$ is $H/N$, and any fixed nonzero integer vector eventually
+has nonzero scalar product with $H$. Pass also to a weak limit
+$\nu$ of the law of the independent torus shift $wH/L$.
+For any integer vector $n$ with $(Dn)_1=0$ we have
+$n\cdot v=0\bmod1$ for $\nu$-almost every $v$, by the first
+property of the selected times, applied to a primitive generator.
+
+It suffices to prove that for almost every $(\sigma,z,v)$
+under interval measure, Haar measure and $\nu$,
+\begin{equation}\label{eq:chirpzero}
+             \Phi_{S_\sigma D}(z)=0
+             \quad\Longrightarrow\quad\Phi_{S_\sigma D}(z+v)=0 .
+\end{equation}
+Indeed, first replace $K$ by any fixed smaller $K_0>0$,
+use uniform convergence and convergence of the product laws,
+then let $K_0\to\infty$ by dominated convergence.
+
+\paragraph{Zeros of the theta series.}
+Let $W(p,q)f(s)=e^{2\pi iq(s-p/2)}f(s-p)$,
+so $A_F(p,q)=\langle F,W(p,q)F\rangle$, linear in the first entry.
+For every determinant-one matrix $D$ there is a unitary $U_D$
+preserving Schwartz space in both directions, commuting with reflection,
+and satisfying $U_DW(v)U_D^{-1}=W(Dv)$. To see this, the lower
+shear $S_c$ uses multiplication by $e^{\pi i c s^2}$, the
+diagonal $(a,1/a)$ uses $|a|^{-1/2}f(s/a)$, and the quarter turn
+$(p,q)\mapsto(q,-p)$ uses the Fourier transform. Direct substitution
+checks each formula, and row elimination factors $D$ into these
+matrices. Put
+\[
+ T_z(f)=\sum_{n\in\mathbb Z}(U_D^{-1}f)(z_2+n)e^{2\pi i n z_1}.
+\]
+This nonzero tempered distribution depends on the chosen
+representatives of $z$ up to a constant of modulus one.
+By the covariance just proved and Poisson summation,
+\[
+ \Phi_{S_\sigma D}(z)=
+        |T_z(e^{-\pi i\sigma s^2}F(s))|^2 .
+\]
+Indeed at the identity matrix the sum in $k$ enforces
+$s=z_2+j/2+n$ in the ambiguity integral and leaves the square
+of the displayed series. Also,
+\[
+ T_z(W(D(j,k))f)=(-1)^{jk}e^{2\pi i(jz_1+kz_2)}T_z(f),
+ \qquad T_z(f(-\cdot))=T_{-z}(f).
+\]
+Both follow by changing the summation index.
+
+The expression inside the squared modulus is holomorphic for
+$\operatorname{Im}\sigma<0$, continuous up to the boundary and
+of polynomial growth there and inside. These claims follow from
+the Schwartz seminorms of the multiplier times $F$.
+By boundary uniqueness it either vanishes on a null set of
+real $\sigma$ or vanishes identically. For the latter assertion
+divide by a large power of $1+i\sigma$ and apply the logarithmic
+submean inequality for a bounded analytic function.
+In the identical-zero case the distribution $F T_z$ annihilates
+all even smooth compactly supported tests away from zero.
+Indeed such tests are smooth compactly supported functions of $s^2$
+and Fourier inversion applies, using the polynomial growth.
+
+Suppose first that the first coordinates of $D\mathbb Z^2$
+are dense. Every $T_z$ has full real support by its translation
+law and nonvanishing as a distribution. If the preceding
+identical-zero case holds, then on any interval away from zero
+where $F$ is nonzero we have
+$T_z=b_*T_{-z}$ with $b_*(s)=-F(-s)/F(s)$.
+Shrink the interval to one on which $b_*$ does not vanish,
+possible by full support. For $n\in\mathbb Z^2$ with
+$p=(Dn)_1$ sufficiently small, applying the translation law
+to tests supported along with their translates in this interval
+gives
+\[
+                  b_*(s+p)=e^{4\pi i n\cdot z} b_*(s).
+\]
+Here the multiplier identity holds pointwise because
+$T_{-z}$ has full support.
+For a fixed sequence $|n|\to\infty$ with $(Dn)_1\to0$
+this forces $e^{4\pi i n\cdot z}\to1$.
+The set of such $z$ is Haar null by integrating over that set
+and using the Riemann--Lebesgue lemma. Thus
+\eqref{eq:chirpzero} holds in the dense case.
+
+Otherwise a primitive integer vector $n$ gives a vertical
+lattice vector. Choose a new oriented integer basis with second
+column $n$, so the matrix now has the form
+$\left(\begin{smallmatrix}a&0\\c&1/a\end{smallmatrix}\right)$.
+In the series for $\Phi$ this replaces $z$ by the transpose
+basis change followed by a possible half-period translation, by
+the same parity calculation as before. It preserves Haar measure.
+The transformed shift has second coordinate zero modulo one.
+For this triangular matrix, using the dilation and shear above,
+the terms in the series inside the modulus have coefficients
+of modulus $|a|^{1/2}|F(a(z_2+j))|$ and $\sigma$ frequencies
+proportional to $a^2(z_2+j)^2$. These frequencies are all
+distinct unless $2z_2$ is an integer, a null exceptional set.
+If the series vanishes identically in $\sigma$, each coefficient
+vanishes by averaging against its frequency, since the series
+is absolutely summable. This persists under arbitrary changes
+of $z_1$. Boundary uniqueness now proves \eqref{eq:chirpzero}
+also in this case.
+
+\paragraph{Degenerating lattice shapes.}
+Finally let $\lambda\to0$ with primitive shortest vector
+$(p,q)=\lambda e$, $|e|=1$, $p=h/N>0$.
+The contribution of all vectors outside this line to
+\eqref{eq:chirplattice} is $O_M(\lambda^M)$ uniformly in $x,\sigma$
+for every $M$. Indeed a parallel row indexed by $j\ne0$
+has perpendicular distance $|j|/\lambda$ and spacing $\lambda$,
+and the bounded shears preserve comparable lengths. Sum a
+Schwartz bound first on each row and then in $j$.
+For the remaining line put
+\[
+ G_{\sigma,e}(s)=
+       \mathcal F_{\tau\to s}\big[A_F(\tau S_\sigma e)\big].
+\]
+These functions are nonnegative Schwartz probability densities,
+continuous in $(\sigma,e)$ in the Schwartz topology.
+For $e=(a,c)$ with $a\ne0$, changing variables in the ambiguity
+integral gives explicitly
+\[
+ G_{\sigma,e}(s)=\frac1{|a|}
+   \left|\mathcal F\!\left[e^{-\pi i(c/a+\sigma)r^2}F(r)\right]
+                               (s/a)\right|^2 .
+\]
+The assertions extend by continuity to $a=0$.
+Poisson summation on the short line yields, apart from the
+factor $N/Z_N$, a periodization
+\[
+        \lambda^{-1}\sum_{j\in\mathbb Z}
+        G_{\sigma,e}((j-hx-hm/2)/\lambda).
+\]
+The displacement in this variable is $-wh/(L\lambda)$.
+Pass to a limit of $e$ and $h/(L\lambda)$.
+When $b\to\infty$, the latter limit is zero by the second
+property of our selected times. Otherwise it is $b_0 a$
+with $a$ the limiting first coordinate of $e$.
+
+Again first use a fixed $K_0<K$. The sum of the positive parts
+bounds the positive part of the sum. Since $h$ is a nonzero
+integer the spatial integral unfolds, giving in the limit
+at most the average in $\sigma,w$ of
+\[
+ \int_{\mathbb R}\!
+       (G_{\sigma,e}(s-w\gamma)-K_0G_{\sigma,e}(s))_+\,ds ,
+\]
+where now $e$ is the limiting direction and $\gamma$ the limiting
+displacement coefficient. Uniform Schwartz bounds justify this
+limit. For $\gamma=0$ the integral is zero once $K_0\ge1$.
+Otherwise $a\ne0$. In the explicit formula the Fourier integral
+is a lower half-plane analytic function of $\sigma$ as before.
+If identically zero, reflection of the integrand in $r$ forces
+\[
+       F(r)e^{-2\pi i rs/a}+F(-r)e^{2\pi i rs/a}=0
+       \qquad (r\ne0).
+\]
+For fixed $r\ne0$ with $F(r)\ne0$ this holds for at most countably
+many $s$. Thus $G_{\sigma,e}(s)>0$ for almost every $(\sigma,s)$.
+Sending $K_0\to\infty$ gives zero by dominated convergence.
+This contradicts the selected lower bound and proves
+\eqref{eq:chirp}.
+
+\paragraph{The line realization.}
+For the stated inputs the packet supports are disjoint for
+large $B/L$, giving exact normalization. By Plancherel replacing
+the evolved wave by $B^{-1/2}g(y/B)P(t,y)$ costs
+$O_{F,g}(b/B+B^{-2})$ in $L^2(dy)$ on $J$.
+Indeed the phase difference on the $n$th packet is
+$O_g(|n|/(LB)+B^{-2})$, and the normalized second moment of
+$n$ is $O_F(N^2)$. The translated envelope can also be replaced
+by the original envelope for $|w|\le1$, at cost $O_g(B^{-1})$
+by disjointness and the derivative norm of $g$.
+The periodization of $B^{-1}|g(y/B)|^2$ at period $L$ equals
+$1/L$ by Fourier support, so integration of the resulting
+periodic positive part against this weight gives exactly its
+spatial mean. Use these approximations first at each fixed $K$,
+then let $K\to\infty$. This proves the line assertion.
+\end{proof}

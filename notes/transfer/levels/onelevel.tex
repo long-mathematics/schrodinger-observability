@@ -1,0 +1,313 @@
+\section{A necessary condition on the distribution of local densities}
+\label{sec:onelevel}
+
+We treat the translation estimate on the slab
+$J=[-1/2,1/2]$. Write $u=e^{-itD_x^2}f$ for a unit wave of
+compact spectrum, with no common diameter bound, and put
+\[
+ W(t,x)=\frac12\int_{-1}^1 |u(t,x+h)|^2\,dh .
+\]
+Use a smooth nonnegative partition
+$\sum_{k\in\mathbb Z}\psi(\xi-k)=1$ with support of $\psi$ in
+$(-1,1)$. Define
+\[
+ u_k=\psi(D_x-k)u,\quad D_k(t,x)=p_k(x-2kt),\quad
+ p_k=(1+x^2)^{-10}*|u_k(0)|^2,\quad D=\sum_k D_k,\ v_k=D_k/D .
+\]
+For an index interval $I$ use $u_I=\sum_{k\in I}u_k$ and
+$D_I=\sum_{k\in I}D_k$.
+
+\begin{theorem}\label{thm:onelevel}
+For every sequence of such data and arbitrary measurable masks
+$E\subset J\times\mathbb R$,
+\[
+ \int_E |u|^2\longrightarrow0
+ \quad\Longrightarrow\quad
+ \sup_{\lambda>0}\int_{E\cap\{\lambda\le D<2\lambda\}}W
+                   \longrightarrow0 .
+\]
+There is no thickness hypothesis. In particular the translated
+mass in a failure would have to escape every bounded number of
+density levels, even if those levels are chosen after the mask.
+\end{theorem}
+
+\begin{proof}
+This adapts the cone argument of the project manuscript on
+changing scales and the fixed-threshold estimate in the manuscript
+on ray intersections. The observation here is on just one density
+range of an arbitrary mask, so we will keep the bounded-offset
+terms on that same range.
+
+\paragraph{Local estimates.}
+We have $\int D(t,x)\,dx\lesssim1$ and, on a unit spatial interval
+$Q$ at any time in $J$,
+\[
+ |u_k|^2\lesssim D_k,\qquad
+ \int_Q|u_I|^2\lesssim\inf_Q D_I,\qquad W\lesssim D .
+\]
+Indeed after modulation and translation the evolution of $u_k$
+is convolution with a smooth unit-band cutoff times the free
+multiplier on that band. The kernel is uniformly Schwartz, and
+at arbitrary times the constants grow at most polynomially in
+$1+|t|$. Apply Cauchy--Schwarz with the weight defining $p_k$.
+For the second assertion multiply the sum by a translated bandlimited
+Schwartz bump majorizing $Q$ in modulus and use bounded frequency
+overlap. All $D_k$ vary by at most $C(1+|h|)^{20}$ under spatial
+translation by $h$, in either direction. These arguments give
+the same local estimates for smooth multipliers with uniformly
+bounded derivatives on the individual bands. In particular the
+local sum estimate applies with the individual squared symbol
+bounds through a sufficiently large fixed derivative order as
+factors on the $D_k$.
+
+Use Borel representatives of all masks. In applying the cone estimate
+to closures on individual rays we will integrate the conclusions on
+the original sections only. Fix any sequence $\lambda>0$. In the indicated part of $E$ keep
+only points satisfying $|u|\le\epsilon_n\sqrt D$ and
+$M_{\rm loc}|u|\le C_0\sqrt D$, where the maximal function uses
+spatial radii at most one. The first deletion has $D$-mass $o(1)$
+for $\epsilon_n\to0$ sufficiently slowly. The second costs
+$O(C_0^{-2})$ in $D$-mass by the spatial $L^2$ maximal theorem
+applied in unit intervals, using the local estimates.
+Write $A$ for the retained set. All limits below first keep
+$C_0$ fixed.
+
+\paragraph{A holomorphic estimate.}
+Let $F$ be holomorphic below the real line and continuous up to it.
+For $S\subset J$ compact suppose that for each fixed $B,H$,
+\[
+ \sup_{0<r\le H,\ \operatorname{dist}(s,S)\le Br}|F(s-ir)|
+       \le C_{B,H}.
+\]
+Uniformly for fixed bounds of this kind, $\sup_S|F|\to0$ implies
+\[
+ \int_S |F(t-i)|^2\,dt+
+ \int_S\int_0^4 r|F'(t-ir)|^2\,dr\,dt=o(1).
+\]
+Here are details. If $V$ is bounded by $K$ in the cone of aperture
+five and height twelve, then the integral of $r|V'|^2$ in the cone
+of aperture two and height six is $O(K^2)$. Integrate
+$\Delta|V|^2=4|V'|^2$ against $r$ times a smooth cutoff to the
+larger cone, vanishing also for $r<\epsilon/2$ and one in the
+smaller cone above $\epsilon$. A smooth cutoff of
+$\operatorname{dist}(s,S)/r$, one through $5/2$ and zero past four,
+can be convolved horizontally at scale $r/10$ before applying
+the two height cutoffs. The Laplacian of the resulting test is
+$O(1/r)$ on $\operatorname{dist}(s,S)\asymp r$ and on the
+two endpoint layers, with bounded integral by integrating first
+in $r$. Let $\epsilon$ decrease to zero.
+
+Set $\theta=P_r*1_S$ for the Poisson kernel on the line, and
+take a holomorphic $g$ with real part $\theta$.
+For fixed $\delta>0$, take $B,H$ sufficiently large that
+$\theta\le\delta$ on the sides and top of the larger cone of
+these parameters. For fixed $L>0$ apply the maximum principle
+to $V=F\exp(L(g-\delta))$ there. For small enough $\sup_S|F|$
+it is bounded by $C_{B,H}+1$, since the boundary upper limit
+on $S$ is at most $e^L\sup_S|F|$. Where $\theta\ge2\delta$
+the asserted integrals are therefore bounded by
+$C_\delta(1+L^2)e^{-2L\delta}$ using the area estimate and
+$\int\!\int r|g'|^2\lesssim |S|$ by Plancherel.
+Where $\theta<2\delta$ the subset of $S$ at each fixed height
+has length $O(\delta r)$ in every interval of length $r$ by
+the lower bound on the Poisson kernel. At height one this suffices.
+For the derivative apply the disk submean inequality to $|F'|^2$
+on disks of radius $r/4$. After reversing integration the horizontal
+multiplicity is reduced by a factor $O(\delta)$ at each height,
+and the new heights are comparable to $r$. Thus the contribution
+is at most $C\delta$ by the area estimate for $F$ with fixed
+cone parameters. Let $L\to\infty$ and then $\delta\downarrow0$.
+
+\paragraph{Propagation on the retained set.}
+Use the previous assertion in the $k$ frame on each ray
+$y=x-2kt$, for
+\[
+   F(t)=\lambda^{-1/2}e^{-itk^2}u(t,y+2kt).
+\]
+Take $S$ to be the closure of the times on this ray in $A$.
+The extension to height $r$ inserts $e^{-r(D_x-k)^2}$.
+For complex increments $s-ir$, $|s|\le Br$, the absolute
+convolution kernel at a base point in $A$ is bounded by
+$C_B r^{-1/2}\exp(-c_B h^2/r)$ at spatial offset $h$.
+The maximal bound through distance one and the local estimates
+beyond it give the required cone bounds, also for the closure
+by continuity. With $d=1,2,4,\ldots$, put
+\[
+ H_k=e^{-(D_x-k)^2}u,\qquad
+ V_{kd}=\left(e^{-(D_x-k)^2/d^2}-e^{-4(D_x-k)^2/d^2}\right)u .
+\]
+Vertical Cauchy--Schwarz on the adjacent height intervals
+$[1/d^2,4/d^2]$, integration in $y$ against $p_k(y)$ and
+summation give
+\[
+       \sum_k\int_A v_k\left(|H_k|^2+\sum_d|V_{kd}|^2\right)=o(1),
+\]
+since $D\ge\lambda$ there and $\sum_k\int p_k\lesssim1$.
+
+This persists after applying any uniformly smooth compactly
+supported multiplier in $(D_x-k)/d$ to each respective output,
+using $d=1$ for $H_k$. To justify this, first undo half the
+narrower heat filter in each output to give inputs $Z_{kd}$.
+The total weighted squared norm $\sum_{k,d}\int_{J\times\mathbb R}
+v_k |Z_{kd}|^2$ is bounded. In fact on a unit band at $l$
+the enlarged difference and each needed derivative are bounded by
+\[
+   C_M\min(1,((1+|k-l|)/d)^2)(1+|k-l|/d)^{-M}.
+\]
+The squares sum uniformly in $d$, and the single heat has
+uniform symbol bounds. Apply the local estimates and sum unit
+cells with weights $v_k$, which have spatial translation exponent
+forty. For the transfer, partition space into cells centered at
+$x_Q$ of length $1/d$ and normalize the demodulated, rescaled
+input by the square root of
+$\int(1+s^2)^{-30}|Z_{kd}(x_Q+s/d)|^2ds$.
+These normalization squares times $v_k(x_Q)/d$ have bounded sum
+after time integration by the preceding estimate and moderation.
+The remaining Gaussian makes the normalized outputs a normal
+family of entire functions with uniform polynomial bounds on
+the real axis. On a unit rescaled cell an observed squared
+integral tending to zero forces the same after the additional
+multiplier. If the observed fraction tends to zero use the
+uniform bounds, and otherwise use analytic uniqueness followed
+by the uniform Schwartz tails of the new multiplier.
+Equivalently the normalized output cost after the extra multiplier
+is bounded by
+$\epsilon+C_\epsilon\int_{\rm observed}|\text{original output}|^2$.
+This uniform implication follows by compactness.
+Sum and let $\epsilon\downarrow0$.
+
+In particular, for every fixed $j$,
+\begin{equation}\label{eq:levelnear}
+ \sum_k\int_A v_k|u_{k+j}|^2=o(1),
+\end{equation}
+by dividing the desired symbol by the single heat on a compact
+interval. The same division by the difference symbol permits
+any uniformly smooth family supported in a common compact annulus
+in $(D_x-k)/d$, summed over all $k,d$.
+
+\paragraph{A shifted tree.}
+Use a uniformly shifted nested dyadic grid on the integer sites
+through a power of two exceeding twice the active diameter.
+The single shift is uniform modulo the top size. Join the at most
+two occupied top intervals under an extra root if necessary.
+Write $J_d(k)$ for the sibling of the interval of size $d$
+containing $k$, using zero for absent siblings. Then
+\[
+             \mathbb E\sum_{k,d}\int_A v_k|u_{J_d(k)}|^2=o(1).
+\]
+For $d<100/\alpha$, fixed $0<\alpha<1/20$, this follows by
+\eqref{eq:levelnear}. For larger $d$ smooth the union of sibling
+index cells in coordinates $(\xi-k)/d$ at radius $\alpha$ and cut
+off within $\alpha$ of zero, leaving the symbol unchanged beyond
+$2\alpha$ near zero. The preceding annular estimate applies.
+On band $l$ the error can arise only within $2\alpha d+3$ of
+a sibling boundary, or within this distance of $k$ when one of
+the indices within two of $l$ is separated from $k$ at size $d$.
+Each costs probability $O(\alpha)$ by uniform boundary residues.
+For $d>4(|l-k|+2)/\alpha$ only the original symbol contributes
+with probability $O((|l-k|+2)/d)$, and for $d<|l-k|/4$
+there is no contribution. Thus the probabilities sum to
+$O(\alpha\log(2/\alpha))$. The localized error symbol derivatives
+are uniformly bounded since $\alpha d\ge100$. Applying the local
+estimates, summing with weights $v_k$, and using $\sum v_k=1$
+bounds the total squared error by this same order. Let $\alpha$
+decrease to zero.
+
+Take $0<q<1$, a smooth nonincreasing $F$ equal to one through
+one and zero past two, and $h_I=F(D_I/(q\lambda))$.
+With the missing parent value set to zero define
+\[
+ Y=\mathbb E\left[\sum_I(h_I-h_{\mathrm{parent}(I)})|u_I|^2
+       +\sum_k(1-h_{\{k\}})|u_k|^2\right],
+ \qquad U=\sum_{|k-l|\le32}u_k\overline{u_l}.
+\]
+Then $Y\ge0$ and $\int_A Y=o(1)$ for fixed $q$, since the nonroot
+coefficient on $A$ is at most $C/q$ times the sum of the sibling
+shares $v_k$, with the analogous leaf bound. The diagonal coefficient
+is one and each off-diagonal coefficient is the expected $h_I$
+at the first common ancestor.
+
+\paragraph{Comparison with bounded differences.}
+We give the details because only the errors on $A$ are needed.
+For a gap $m\le|k-l|<2m$, $m$ dyadic, the probability that the
+first common ancestor has size $s=dm$ is $O(1/d)$ by separation
+at size $s/2$, including the joined root. For $|k-l|\le32$
+the error of replacing $h_I$ by one on $A$ tends to zero in
+$L^1$ for bounded $s$ by \eqref{eq:levelnear}, since
+$1-h_I\le(2/q)\sum_{j\in I}v_j$ there. Larger $s>S$
+cost $O(1/S)$ by the probability bound.
+
+For the larger gaps decompose $h_I$ by a smooth low cutoff
+through radius one and zero beyond two, then successive
+differences of dyadic dilates, in coordinates
+$(a,b)\mapsto(t+a/s,x+2ka/s+b)$.
+Write $\Pi_c$ for these projections at dyadic radii $c\ge1$.
+They have frequency support
+$|\zeta|\le2c$, $|\sigma+2k\zeta|\le2cs$, and
+\[
+ |\Pi_c h_I|\lesssim_M c^{-M}
+       (1+D_{[k,l]}/(q\lambda))^{-M},
+\]
+where $[k,l]$ includes the intervening sites.
+Indeed each scaled derivative of $D_I$ is bounded by a constant
+times $D_I$ and translations in these coordinates cost a fixed
+polynomial, since all velocities in the interval differ by
+$O(s)$. A nonzero derivative of the cutoff requires
+$D_I\le2q\lambda$. Apply Taylor subtraction for $c>1$ and
+use the Schwartz kernel with these polynomial costs.
+For $c=1$ use the support of the cutoff itself.
+
+Multiply the products by a fixed time Schwartz cutoff of
+Fourier radius one and modulus at least one on $J$.
+For fixed $c,d$ the frequencies of all resulting products
+$\Pi_c h_I\, u_k\overline{u_l}$ with $c\le m/8$ have overlap
+$O(c^2d)$ when the expectation for each pair is formed first.
+Indeed
+\[
+ |\zeta-(k-l)|\le2+2c,\qquad |\zeta|\asymp m,\qquad
+ |\sigma+2k\zeta-\zeta^2|\lesssim cs .
+\]
+These follow by taking the difference of parabola frequencies
+and adding the indicated shifts. There are boundedly many $m$,
+$O(c)$ possible differences and $O(cd)$ possible $k$.
+Plancherel and the size probability give for their sum a
+squared $L^2$ bound
+\[
+ C_M c^{2-2M}d^{-1}\!
+ \int_{\mathbb R^2}(1+|t|)^{-2}
+ \sum_{k,l}D_kD_l(1+D_{[k,l]}/(q\lambda))^{-2M}
+ \lesssim_M c^{2-2M}d^{-1}q\lambda .
+\]
+Here the temporal cutoff absorbs the polynomial growth of the
+packet estimates. Sum $D_l$ as increments of $D_{[k,l]}$ to
+either side of $k$ and use $\int D(t,x)\,dx\lesssim1$.
+The norms sum over dyadic $c,d$ for $M>2$.
+Since $|A|\lesssim1/\lambda$, the absolute integral on $A$
+is $O(\sqrt q)$.
+
+For $c>m/8$ the absolute integral on $J\times\mathbb R$ at
+fixed $c,d$ costs $O_M(c^{1-M}/d)$, by the $O(c)$ possible
+offsets and Cauchy--Schwarz. For fixed $c,d$ the sizes and
+offsets are bounded and $c>1$. Subtract one inside $\Pi_c$.
+Moderation and the convolution kernel give the bound
+$C_{c,d,q}\sum_{j\in I}v_j$ on $A$, so \eqref{eq:levelnear}
+makes this error vanish. Dominated convergence finishes the
+comparison. We obtain $\limsup\int_A|U|\lesssim\sqrt q$
+and let $q\downarrow0$.
+
+\paragraph{The same mask.}
+Choose a nonnegative Schwartz kernel $\kappa$ of Fourier radius
+one and bounded below by one on $[-1,1]$. Then
+$2W\le\kappa*|u|^2=\kappa*U$ by the omitted frequency gaps.
+At each time $U$ has spatial Fourier radius at most $34$ and
+$L^1$ norm uniformly bounded by the finite offset count.
+Thus $\int_A|\kappa*U|\to0$ by the same spatial normal family
+argument, now normalizing by the weighted $L^1$ norm on unit
+cells instead of the square root of a squared norm. Explicitly,
+use $\int(1+s^2)^{-3}|U(t,x_Q+s)|\,ds$, whose sum over cells
+is bounded, and reproduce by a fixed smooth frequency cutoff
+to obtain the uniform entire and polynomial bounds.
+Restore the discarded set at cost $O(C_0^{-2})+o(1)$ since
+$W\lesssim D$. Let $C_0$ increase. The estimates apply to every
+sequence of selected levels and hence prove the supremum assertion.
+\end{proof}

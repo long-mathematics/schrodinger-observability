@@ -1,0 +1,239 @@
+\section{Repeated differences and a test of nested refocusing}
+\label{sec:beats}
+
+A proposed way to hide a wave is to make copies of an envelope interfere
+like a geometric sum at a succession of different frequency spacings.
+The next bound controls such a construction when a bounded number of
+partners can contribute to each frequency block on a short ray segment.
+An example then shows a sharp distinction between choosing a spacing
+on the segment and choosing it at each instant.
+
+\subsection{A bound summed over the splitting tree}
+
+Let $p$ be $C^2$ with $0<c\le p''\le C$ on the frequency range,
+extended with the same bounds where needed.
+The choices $p(\xi)=\xi^2$ and $p=p_R$ on the prescribed sector both
+qualify. On the whole $(t,y)$ plane take a finite family $u_k$ of packets
+with Fourier supports in
+\[
+ |\xi-k|\le1,\qquad |\tau+p(\xi)|\le C_0,\qquad k\in\mathbb Z.
+\]
+We allow square-integrable functions or exact evolutions of bandlimited
+$L^2$ data. Use the densities
+\[
+ D_k(t,y)=\int_{\mathbb R^2}
+ \frac{|u_k(t-a,y-p'(k)a-b)|^2}{(1+a^2+b^2)^{10}}\,da\,db,
+ \qquad D_I=\sum_{k\in I}D_k,\quad u_I=\sum_{k\in I}u_k .
+\]
+Write $D$ for the sum over the root and let $\Omega=J\times\mathbb R$
+where $|J|\ge1$ or $J=\mathbb R$, assuming $\int_\Omega D<\infty$.
+An exact unit evolution split by a nonnegative smooth partition of
+unity has $\int_\Omega D\lesssim |J|$ by spatial Plancherel.
+
+Take a finite binary tree of integer intervals, with arbitrary terminal
+partition $\mathcal B$. At a split $I=L\cup H$, $H$ is the right child.
+Write $s=|I|$ for the number of integer sites and $v_I=p'(c_I)$ for
+the group velocity at the midpoint. Tile $\Omega$ by boxes $Q$ with
+side lengths in $[1/(2s),1/s]$ in $t$ and one in $y-v_I t$. Fix
+$\chi\in C_c^\infty((-1/4,1/4))$, equal to one on $[-1/8,1/8]$.
+For $z=(t,y)\in Q$ put
+\[
+ C_I(z)=\left[\chi\left(\frac{-i\partial_y-h}{r}\right)
+                  (u_H\overline{u_L})\right](z),
+ \qquad h=h_I(z),\quad r=r_I(z)\ge1.
+\]
+We also allow omission of any nodes by setting $C_I=0$.
+Here $h,r$ are frozen before applying the convolution. The choices can
+be measurable functions of the waves and the detector. Require
+$h-r/4\ge 2+\kappa s$ with fixed $\kappa>0$.
+In each $Q$ join terminal blocks $B\subset H$ and $B'\subset L$
+if for some $k\in B,l\in B'$ and some choice in $Q$,
+\[
+                    |k-l-h|\le 2+r/4 .
+\]
+Suppose the degree of this bipartite graph is at most $M$ in each box.
+For example, equal terminal widths $b$ allow a bounded number of
+intervals of possible spacings per box, each of length $O(b)$,
+with $1\le r\lesssim b$. The graph formulation also permits different
+resolutions on different branches.
+
+\begin{proposition}\label{prop:beat}
+Set $E_I(\delta)=\{\max_{B\in\mathcal B,\ B\subset I}D_B\le\delta D_I\}$.
+For every $0<\delta\le1$,
+\[
+ \sum_{I\ \mathrm{split}}\int_{\Omega\cap E_I(\delta)}
+             \frac{|C_I|^2}{D_I}
+ \ \lesssim\ M\delta\int_\Omega D .
+\]
+Zero denominators give zero. Constants depend only on $c,C,C_0,\kappa$
+and $\chi$. In particular the sum of the $D_I$ masses of events
+inside $E_I(\delta)$ where $|C_I|\ge\alpha D_I$ is
+$O(M\delta\alpha^{-2}\int_\Omega D)$, uniformly in the number of levels.
+\end{proposition}
+
+\begin{proof}
+At the center $z_Q$ write $d_k=D_k(z_Q)$.
+Demodulating and passing to the frame of $p'(k)$ puts the packet
+in a fixed Fourier rectangle by Taylor's theorem.
+Reproduction with a Schwartz kernel and Cauchy--Schwarz give
+$|u_k|^2\lesssim D_k$.
+Translation in the defining weight, using $|p'(k)-v_I|\lesssim s$,
+gives $D_k\asymp d_k$ throughout $Q$ for $k\in I$ and
+\[
+ D_k(z_Q+(a,v_Ia+b))\lesssim (1+s|a|+|b|)^{20}d_k.
+\]
+Let $F_Q$ sum $u_k\overline{u_l}$ over the individual pairs
+in $H\times L$ passing the displayed spacing test somewhere in $Q$.
+Only these terms can enter $C_I$ there.
+For $Q_j=Q+(0,j)$, $j\in\mathbb Z$, one has
+\[
+ \int_{Q_j}|F_Q|^2\lesssim
+ |Q|(1+|j|)^{40}\sum_{(k,l)\ \mathrm{in}\ F_Q}d_kd_l .
+\]
+Indeed multiply by a bandlimited Schwartz bump in the scaled box
+coordinates centered at $Q_j$, of modulus at least one on that box.
+For each product the resulting frequency support satisfies
+\[
+ |\zeta-(k-l)|\le C_1,\qquad
+ |\sigma+v_I\zeta+p(k)-p(l)-v_I(k-l)|\le C_1s .
+\]
+For each of the boundedly many integers $m=k-l$ in the first condition,
+$m\ge\kappa s$ and the derivative of $p(k)-p(k-m)$ in $k$
+is at least $cm$. Hence the overlap is bounded. Plancherel and
+the preceding growth estimate prove the assertion.
+
+The convolution for $C_I$ is bounded in absolute value by the
+convolution of $|F_Q|$ with $C_N r(1+r|y|)^{-N}$ in the spatial variable.
+For $|j|\le 2$ use the spatial Hardy--Littlewood maximal inequality
+on $F_Q$ restricted to those boxes, uniformly for the varying $r$.
+For $|j|>2$ the contribution to the $L^2(Q)$ norm is at most
+$C_N(1+|j|)^{-N}\|F_Q\|_{L^2(Q_j)}$ by Cauchy--Schwarz and $r\ge1$.
+Taking $N>22$ therefore gives the same square bound on $Q$ for $C_I$
+as for $F_Q$ at $j=0$.
+
+It remains to account for all boxes meeting $E_I(\delta)$.
+On each such box all its terminal shares are $\le A\delta$ for
+a fixed $A\ge1$, by comparability.
+After dividing the box estimate by $D_I$ it suffices to charge,
+at each point of the box, the sum over graph edges of
+$D_BD_{B'}/D_I$.
+For $a=2A\delta$ put
+\[
+ P_K=\sum_{B\subset K,\ B\in\mathcal B}
+            D_B\min\{a,D_B/D_K\}.
+\]
+All individual terminal contributions to $P_L+P_H-P_I$ are nonnegative.
+For one edge write $x=D_B$, $y=D_{B'}$, $X=D_H$, $Y=D_L$.
+If $x/X,y/Y\le a$, its endpoints contribute together
+\[
+       \frac{x^2Y/X+y^2X/Y}{X+Y}\ge\frac{2xy}{X+Y}.
+\]
+If $x/X>a$, the first endpoint contributes at least $ax/2$,
+which dominates $xy/(X+Y)$ since $y/(X+Y)\le a/2$.
+The other case is symmetric and zero masses can be omitted.
+Thus the charge is at most $M(P_L+P_H-P_I)$.
+Sum over the whole tree, including the nonnegative increments of
+omitted nodes. The terminal sum is bounded by $aD$, proving the claim.
+\end{proof}
+
+\subsection{Arbitrarily moving spacings can defeat the bound}
+
+\begin{proposition}\label{prop:fastbeat}
+There is no degree-free bound in Proposition~\ref{prop:beat}, even
+for $r=1$, singleton terminals and any fixed $0<\delta\le1$.
+This holds both for the quadratic evolution and for the exact circle
+phase on trials with lengths tending to infinity.
+\end{proposition}
+
+\begin{proof}
+First consider the periodic sum of $N=2^m$ equal modes
+$N^{-1/2}e^{iky-itk^2}$, $1\le k\le N$, with the balanced dyadic tree.
+Fix $\kappa=1/8$ and omit nodes of size below eight. At a node of size $s$ and integer $s/2\le h\le 3s/4$, the projection
+isolates $s-h$ pairs, whose phases form a geometric progression of
+ratio $e^{-2ith}$. Its modulus after summation is at least $c_1s/N$
+whenever $|t-\pi a/h|\le c_2/s^2$ for a small absolute $c_2$.
+For each sufficiently large $s$ these times occupy a fixed positive
+fraction of $[0,\pi]$. Indeed use $1\le a\le s/3$ coprime to $h$.
+The number of pairs before the coprimality restriction is
+$s^2/12+O(s)$. The number with a common divisor is bounded above by
+\[
+          (s^2/12)\sum_{d\ge2}d^{-2}+O(s\log s)
+\]
+by a union bound over $2\le d\le s$. The sum is less than one and
+distinct reduced fractions are separated by at least $s^{-2}$.
+Repeat on each period of length $\pi$. Choose a maximizing $h(t)$
+from this integer range, breaking ties by the smallest index.
+
+For actual $L^2(\mathbb R)$ inputs take a unit Schwartz function $g$
+with Fourier support in $(-1/100,1/100)$ and $g(0)\ne0$. Set
+\[
+ f(y)=\frac{g(y/B)}{\sqrt{BN}}\sum_{k=1}^N e^{iky}.
+\]
+The summands are orthogonal and $\|f\|_2=1$. Use each summand as
+a packet on $[0,S]$, $S$ any positive integer multiple of $\pi$.
+Let $B/(SN)\to\infty$, and for the circle take
+$R/(N^2\sqrt S)\to\infty$.
+Fourier inversion bounds the error in each packet relative to
+$g(y/B)e^{iky-itk^2}/\sqrt{BN}$ in absolute value by
+\[
+      \frac{C_g}{\sqrt{BN}}\left(\frac{SN}{B}
+                     +\frac{SN^4}{R^2}\right)
+\]
+uniformly on the slab, omitting the last term for the quadratic.
+Here the first term uses the derivative bound on the packet,
+the second uses $|p_R(k)-k^2|\lesssim N^4/R^2$.
+The projection at each integer $h$ still selects exactly the
+corresponding pairs, by the narrow Fourier supports.
+On $|y|\le c_3 B$ for small $c_3>0$ we have $D_k\asymp (BN)^{-1}$.
+For the upper bound use the global Fourier $L^1$ bound.
+For the lower bound integrate over $|a|,|b|\le1$ in the definition
+of $D_k$, using the same approximation up to time $S+1$ and
+$|p'(k)|\lesssim N$. Thus $E_I(\delta)$ contains this region
+for $s\ge C_g/\delta$. On the selected times
+$|C_I|\gtrsim s/(BN)$ throughout it. Each node contributes
+$\gtrsim Ss/N$ and there are $N/s$ nodes at this size.
+The sum grows at least as $S\log N$ for fixed $\delta$ while
+$\int_\Omega D\asymp S$.
+\end{proof}
+
+This failure concerns the normalization by $D_I$. It does not prove
+small observed mass. The same time can be counted at many different
+nodes, and large correlations at those nodes need not cancel the
+full wave on a common set.
+
+\subsection{Checks of the lower tail}
+
+The accompanying \texttt{check\_beats.py} uses a single coefficient
+vector for every cell of a trial. On a spatial period $2\pi J_0$
+it takes equal coefficients of squared sum one at angular frequencies
+$k/J_0$ and integrates over the full time period $2\pi J_0^2$.
+In each spatial cell of length $2\pi$ at every time it selects the
+lowest quarter of the intensities. The selected total divided by
+the total untrimmed mass is shown below.
+The coarse grid has $8\max |k|^2$ times and
+$8(\max k-\min k+1)$ spatial points rounded up to a multiple of
+$4J_0$. The fine grid doubles the factor eight and changes both
+quadrature offsets. The script checks the untrimmed mean to $10^{-11}$.
+\begin{center}\small
+\begin{tabular}{lrrr}
+Modes $k$ & $J_0$ & Coarse & Fine\\
+\hline
+$-8,\ldots,7$ &1&0.048970&0.048886\\
+$-16,\ldots,15$ &1&0.048679&0.048689\\
+$-32,\ldots,31$ &1&0.048461&0.048457\\
+$[-32,-17]\cup[16,31]$ &1&0.036552&0.036530\\
+$a+4b+16c-21$, $a,b,c\in\{0,1,2\}$ &1&0.039318&0.039291\\
+$-32,\ldots,31$ &4&0.051264&0.051232\\
+$-64,\ldots,63$ &8&0.052437&0.052406
+\end{tabular}
+\end{center}
+In the flat examples the separate test of
+$\pi^{-1}\int_0^\pi\max_h|\sin((s-h)ht)/(s\sin(ht))|^2\,dt$
+over the range in Proposition~\ref{prop:fastbeat} gives $0.070520$
+at $s=64$ and $0.068312$ at $s=256$ on the fine grid.
+The computations concern periodic quadratic trials with slice-wise
+selection. For a fixed finite polynomial the limit of the rectangular
+tile cost as the time mesh goes to zero agrees with the slice cost
+by uniform continuity of the intensity. This statement takes the
+time mesh limit before increasing the frequency range. The numerical
+values are diagnostics only and yield no uniform bound or counterexample.

@@ -1,0 +1,35 @@
+# Verification of the plane–line reduction and the frequency estimates
+
+Run the following from the repository root with Python 3.10 or later, assertions enabled, and NumPy installed. The tests need no network connection. The moving mask and tile calculations run two grids and take longer than the algebra checks.
+
+~~~sh
+python3 checks/plane-line/check_transfer.py
+python3 checks/plane-line/check_beats.py
+python3 checks/plane-line/check_tiles.py
+python3 checks/plane-line/check_ray_recurrence.py
+python3 checks/plane-line/check_sparse_bands.py
+~~~
+
+| Script | Reference output | What it checks |
+| --- | --- | --- |
+| [Transfer](check_transfer.py) | [Exact results](check_transfer.out) | Circle dispersion, cutoff symbols, potential inequalities, ordered chords, lattice offsets and nested grids |
+| [Repeated differences](check_beats.py) | [Two grids](check_beats.out) | Lowest quarter of intensity on each spatial cell at each time, with common phases across cells, and maxima over repeated differences |
+| [Exact circle](check_tiles.py) | [Two grids](check_tiles.out) | Lowest quarter on each space-time tile versus the cost for a static transverse detector after time integration |
+| [Ray recurrence](check_ray_recurrence.py) | [Tests](ray-tests.txt) | Weighted telescopes, grid probabilities and sampling clocks |
+| [Sparse bands](check_sparse_bands.py) | [Tests](sparse-tests.txt) | Finite band separation, refocusing, overlap and sampling diagnostics |
+
+The [transfer notes](../../notes/transfer/) have six additional scripts. To compare them to their included reference outputs, use Bash with the standard Python library and the diff utility.
+
+~~~bash
+set -euo pipefail
+cd notes/transfer
+for f in levels/check_reciprocal binary/check branching/verify partitions/verify progressions/verify
+do
+    python3 "$f.py" | diff -u "$f.out" -
+done
+python3 progressions/verify_extension.py | diff -u progressions/extension.out -
+~~~
+
+Last-place differences in floating-point output can depend on the machine. The checks certify only the stated finite instances. In particular the minimum values from the grids have no implication about the infimum as the number of frequencies and the duration increase.
+
+The [plane–line source archive](../../papers/plane-line.zip) includes the paper, its [audit](../../audits/plane-line-audit.pdf), the checks and build instructions. The [ray](../../papers/ray-recurrence.zip) and [sparse-band](../../papers/sparse-bands.zip) source archives include their own checks and audits. From the repository root run `(cd papers && sha256sum -c SHA256SUMS)` to check the manuscript files.

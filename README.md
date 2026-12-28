@@ -10,7 +10,17 @@ $$
 
 The same bound has to work for arbitrarily high frequencies. **The general planar question remains open here.** The working proofs below establish uniform bounds by restricting either the geometry of the detector or the distribution of the wave across positions and directions.
 
-[Nested frequency scales](papers/nested.pdf) · [Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+[Plane–line equivalence](papers/plane-line.pdf) · [Transfer results](notes/transfer/) · [Nested frequency scales](papers/nested.pdf) · [Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
+
+## Can a static detector be replaced by a moving one?
+
+**The planar question is equivalent to its moving version on the line.** At almost every time, let a detector cover a fixed positive fraction of every interval of a given length. Its position and shape may change arbitrarily. Must it see a uniform fraction of every free wave in some finite time? [Theorem 1](papers/plane-line.pdf) shows that a positive answer for all lengths and coverage fractions would settle the planar question, and conversely. The equivalence also holds for a prescribed positive time when both statements quantify over all thickness parameters. The [audit](audits/plane-line-audit.pdf) checks the two time regimes separately.
+
+The [transfer results](notes/transfer/) prove observation on the line for waves with arbitrarily many separated frequency groups, even when the grouping has unbounded depth. The [latest theorem](notes/transfer/progressions/) also allows the number of children at each split to grow. Its spacing and label conditions still exclude general dense spectra. A [calculation for consecutive frequencies](notes/transfer/binary/dense-test.md) shows why one estimate in the proof fails there, even for an observable family.
+
+Two earlier steps explain the role of time. [Sparse bands](papers/sparse-bands.pdf) can be separated on the same detector once the observation interval is long enough relative to their gap and the span condition holds. The [ray recurrence paper](papers/ray-recurrence.pdf) bounds interference through a frequency tree and constructs observable waves that defeat its recurrence test.
+
+[Proof guide](notes/transfer/) · [Independent AI reviews](notes/transfer/progressions/audit-transfer.md) · [Reproducible checks](checks/plane-line/)
 
 ## What the detector can see
 
@@ -129,6 +139,10 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Does the moving line capture the entire planar problem? | [Planar Schrödinger observation and arbitrary moving thick sets on the line](papers/plane-line.pdf) | [TeX](papers/plane-line.tex) · [Audit](audits/plane-line-audit.pdf) · [Checks](checks/plane-line/) |
+| How many frequency groups can be treated together? | [Transfer estimates for separated spectra](notes/transfer/) | [Unbounded branching](notes/transfer/progressions/) · [Extension](notes/transfer/progressions/extension.md) · [Review](notes/transfer/progressions/audit-extension.md) |
+| How short can an observation interval be? | [Separating frequency bands on sparse observation intervals](papers/sparse-bands.pdf) | [TeX](papers/sparse-bands.tex) · [Audit](audits/sparse-bands.md) · [Checks](checks/plane-line/check_sparse_bands.py) |
+| Can interference be summed across all scales? | [Ray recurrence and a telescoping interference bound](papers/ray-recurrence.pdf) | [TeX](papers/ray-recurrence.tex) · [Audit](audits/ray-recurrence.md) · [Checks](checks/plane-line/check_ray_recurrence.py) |
 | How many predictions are needed? | [Observation through arbitrarily many frequency scales](papers/nested.pdf) | [TeX](papers/nested.tex) · [Audit](audits/nested.md) · [Checks](checks/nested/) |
 | Can a wave hide where many packets cross? | [Observation at changing scales of packet overlap](papers/stairs.pdf) | [TeX](papers/stairs.tex) · [Audit](audits/stairs.md) |
 | Can a detector move too fast? | [Moving thick detectors, convex paths and Talbot refocusing](papers/moving-line.pdf) | [TeX](papers/moving-line.tex) · [Audit](audits/moving-line.md) |

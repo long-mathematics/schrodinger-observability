@@ -1,0 +1,1726 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsthm,amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\title{Planar Schr\"odinger observation and arbitrary\\moving thick sets on the line}
+\author{Christopher D. Long\\[2pt]\small AI-generated research draft}
+\date{27 December 2026}
+\hypersetup{pdftitle={Planar Schrodinger observation and arbitrary moving thick sets on the line},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce uniform observation of planar free waves on measurable
+thick sets to uniform observation on the line with an arbitrarily
+time-dependent thick detector. The converse follows by a travelling
+product state. We give both a large-time equivalence and a
+prescribed-time equivalence, quantifying over all fixed thickness
+parameters. A local estimate transfers small observations to dense
+frequency blocks of width the square root of the original bandwidth.
+It uses a bounded test for each block, at the cost of allowing a
+separate deletion of vanishing relative measure for each block.
+Two applications suffice for the planar reduction. We can even
+restrict the planar test to growing periods and a prescribed
+subquadratic carrier in a single irrational direction. Whether the
+moving-line bound holds remains open in this note.
+\end{abstract}
+
+\section{The statements}
+Use unitary Fourier transforms with phase $-ix\cdot\xi$, let
+$D=-i\nabla$, and write $U_d(t)=e^{-it|D|^2}$.
+At side $L>0$ and fraction $0<\eta\le1$, a thick set occupies
+at least fraction $\eta$ of every translated axis-parallel cube
+of side $L$. The lattice version tests $L(j+[0,1)^d)$ for every
+$j\in\Z^d$. The latter implies translated thickness at
+$(2L,2^{-d}\eta)$ by containment. A rotated planar lattice detector
+has translated thickness $(3L,\eta/9)$ since an axis-parallel
+square of side $3L$ in the new coordinates contains an old
+axis-parallel square of side $3L/\sqrt 2$. Under $x=Lx'$, time
+is $t=L^2t'$ and the unitary data are $L^{d/2}f(Lx')$.
+
+A uniform bound means that for every admissible detector and unit datum
+the observed fraction
+\[
+ {\cal M}_T(A,f)=\frac1T\int_0^T\int_{A_t}|U_d(t)f(x)|^2\,dx\,dt
+\]
+is at least a positive number depending only on $T,L,\eta$
+and the dimension. For static observation $A_t=A$. On the
+line $A$ is jointly measurable and its slices are thick at
+almost every time, uniformly with the stated parameters.
+Representatives can be taken Borel, with exceptional slices filled
+where needed. A simultaneous condition on all translated intervals
+can be tested on a countable dense set of translations by continuity.
+
+We use a third assertion with the same uniformity convention.
+For $R\ge R_0$, let
+\[
+ p_R(k)=2R(R-\sqrt{R^2-k^2}),\qquad |k|\le R/4 .
+\]
+For unit $g$ supported in this band in Fourier space require
+\begin{equation}\tag{G}\label{eq:G}
+ \frac1T\int_0^T\int_{B_t}|e^{-itp_R(D_y)}g(y)|^2\,dy\,dt\ge b
+\end{equation}
+for every global space-time set $B$ of coverage $\eta$ on all
+translated rectangles of time length $L/(2R)$ and spatial length $L$.
+The threshold $R_0$ may depend on the other fixed parameters.
+The lattice-to-translated change here doubles both lengths and
+divides coverage by four.
+
+\begin{theorem}\label{main}
+The following three statements are equivalent.
+\begin{enumerate}
+\item Uniform static observation holds in the plane.
+\item The bound \eqref{eq:G} holds.
+\item Uniform observation holds on the line on all moving thick sets.
+\end{enumerate}
+This equivalence holds in each of two readings.
+In the first, for every $L,\eta$ there exists a finite positive
+time. In the second, $T>0$ is fixed in advance and each statement
+is required for all $L,\eta$ at this very $T$.
+In the first reading the planar statement is also equivalent to
+qualitative finite-time observation of each individual thick set.
+\end{theorem}
+
+The quantification over lengths matters in the prescribed-time reading.
+The proof changes thickness parameters. It gives no equality of optimal
+constants. We first prove the finite-time stationary and circle
+reductions, then the local estimate and the implication from the line
+to \eqref{eq:G}. The last section of the proof treats fixed physical time.
+
+\paragraph{Terminology and limits.}
+A sequence is called invisible when its observed fractions tend to zero
+with unit norms and fixed coverage parameters. For a sequence of trials
+of length tending to infinity one can restrict to a shorter prescribed
+length, including one tending sufficiently slowly to infinity. Partition
+into full trials of this length and discard a final remainder. If the
+new length is at most half the old length, a full trial has fraction
+at most twice the old one. Translate the initial state and the mask
+in time. In particular one can arrange vanishing integrals by taking
+the new lengths to infinity more slowly than the reciprocal fractions.
+
+
+\section{Stationary reduction and the exact circle}
+\paragraph{The shell test.}
+Set $H_d=|D|^2$. At fixed lattice parameters uniform observation
+in some time is equivalent to the existence of $\delta,b>0$
+such that for every real $\lambda$,
+\begin{equation}\label{shell}
+ \supp\widehat f\subset\{\,||\xi|^2-\lambda|<\delta\,\}
+ \quad\Longrightarrow\quad
+ \|\ind_A f\|_2^2\ge b\|f\|_2^2 .
+\end{equation}
+Indeed $\|U_d(t)f-e^{-it\lambda}f\|_2\le t\delta\|f\|_2$
+on such a shell for $t\ge0$, so $\sqrt{{\cal M}_T}\le\|\ind_A f\|_2+
+T\delta/\sqrt3$ for unit data. Conversely project onto
+$||\xi|^2-\lambda|\le\delta/2$. The triangle inequality gives
+\[
+ \sqrt b\|f\|_2\le\|\ind_A f\|_2+
+ \frac{2(1+\sqrt b)}{\delta}\|(H_d-\lambda)f\|_2 .
+\]
+Apply this to the temporal transform with phase $+it\lambda$
+of $\chi_T(t)U_d(t)f$, where
+$\chi_T(t)=\sqrt{2/T}\sin(\pi t/T)\ind_{[0,T]}$.
+Minkowski and Plancherel give
+$\sqrt b\le\sqrt{2{\cal M}_T}+2(1+\sqrt b)\pi/(\delta T)$
+for unit data. Here $\|\chi_T'\|_2=\pi/T$, and density extends
+the estimate from regular data. Thus $T\ge4(1+\sqrt b)\pi/
+(\sqrt b\delta)$ gives $b/8$. This is the resolvent argument
+of Miller \cite{Miller}.
+
+If no such bound holds, take unit shell states with widths and
+observed masses at most $n^{-3}$, yielding observations with
+\emph{integrals} tending to zero up to time $n$. On each trial take
+a finite box of lattice cells with integrated exterior mass below
+$1/n$. Translate the boxes and data by lattice vectors to make
+the boxes disjoint. Keep each pattern inside its box and fill
+the complement of all boxes. The resulting single thick set
+fails in every finite time by positivity. One can even use
+open cell patterns by outer regularity within the finitely many
+cell interiors, adding arbitrarily little integrated mass and
+discarding null cell boundaries. This proves the needed gluing
+claim from \cite{Slices}. For a single detector realizing all
+infima, put copies of every finite array of rational grid patterns
+of admissible coverage in disjoint lattice boxes. On each finite
+trial approximate the set in measure inside a large box by grid
+unions, adding cells of the fine grid to round each coverage up
+if needed. Absolute continuity of the trial integral and the
+exterior tail give the claim, with no countability assumption on
+the possible times.
+
+\begin{lemma}\label{localanalytic}
+On a fixed bounded Fourier ball, sampling on thick sets has a
+uniform positive lower bound. Moreover for functions of bounded
+total squared norm supported in this ball, vanishing observation
+on arbitrary varying measurable sets passes to any fixed smooth
+compact Fourier multiplier. One may include passive parameters
+with a positive measure in the latter assertion.
+\end{lemma}
+\begin{proof}
+Tile by cubes of a fixed side, with centers $j$. For each function
+use the normalization
+$d_j^2=\int |f(x)|^2(1+|x-j|^2)^{-d-2}\,dx$.
+The sum is bounded by $C\|f\|_2^2$. After translation and division
+by $d_j$ the inputs are bounded in a polynomially weighted $L^2$
+space. Reproduce by a smooth cutoff equal to one on the spectrum.
+The Schwartz kernel, also on compact sets of complex arguments,
+gives a normal family of entire functions. Subsequence limits are
+also distributional limits by the common weighted bound. Multiplier
+outputs converge locally uniformly to the multiplier of the limit
+by the same kernel estimate. If the normalized observed integral
+tends to zero on a cube, pass to a weak-star limit of its indicators.
+Either the limit indicator weight is zero, or the analytic limit
+vanishes on a set of positive measure, hence everywhere by iterated
+one-variable uniqueness. In both cases the normalized output integral
+on the observed portion tends to zero. With fixed coverage the
+normalized input integral on the \emph{whole} cube tends to zero.
+These implications are uniform by contradiction. Sum using $d_j^2$,
+separating normalized observed integrals above a fixed threshold
+whose total weights tend to zero, and then decrease the threshold.
+The estimates integrate unchanged over passive parameters.
+\end{proof}
+
+Thus in the failed shell test $\lambda=R^2\to\infty$ on a
+subsequence. After scaling the spectrum by $1/R$ use a finite
+smooth partition of unity on a neighborhood of the unit circle,
+subordinate to arcs rotating inside the sector $\xi_x>0$,
+$|\xi_y|\le R/4$ in original units. Each piece stays invisible
+by Lemma~\ref{localanalytic}. Some piece has norm at least the
+reciprocal of the partition size by the triangle inequality.
+Normalize and rotate, using the coverage change stated above.
+
+\paragraph{Passage to \eqref{eq:G}.}
+For such a shell wave $u$, define
+$v(t,y)=\sqrt{2R}\,e^{-iRx}u(x,y)|_{x=2Rt}$.
+It has unit space-time norm, and the transformed shell symbol is
+\[
+ \tau+\frac{\tau^2}{4R^2}+k^2
+ =(\tau+p_R(k))\left(1+\frac{\tau-p_R(k)}{4R^2}\right).
+\]
+On the sector the second factor equals
+$(\xi_x+\sqrt{R^2-k^2})/(2R)$ and is bounded below.
+Thus $e=(D_t+p_R(D_y))v$ has norm $O(\delta)$.
+The global detector becomes $B=\{(t,y):(2Rt,y)\in A\}$
+and has the required rectangular coverage. For each duration $S$,
+Duhamel, Cauchy--Schwarz and translation give
+\[
+ \frac1S\int_{\R}\int_0^S
+ \|v(t+r)-e^{-irp_R(D_y)}v(t)\|_2^2\,dr\,dt
+ \le \tfrac13 S^2\|e\|_2^2.
+\]
+For instance the norm at time $r$ squared is bounded by
+$r\int_0^r\|e(t+h)\|_2^2dh$. Weight starting times by
+$\|v(t)\|_2^2dt$ and translate the detector accordingly.
+For $S\to\infty$ with $S\delta\to0$ the expected observed
+fraction for normalized exact data tends to zero. This gives
+failure of \eqref{eq:G} in the finite-time reading.
+
+Conversely a failure of \eqref{eq:G} in that reading supplies
+$R,S\to\infty$ and invisible exact waves $w$ at fixed coverage.
+Take $S=n$, $R\ge n$, and fraction below $1/n$.
+Put $v=\chi_S w$ with $\chi_S=S^{-1/2}\chi(t/S)$,
+$\chi\in C_c^\infty(0,1)$ of norm one. This has unit norm and
+observed mass at most $\|\chi\|_\infty^2$ times the trial fraction.
+Undo the transformation. The full transformed residual is
+\[
+ \frac{\chi_S'}{i}\left(1-\frac{p_R(D_y)}{2R^2}\right)w
+          -\frac{\chi_S''}{4R^2}w,
+\]
+of norm at most $\|\chi'\|_2/S+\|\chi''\|_2/(4R^2S^2)$.
+Projection onto the closed shell of half-width $S^{-1/2}$
+costs $O(S^{-1/2})$ in norm. Renormalization therefore preserves
+invisibility on an open shell of twice that width. The inverse
+mask is thick at side $L$. Dilation handles lattice unit scale.
+This proves the two-way stationary assertion.
+
+\section{Transfer to dense blocks at the square-root scale}
+\label{sec:clipped}
+
+We prove a one-step result without a spacing condition. It gives
+an observation estimate for a truncated energy, and a transfer
+of the full measurement after small, block-dependent changes to
+the detector. The argument adapts the finite filters of
+\emph{Separating frequency bands on sparse observation intervals}.
+The additional ingredient is a bounded test function for each
+entire block, localized in frequency about its own tangent.
+
+Use the exact phase $p_R$ in (G), or $p(\xi)=\xi^2$. A change
+of frame and modulation lets us use
+\[
+ p(\xi)=p_R(a+\xi)-p_R(a)-p_R'(a)\xi
+\]
+on any chosen subband, translating its spectrum into $[-H,H]$
+with $1\ll H\le R$. We only consider original frequencies
+in $[-R/4,R/4]$. Extend $p_R$ smoothly to the whole line by
+extending its second derivative positively, using a smooth
+cutoff in $\xi/R$ between $1/4$ and $1/2$ to interpolate to
+the constant 2. Thus
+\[
+ p(0)=p'(0)=0,\qquad c\le p''\le C,\qquad
+ |p^{(j)}|\le C_j H^{2-j}\quad(j\ge2).
+\]
+Time and space translations are allowed. All constants below
+are uniform under these changes.
+
+Write $u=e^{-itp(D_y)}g$ for bandlimited $L^2$ data and $u_j$
+for its disjoint Fourier projections to $[j-1/2,j+1/2)$.
+Let $Q$ be a rectangle centered at the origin with time length
+$\le A_0/H$ and spatial length $\le A_0$, where $A_0$ is
+fixed. Use $dm=H\,dt\,dy$ and put
+\[
+ p_j=\int_{\mathbb R}(1+y^2)^{-10}|u_j(0,y)|^2\,dy,
+ \qquad p_*=\sum_j p_j,\qquad P=\sqrt H .
+\]
+Take the partition into half-open intervals $I$ of length $P$
+shifted by a real number uniform modulo $P$. Use $\mathbb E$
+for this expectation. A block uses all the packets whose
+\emph{centers} belong to it, with sums $u_I$ and $p_I$.
+Discard empty blocks.
+
+\begin{theorem}\label{thm:clip}
+For every $\epsilon>0$ there are $H_0$ and $C_\epsilon$
+depending only on $\epsilon,A_0$ and the phase bounds such
+that for every $H\ge H_0$, every $g\in L^2(\R)$ with
+$\supp\widehat g\subset[-H,H]$ in the stated phase range,
+and every measurable $E\subset Q$,
+\begin{equation}\label{eq:clip}
+ \mathbb E\sum_I\sqrt{p_I}\int_E |u_I|\,dm
+ \le \epsilon p_*+C_\epsilon\int_E |u|^2\,dm .
+\end{equation}
+In particular the same result, changing constants, holds for
+the integrand $\min(|u_I|^2,Kp_I)$ for each fixed $K$.
+\end{theorem}
+
+\begin{proof}
+Normalize $p_*=1$ and suppose $H\to\infty$ and
+$\int_E|u|^2\,dm\to0$. It suffices to prove vanishing of
+the left hand side, since it is uniformly bounded by the
+local estimates below. The unnormalized assertion follows
+by homogeneity and the truncated version uses
+$\min(z^2,Kp)\le\sqrt{Kp}\,z$ for $z\ge0$.
+
+\paragraph{Local estimates.}
+For a symbol $m_j$ set $M_j=\max_{0\le l\le 40}
+\sup_{|\xi-j|\le 2}|m_j^{(l)}(\xi)|$. One has
+\begin{align}
+ |m_j(D_y)u_j(t,y)|
+  &\lesssim M_j\sqrt{p_j}\,(1+|y|+H|t|)^{30},\nonumber\\
+ \int_{|y-z|\le 1}\Big|\sum_j m_j(D_y)u_j(t,y)\Big|^2\,dy
+  &\lesssim (1+|z|+H|t|)^{60}\sum_j M_j^2p_j .
+ \label{eq:clip-bessel}
+\end{align}
+Indeed, insert a smooth cutoff to $|\xi-j|\le 2$, demodulate
+and translate at speed $p'(j)$. The relative phase on that
+band has uniformly bounded positive-order derivatives.
+Integration by parts gives a kernel bounded by
+$C M_j(1+|t|)^{16}(1+|y|)^{-16}$. Cauchy--Schwarz with
+the weight defining $p_j$ gives the first assertion since
+$|p'(j)|\lesssim H$. Multiply the sum by a translated
+bandlimited Schwartz bump bounded below in modulus on the
+unit window, use bounded overlap in frequency and integrate
+the first bound to get the second.
+For packets of a single block $I$ in its own frame with
+velocity $v_I=p'(c_I)$ at its midpoint $c_I$,
+the same proof replaces $H|t|$ by $P|t|$ on the right
+when the spatial variable on the left is $y+v_I t$.
+
+\paragraph{Propagation to finitely many filters.}
+The observation still tends to zero for a product of any
+fixed number of smooth filters $\phi((D_y-v)/W)$ with
+$|v|\le C_0 H$ and $c_0 P\le W\le C_0 H$.
+The claim is uniform over bounded smooth families with
+common compact support, and allows a bounded constant
+added to each filter.
+
+To verify it put
+$B_v(\xi)=p(\xi)-p(v)-p'(v)(\xi-v)\ge c|\xi-v|^2/2$.
+First use $e^{-rB_v(D_y)}$ with $0<r\le C_1/H$.
+In coordinates $s=Ht$, $z=y-p'(v)t$, the function
+\[
+ F_z(s)=(1+is)^{-100} e^{it(p(v)-vp'(v))}
+             u(t,z+p'(v)t)
+\]
+is in the Hardy space of the lower half-plane. Before the
+denominator, its temporal frequencies are $-B_v(\xi)/H$,
+and the compact spectrum gives a finite Fourier measure.
+Continuation downwards to height $h=Hr$ inserts the desired
+filter. The integrated squared boundary norm over the
+bounded $z$-range meeting $Q$ is $O(1)$ by
+\eqref{eq:clip-bessel}, and is $o(1)$ on the transformed
+mask. If $F$ denotes one such function, $E_z$ its boundary
+mask and $\theta=P_h*\mathbf 1_{E_z}$ with the Poisson
+kernel $P_h(s)=h/(\pi(h^2+s^2))$, then for $K>1$,
+\[
+ K^\theta |F(\cdot-ih)|^2
+ \le P_h*(K^{\mathbf 1_{E_z}}|F|^2).
+\]
+This follows by the logarithmic submean inequality and
+Jensen's inequality. Equivalently multiply $F$ by a bounded
+analytic function of modulus $K^{\theta/2}$ at height $h$,
+obtained by harmonic conjugation, and use Poisson submean.
+On $E_z\cap\{\theta\ge d\}$ the total integrated cost is at
+most $K^{-d}(O(1)+Ko(1))$. The remaining set meets every
+interval of length $h$ in measure at most $2\pi dh$ by
+evaluating $\theta$ at any point of that set in the
+interval. Its Poisson average is $O(d)$ by summing tails,
+so its cost is $O(d)$ by the same estimate with $K=1$.
+The continued denominator is bounded above and below in
+modulus on the transformed rectangle. Let $H\to\infty$,
+then $K\to\infty$ and $d\downarrow0$.
+
+Here is the approximation step for nonquadratic phases.
+Write $b(x)=p(v+Wx)/W^2$, up to an affine function.
+All derivatives of order at least two are uniformly
+bounded, with $b''$ bounded below. For $\rho\downarrow0$
+the functions
+\[
+ \int \frac{\sqrt{b''(w)}}{\sqrt{2\pi}\rho}\,
+  \phi(w)\exp\left(-\frac{b(x)-b(w)-b'(w)(x-w)}{\rho^2}\right)dw
+\]
+tend to $\phi(x)$ uniformly in $C^{40}(\mathbb R)$.
+Indeed set $w=x+\rho z$. The exponent becomes
+$-z^2\int_0^1 (1-\theta)b''(x+(1-\theta)\rho z)\,d\theta$.
+All required derivatives of the integrand are dominated by
+a polynomial times $e^{-cz^2/2}$, and replacing the shifted
+arguments by $x$ costs $O(\rho)$ in the integral by the mean
+value theorem. The resulting Gaussian has integral one after
+including its prefactor. For fixed $\rho$, Riemann sums on
+the common support approximate the integral uniformly in
+the same norm by the same Gaussian decay and derivative
+bounds. These are bounded finite sums of the preceding
+filters centered at $v+Ww$ with $r=(\rho W)^{-2}$.
+Products of the exponentials combine into one, times a
+constant at most one. In fact $\sum r_i B_{v_i}$ is
+$(\sum r_i)B_{v_*}$ plus its nonnegative minimum, where
+$p'(v_*)$ is the weighted average of $p'(v_i)$.
+Equation \eqref{eq:clip-bessel} controls the approximation
+error. This proves the propagation assertion.
+
+\paragraph{Finite filters on the blocks.}
+Fix $0<q<1/10$. For each grid choose coefficients
+$b_{\nu I}$ so that $C_{IJ}=\sum_\nu b_{\nu I}b_{\nu J}$
+satisfies
+\begin{equation}\label{eq:clip-budget}
+ 0\le C_{II}\le1,\qquad
+ \sum_I p_I(1-C_{II})\le q,\qquad
+ \sum_{I\ne J}p_Ip_J C_{IJ}^2\le 8q ,
+\end{equation}
+and
+\begin{equation}\label{eq:clip-filter}
+ \mathbb E\int_E\sum_\nu\Big|\sum_I b_{\nu I}u_I\Big|^2\,dm=o(1).
+\end{equation}
+For details, begin with $d_I=1$. While
+$\sum p_Id_I^2>q$, take a shortest closed interval of block
+midpoints of residual mass at least $q$, breaking ties to
+the left. For its center $v$ and length $W>0$ take
+$g_I=\sin\theta((c_I-v)/W)$, $e_I=\cos\theta((c_I-v)/W)$
+with smooth $0\le\theta\le\pi/2$ equal to $\pi/2$
+on $[-1/2,1/2]$ and zero outside $[-1,1]$. For a
+singleton use its indicator and complement. Set
+$b_{\nu I}=d_Ig_I$ and update $d_I\gets d_I e_I$.
+Each step removes squared mass at least $q$, so there are
+at most $1+1/q$ steps. Diagonal estimates telescope.
+For a nonsingleton, the support has residual mass at
+most $4q$ by covering with four intervals shorter than $W$.
+In the off-diagonal sum the singleton terms vanish.
+For $\mu\ge\nu$, the squared inner product of two
+nonsingleton coefficient vectors in $\ell^2(p_I)$ is
+bounded by
+$(\sum_I p_I b_{\nu I}^2)
+ (\sum_{I:\, b_{\nu I}\ne0}p_I b_{\mu I}^2)$.
+Summing first over $\mu$ and then over $\nu$ and using
+symmetry proves \eqref{eq:clip-budget}.
+
+For \eqref{eq:clip-filter}, fix small $\alpha>0$.
+If $W>P/\alpha$, replace the sampled sine or cosine by
+its smooth value on the actual frequency. The error on each
+unit band, including the derivatives needed in
+\eqref{eq:clip-bessel}, is $O(\alpha)$. Otherwise extend
+the midpoint values to step functions on all blocks and
+smooth them at radius $\alpha P$, also for singletons.
+Up to constants these are uniformly smooth compactly
+supported filters at scale $P$ for fixed $\alpha$.
+Local symbol errors can occur only within $\alpha P+2$
+of a grid boundary and have bounded derivatives through
+order 40 uniformly once $\alpha P\ge1$. Each packet
+has exceptional probability $O(\alpha+P^{-1})$ independent
+of the rule selecting the filters. Thus the expected
+squared replacement error is $O_q(\alpha+P^{-1})$ by
+\eqref{eq:clip-bessel}, including for products by the
+Leibniz rule. Propagate the smooth replacements and
+then let $\alpha\downarrow0$.
+
+\paragraph{A test for an entire dense block.}
+In the coordinates $(t,z)=(t,y-v_I t)$ use the scaled
+variables $(P^2t,Pz)$. Let $a_I^2$ be the convolution
+of $|u_I|^2$ in these variables with the probability
+kernel $c(1+|w|^2)^{-100}$ on $\mathbb R^2$. The notation
+here and below is pulled back to $(t,y)$ after convolution.
+In the scaled variables the spectrum of $u_I$ lies in
+a fixed box after modulation, by Taylor's theorem. A smooth
+reproducing kernel and Cauchy--Schwarz imply
+$|u_I|\le C a_I$. Moreover translation by $w$ in the
+scaled variables changes $a_I$ by a factor at most
+$C(1+|w|)^{100}$ in either direction by the kernel ratio.
+
+Fix $0<\delta<1/40$. In the same variables take a
+nonnegative Schwartz probability kernel $\kappa_\delta$
+with Fourier support in $[-\delta,\delta]^2$ (use a
+normalized squared modulus of a bandlimited Schwartz
+function). Put
+\[
+ f_I=\kappa_\delta*(1+a_I^2/p_I)^{-1},\qquad z_I=f_Iu_I.
+\]
+Then $0<f_I\le1$ and
+\begin{equation}\label{eq:clip-test}
+ |z_I|\le C_\delta\sqrt{p_I},\qquad
+ \limsup_{H\to\infty}\sup_{I,\,\mathrm{grid}}\int_Q f_I^{-1}\,dm
+ \le C_{A_0},
+\end{equation}
+where the second constant is independent of $\delta$.
+The first assertion follows by moderation of $a_I$ and
+Schwartz decay. For the second, Jensen bounds $f_I^{-1}$
+by $1+\kappa_\delta*a_I^2/p_I$. For a displacement
+$(w_1,w_2)$ in the scaled variables, the integral of the
+translated $|u_I|^2$ on $Q$ is at most
+$C_{A_0}p_I(1+|w|/P)^{60}$ by the moving-frame version
+of \eqref{eq:clip-bessel}. Indeed $|v_I|\lesssim H$,
+so the original rectangle is in a bounded spatial window
+in this frame. Integrate against the two probability
+kernels and let $P\to\infty$ at fixed $\delta$ to get
+\eqref{eq:clip-test}.
+
+The Fourier support of $f_I$ in $(t,y)$ obeys
+$|\zeta|\le\delta P$, $|\sigma+v_I\zeta|\le\delta P^2$.
+All support assertions can be taken distributionally,
+since the functions have polynomial growth and compact
+spectra. The spatial frequency supports of $z_I$ overlap boundedly.
+Hence
+\[
+ \int_Q\sum_\nu\Big|\sum_I b_{\nu I}z_I\Big|^2\,dm\lesssim 1.
+\]
+Indeed multiply by a spatial bandlimited Schwartz bump
+majorizing the rectangle in modulus, use overlap,
+$C_{II}\le1$, $|z_I|\le|u_I|$, and
+\eqref{eq:clip-bessel} summed with the bump tails.
+By Cauchy--Schwarz in \eqref{eq:clip-filter},
+\begin{equation}\label{eq:clip-mixed}
+ \mathbb E\int_E\sum_{I,J} C_{IJ} u_I\overline{z_J}\,dm=o(1).
+\end{equation}
+
+\paragraph{Separation of the mixed products.}
+Choose a Schwartz cutoff $\chi(Ht,y)$ bounded below by
+one in modulus on $Q$, with Fourier widths at most $H,1$.
+Call a packet a boundary packet if its center is within
+$4\delta P$ of an endpoint of its block. For adjacent
+blocks in \eqref{eq:clip-mixed} keep the interior of
+$u_I$ paired with the whole $z_J$. The omitted terms
+have expected absolute integral $O(\sqrt\delta)$ by
+Cauchy--Schwarz, $|C_{IJ}|\le1$, $|z_J|\le|u_J|$,
+bounded neighbor count, \eqref{eq:clip-bessel}, and
+boundary probability at most $8\delta$. In fact the
+expected sum of the squared norms of the omitted parts
+of $u_I$ on $Q$ is $O(\delta)$, while the corresponding
+sum for the whole $z_J$ is $O(1)$. Neither bound depends
+on $q$.
+
+For all other off-diagonal products times $\chi$, writing
+$(\sigma,\zeta)$ for an output frequency, we have
+\[
+ |\zeta|\ge\delta P,\qquad
+ |\zeta-(c_I-c_J)|\le C P,\qquad
+ |\sigma+p(c_I)-p(c_I-\zeta)|\le C_\delta P|\zeta| .
+\]
+The first bound holds for sufficiently large $P$ at fixed
+$\delta$ since at least one adjacent factor is interior.
+For nonadjacent blocks the original gap is at least $P-1$.
+For the last bound, let the two input frequencies be
+$\xi,\xi'$ and let $a=\zeta-(\xi-\xi')=O(P)$.
+The shift from the cutoff and $f_J$ contributes
+$-v_Ja+O(P^2)$ to $\sigma$, since $|v_J|\lesssim H$.
+As $|\xi'-c_J|\lesssim P$, Taylor gives
+$p(\xi')-v_Ja=p(\xi-\zeta)+O(P^2)$.
+Replacing $\xi$ by $c_I$ in the difference costs
+$O(P|\zeta|)$ by the bound on $p''$.
+The derivative of $p(x)-p(x-\zeta)$ has fixed sign
+and magnitude at least $c|\zeta|$. Thus the allowed
+$c_I$ lie in an interval of length $O_\delta(P)$.
+The second bound then gives a bounded number of $c_J$
+per $c_I$, proving $O_\delta(1)$ overlap.
+
+Each retained product including the cutoff has squared
+$L^2(dm)$ norm $O_\delta(p_Ip_J)$ by
+\eqref{eq:clip-test} and \eqref{eq:clip-bessel} with
+rapid decay of $\chi$. By Plancherel and
+\eqref{eq:clip-budget}, their sum with coefficients
+$C_{IJ}$ has norm $O_\delta(\sqrt q)$ for each shift.
+Since $m(Q)$ is bounded, this controls the integral
+on $E$.
+
+The diagonal in \eqref{eq:clip-mixed} differs from
+$\mathbb E\sum_I\int_E f_I|u_I|^2\,dm$ by at most
+$Cq$ by \eqref{eq:clip-budget} and \eqref{eq:clip-bessel}.
+Consequently its latter expression has limit superior
+at most $C\sqrt\delta+C_\delta\sqrt q+Cq$.
+By Cauchy--Schwarz and \eqref{eq:clip-test}, the square
+of the left side of \eqref{eq:clip} is bounded in the
+limit by $C_{A_0}$ times this estimate. Send $q\downarrow0$
+first, then $\delta\downarrow0$.
+\end{proof}
+
+\begin{proposition}\label{prop:clip-masks}
+Consider a sequence with $H\to\infty$ in the setting above.
+Suppose $E$ occupies at least a fraction $\eta>0$ of each
+detector tile of time length $a/H$ and spatial length $b$,
+where $a,b>0$ are fixed. Take an interval $J$ consisting
+of full time rows of this tiling. For unit inputs such that
+$|J|^{-1}\int_{E\cap(J\times\mathbb R)}|u|^2\to0$, there are
+shifts and sets $E_I\subset E$ losing at most an $o(1)$ fraction
+of each tile, uniformly in $I$, for which
+\[
+ |J|^{-1}\sum_I\int_{E_I\cap(J\times\mathbb R)}|u_I|^2\longrightarrow0,
+ \qquad \sum_I\|u_I(0)\|_2^2=1 .
+\]
+\end{proposition}
+\begin{proof}
+Use the same shift in all tiles. For a fixed $0<\gamma<\eta$,
+delete from $E$ in each tile the points with
+$|u_I|>C_{a,b}\sqrt{p_I/\gamma}$ using that tile's midpoint
+weights. This removes at most a $\gamma$ fraction of the
+tile by \eqref{eq:clip-bessel}. On the remaining set
+$|u_I|^2\le C_{a,b}\gamma^{-1/2}\sqrt{p_I}|u_I|$.
+Sum \eqref{eq:clip} over tiles, using
+$\sum_{\mathrm{tiles}}p_*\lesssim_b H|J|/a$ by bounded
+sums of translates and unitarity. Divide by $H|J|$ and take
+the sequence limit, then $\epsilon\downarrow0$. This gives
+vanishing expected total measurement for each fixed $\gamma$.
+Take $\gamma\downarrow0$ slowly by a diagonal choice and
+select a shift at each stage. The norm identity follows
+from disjoint Fourier supports.
+\end{proof}
+
+The same argument allows shorter time cells of a finer detector
+grid when applying the theorem on a later, coarser time scale.
+In a daughter's moving frame a new tile of time length
+$1/P$ and a sufficiently large fixed spatial length contains,
+after undoing the shear, enough complete original tiles to
+retain fixed positive coverage. Indeed in each full old
+time row the moving interval shifts by at most a constant,
+so increasing the new spatial length to exceed twice that
+constant plus four old spatial lengths leaves at least half
+of each row covered by complete tiles. Two partial old rows
+cost $O(P/H)$ of the new tile. For trials bounded below in
+length, one may discard the two partial new rows at a cost
+$O(1/(P|J|))$ by unitarity. Thus the transfer iterates any
+fixed number of times, with constants allowed to depend on
+that number. The estimate gives no uniform control for a
+number of steps growing with $H$.
+
+\section{Two splits suffice to reach the moving line}\label{passes}
+Suppose \eqref{eq:G} fails, either at fixed $T$, or with trial durations
+$S\to\infty$ and fixed $L,\eta$. In both cases $R\to\infty$.
+In the latter case shorten to $S\le R^{1/8}$ as necessary, still
+with $S\to\infty$. In the former write $S=T$.
+The exact phase has
+\[
+ p_R''(k)=2(1-k^2/R^2)^{-3/2},\qquad |p_R'(k)|\le R
+ \quad (|k|\le R/4).
+\]
+All hypotheses of the preceding section hold for $H=R$.
+
+\paragraph{Keeping the original time rows.}
+We use a slightly more precise part of Proposition~\ref{prop:clip-masks}.
+At any $H$ in that proposition we may tile the trial by equal time
+rows of lengths between $1/(2H)$ and $1/H$ and spatial cells of
+length $L$. The proof works verbatim with these bounds, by taking
+$\lceil HS\rceil$ rows for large $H$. It uses no lower bound
+on the actual observation set in any working tile. Moreover the
+deleted part occupies at most $\gamma L$ on every spatial cell
+at \emph{each time}, by the second estimate of
+\eqref{eq:clip-bessel} at that time, with the constant in the threshold
+enlarged depending on $L$. It therefore occupies at most $2\gamma L$
+on every translated interval of length $L$, including after a shear
+and its inverse. This is a statement about the deletions alone.
+
+Choose a grid with vanishing summed observation on these modified
+sets. Because the squared norms sum to one, some nonzero block
+has observation divided by its own squared norm at most the sum
+of observations (fractions throughout). Normalize this block.
+Choose any $a$ in its Fourier support, translate coordinates by its
+velocity $p_R'(a)$ and demodulate. The new phase is the tangent
+remainder in Section~\ref{sec:clipped} and the bandwidth fits
+$[-H',H']$ with $H'=\sqrt R+2$. Apply the same argument a second
+time at $H'$ to the sheared modified set. Normalize the selected
+block, then undo the shear and modulation. The result has original
+phase, Fourier support in an interval of length $W=O(R^{1/4})$
+inside the original band, and vanishing observation on a set $B'$
+with at most $o(L)$ removed from each length-$L$ spatial interval
+at each time. Take $B'=B$ outside the trial. In particular $B'$
+has coverage at least $\eta/2$ on the \emph{original} translated
+rectangles of time length $h=L/(2R)$ and spatial length $L$.
+
+\paragraph{Averaging and curvature.}
+Choose a carrier $a$ in the final support. In its tangent frame
+write $w(t,z)$ for the demodulated wave, $C_t=B'_t-p_R'(a)t$.
+In each full time row $J$ of length $h$, the shear moves by at most
+$L/2$. For any interval of length $2L$ its unsheared copies over
+the row contain a common interval of length $L$. Therefore
+\[
+ m_J(z)=h^{-1}\int_J\ind_{C_t}(z)\,dt
+\]
+has mean at least $\eta/4$ on every interval of length $2L$.
+The set $F_J=\{m_J\ge\eta/8\}$ has coverage at least $\eta/8$
+on such intervals. This is where rectangular coverage becomes
+slice coverage. No thickness of $B_t$ was assumed.
+
+The tangent phase is $O(W^2)$ on the band, so
+$\sup_{t,t'\in J}\|w(t)-w(t')\|_2\lesssim W^2h=o(1)$.
+Freeze at the midpoint of each row, use
+$\ind_{F_J}\le (8/\eta)m_J$, and unfreeze. The observed fraction
+on the resulting slice-thick mask tends to zero. In detail each
+replacement changes a squared measurement against a weight in
+$[0,1]$ by at most twice the norm difference. The final partial
+row may be filled at a cost $h/S$.
+
+Put $\beta=p_R''(a)/2\in[1,2]$. On the final band,
+\[
+ |p_R(a+k)-p_R(a)-p_R'(a)k-\beta k^2|
+             \le C W^3/R .
+\]
+By Plancherel the error in norm throughout the trial is at most
+$CSW^3/R=o(1)$. The change $t'=\beta t$ gives invisible ordinary
+line waves on durations $\beta S$ with slice parameters
+$(2L,\eta/8)$. At prescribed time restrict to $[0,T]$ at a cost
+of a factor at most two. This proves that assertion 3 implies
+assertion 2 in both readings of Theorem~\ref{main}.
+
+\paragraph{The travelling product for the other implication.}
+Let $E_t$ be a moving line detector on $[0,T]$, extended by full
+slices elsewhere. For $V>0$ let
+$A_V=\{(x,y):y\in E_{x/V}\}$ and use the planar datum
+$e^{iVx/2}\phi(x)g(y)$ with $\phi$ unit Schwartz and $g$ unit.
+The static set has the same square parameters by Fubini.
+In $z=x-Vt$ the measurement equals
+\[
+ \frac1T\int_0^T\int_\R |U_1(t)\phi(z)|^2
+             \|\ind_{E_{t+z/V}}U_1(t)g\|_2^2\,dz\,dt.
+\]
+It tends to $\mathcal M_T(E,g)$ as $V\to\infty$. Truncate to bounded
+$z$ by uniform Schwartz decay on the fixed trial, change variable
+to $t'=t+z/V$, and use norm continuity of $U_1(t)g$ and uniform
+continuity of $U_1(t)\phi(z)$ there. The endpoint changes vanish.
+Choose $V$ separately for each trial, however long. Thus assertion
+1 implies assertion 3. The same proof gives the corresponding
+necessary moving condition from dimension $d$ to $d-1$.
+Together with the stationary argument, this finishes the first
+reading of Theorem~\ref{main}.
+
+
+\section{Prescribed physical time}\label{fixed}
+We prove the remaining implication, from \eqref{eq:G} at $T$ to
+static planar observation at $T$ for all thickness parameters.
+Start with invisible physical waves on $[0,T]$. We may assume
+compact spectral support by an $o(1)$ approximation in norm.
+All choices below are made along a sequence with $T$ fixed.
+
+\subsection{Selecting an annulus without shortening the trial}
+Here is the simultaneous Hardy argument used in the project
+\cite{Cyl,Sparse}. On a time fiber use a lower half-plane
+Hardy function $F$, denote $F_r(t)=F(t-ir)$, and let $E$
+be the observed times on that fiber. Allow arbitrary passive
+parameters. Assume the boundary norms squared have bounded integral
+and the norms squared on $E$ have integral tending to zero.
+The single-height reasoning in Section~\ref{sec:clipped} gives
+the same vanishing for $F_r$ uniformly in $r>0$, where the height
+may depend on the fiber. Also
+\begin{equation}\label{area}
+ \int_E\int_0^\infty r|F'(t-ir)|^2\,dr\,dt=o(1)
+\end{equation}
+after integration in the parameters.
+
+Indeed let $\theta=P_r*\ind_E$, take holomorphic $G$ with real part
+$\theta$, and set $V=e^{aG}F$ for fixed $a>0$. Its squared Hardy
+norm has integral at most $O(1)+e^{2a}o(1)$ by boundary values.
+For any such analytic $V$, Plancherel gives
+$\int_0^\infty r\|V_r'\|_2^2\,dr=\|V\|_{H^2}^2/4$ by integration
+of the exponential Fourier multiplier. On $\theta\ge d>0$,
+\[
+ |F'|^2\le 2e^{-2ad}(|V'|^2+a^2|G'V|^2),\qquad
+ G'V=e^{-G}(e^G V)'-V'.
+\]
+Apply the identity also to $e^GV$, whose norm is at most $e\|V\|$.
+On $E\cap\{\theta<d\}$ at height $r$, the exceptional indicator
+has Poisson average at height $r/2$ bounded by $Cd$, by the
+length-$r$ interval test of Section~\ref{sec:clipped}.
+Use $|F_r'|^2\le P_{r/2}*|F_{r/2}'|^2$ and integrate to get a
+cost $O(d)$. Take the sequence limit, then $a\to\infty$, then
+$d\downarrow0$. This proves \eqref{area}.
+
+Apply this with spatial point passive,
+$F(t)=U_2(t)f(x,y)/(1+it)$, and $E=[0,T]$ on the detector,
+empty elsewhere. Lower continuation inserts $e^{-rH_2}$ with
+$H_2=|D|^2$ in this section. The norm bounds follow from unitarity.
+For $r_j=2^{-j}$, $j\ge0$, the data
+\[
+ g_j=(e^{-r_jH_2}-e^{-2r_jH_2})f
+\]
+have summed squared norms at most one and summed observations
+$o(1)$. Indeed integrate vertically on $[r_j,2r_j]$ and use
+Cauchy--Schwarz with $dr/r$ and \eqref{area}. Removing the
+denominators multiplies by bounded factors on the trial and costs
+at most $C_T r_j^2$ times the observation of $e^{-2r_jH_2}f$
+in squared norm. These errors vanish in sum by single-height
+propagation and dominated convergence.
+
+Single-height propagation, now with $j$ also passive, applies
+to the waves of $g_j$ at heights $m r_j$ for each fixed positive
+integer $m$. Denominators are bounded on the trial at these heights.
+Take $\psi$ smooth, supported in $(1/4,4)$ and one on $[1,2]$.
+Uniformly approximate $\psi(x)/(e^{-x}-e^{-2x})$ on $[0,\infty)$
+by polynomials in $e^{-x}$ using continuity at both endpoints in
+this variable. The constant term uses the observation of $g_j$.
+The summed squared norm bound controls the error, so the waves
+of $\psi(r_j H_2)f$ have summed observations $o(1)$.
+Every fixed ball has $o(1)$ spectral mass, since a compact low
+frequency cutoff in energy passes by the same polynomial argument
+on the original wave, followed by Lemma~\ref{localanalytic}
+on each slice. Hence the squared norms of the annular data sum to
+at least $1-o(1)$ and are bounded in sum by overlap.
+Discarding a slowly growing initial range of indices costs $o(1)$
+by a diagonal choice. Selection proportional to the remaining
+squared norms gives a normalized invisible annulus at radii
+comparable to $2^{j/2}\to\infty$.
+
+\subsection{Longitudinal localization}
+For each fixed positive relative radius, partition the rescaled
+annulus smoothly into finitely many balls of that radius. By
+Lemma~\ref{localanalytic} with time passive and the largest-norm
+selection, some normalized piece stays invisible. Decrease the radius
+diagonally, rotating as before. Thus for some $R\to\infty$ the data
+are supported in a ball of radius $\epsilon R$ about $(R,0)$ in
+frequency, with $\epsilon\to0$. We may also arrange
+\begin{equation}\label{xloc}
+                  \|xf\|_2=o(R)
+\end{equation}
+after translating the waves and detectors.
+
+To see this, put $M=\sqrt R+R\sqrt\epsilon$ and use windows
+$\phi((x-a)/M)$, with $\phi$ a bandlimited unit Schwartz function,
+integrating in $da/M$. The data $f_a$ so obtained have total squared
+norm one and total second moment about $a$ at most $C M^2$.
+For $0\le t\le T$,
+\[
+ \int\|U_2(t)f_a-\phi((x-a-2Rt)/M)U_2(t)f\|_2^2\,\frac{da}{M}
+ \ \le\ C_\phi T^2(\epsilon R/M+M^{-2})^2.
+\]
+In fact expand the window in frequency $\nu$, use Plancherel
+in $a/M$, and compare phases for the shift $\nu/M$.
+The discrepancy is at most
+$t(2\epsilon R|\nu|/M+\nu^2/M^2)$ on the original support.
+Thus both the summed measurement and the summed moment divided
+by $R^2$ vanish. Select by squared norm using the sum of these
+two errors and translate by $a$. The added frequency width
+is $O(1/M)$, preserving the relative cap condition.
+
+\subsection{Energy coordinates}
+Choose $\chi\in C_c^\infty(\R)$ supported in $[0,T]$ and strictly
+positive on $(0,T)$. Write $\widehat{\chi}_+$ for its unitary
+transform with positive sign. Define $F_\lambda(x,y)$ by the same
+time transform of $\chi(t)U_2(t)f(x,y)$. The integral in $\lambda$
+of its squared detector norm is $o(1)$. Set
+\[
+ h_\rho(k)=\sqrt{\rho-k^2},\qquad
+ b_\rho(k)=\frac{\sqrt{2R}}{2h_\rho(k)}
+                    \widehat f(h_\rho(k),k)
+\]
+on the positive branch, taking $b=0$ off its support.
+Changing variables $\rho=\xi_x^2+k^2$ gives
+\[
+ \|b\|_{L^2_{\rho,k}}^2=1+o(1),\qquad
+ \|\partial_\rho b\|_{L^2_{\rho,k}}
+       \lesssim R^{-1}\|xf\|_2+R^{-2}=o(1).
+\]
+Here $h_\rho/R=1+o(1)$ on the support and differentiation is
+$(2\xi_x)^{-1}\partial_{\xi_x}$. All derivatives may be interpreted
+weakly since the support stays away from the branch boundary.
+
+On $0\le s\le T$ the partial Fourier transform in $y$ satisfies
+\begin{align*}
+ \sqrt{2R}\,(\mathcal F_yF_\lambda)(2Rs,k)
+ &= (2\pi)^{-1/2}\int_\R\widehat\chi_+(r)
+       e^{2iRs h_{\lambda-r}(k)} b_{\lambda-r}(k)\,dr\\
+ &= \chi(s)e^{2iRs h_\lambda(k)} b_\lambda(k)
+            +o_{L^2_{s,\lambda,k}}(1).
+\end{align*}
+Extend $h$ by arbitrary real values off its domain. For fixed $r$,
+translation changes $b$ by at most $|r|\|\partial_\rho b\|_2$.
+On the support of $b_\lambda$,
+$2R(h_{\lambda-r}-h_\lambda)=-r+o(1)$ uniformly for that $r$.
+Minkowski and domination by $C_T|\widehat\chi_+(r)|$ justify the
+limit. This calculation avoids approximating the whole circle
+by a parabola.
+
+Return to physical $y$ and restrict to $(2Rs,y)\in A$.
+The leading term has vanishing measured integral by the change of
+variables and Plancherel. Remove $\chi$ first on
+$[\alpha,T-\alpha]$ and then let $\alpha\downarrow0$, since the
+endpoint cost without the factor is at most $2\alpha\|b\|_2^2$.
+Select $\lambda$ with weight $\|b_\lambda\|_2^2d\lambda$
+normalized by its total. For $r_0=\sqrt\lambda$ on this support,
+$r_0/R\to1$ and $|k|=o(r_0)$. At $t=Rs/r_0$ the remaining
+phase $2Rs h_\lambda(k)$ equals $2Rs r_0-tp_{r_0}(k)$.
+This is a normalized invisible trial of \eqref{eq:G} with
+$B=\{(t,y):(2r_0t,y)\in A\}$ up to time $RT/r_0$.
+Replacing this time by $T$ costs $o(1)$ by unitarity. Hence
+failure of the planar assertion implies failure of \eqref{eq:G}
+also at prescribed time. This completes Theorem~\ref{main}.
+\hfill$\square$
+
+
+\section{What generalizes in dimension}
+Write $(G_d)$ for \eqref{eq:G} with $y,k\in\R^{d-1}$, $k^2$
+replaced by $|k|^2$, and spatial intervals replaced by cubes.
+For every $d\ge2$, static observation in dimension $d$ and
+$(G_d)$ are equivalent under either reading of Theorem~\ref{main}.
+Indeed the stationary and prescribed-time implications from failure
+of static observation in Sections 2 and \ref{fixed} work verbatim.
+In the rotation step one can use side $2\sqrt d L$ with fraction
+$\eta/(2\sqrt d)^d$, since its inscribed ball contains an
+old axis-parallel cube of side $2L$. All changes of energy variable
+still take place in just the first frequency. The converse in the
+finite-time reading uses the very same cutoff residual.
+
+Here is a direct converse at prescribed $T$. For a failing sequence of
+$(G_d)$, apply Lemma~\ref{localanalytic} in the rescaled transverse
+variables with time passive. As in Section~\ref{fixed}, retain unit
+data $g$ with frequencies of diameter $o(R)$, keeping the original
+mask and time. Set $h(k)=\sqrt{R^2-|k|^2}$ and fix $h_0$ equal to its
+value at one retained frequency. Choose $w\to\infty$ with $w/R\to0$
+and $\sup|h-h_0|/w\to0$ on the support. With $\phi$ unit Schwartz
+and $\phi_w(x)=w^{-1/2}\phi(x/w)$, take the unit datum
+\[
+ (\mathcal F_y f)(x,k)= e^{ixh(k)}\phi_w(x)\widehat g(k).
+\]
+At physical time $t$ this becomes
+\[
+ e^{ixh(k)-itR^2}\,(U_1(t)\phi_w)(x-2th(k))\widehat g(k).
+\]
+Replacing the moving factor by $\phi_w(x-2th_0)$ costs
+$O_T(w^{-2}+\sup|h-h_0|/w)=o(1)$ in norm uniformly over the trial.
+For the static detector $A=\{(x,y):y\in B_{x/(2R)}\}$ the remaining
+transverse measurement at $x$ is precisely that of $(G_d)$ at
+$s=x/(2R)$, up to scalar phases. After integration in $t$ the weight
+on $s$ is $2R\int_0^T|\phi_w(2Rs-2th_0)|^2dt\le R/h_0$.
+Its mass outside $[0,T]$ tends to zero. Indeed $s=th_0/R+wz/(2R)$
+with measure $dt\,|\phi(z)|^2dz$, where $h_0/R$ is between
+$\sqrt{15}/4$ and one. The exceptional length in $t$ is
+$O(w|z|/R)$. This proves the claim.
+
+The step to a quadratic moving equation used the one-dimensional
+bound on the number of block pairs at fixed output in
+Section~\ref{sec:clipped}. With vector $k$, a scalar phase
+difference generally only controls one component of $k$. Thus
+we obtain no corresponding dense block estimate here for $d>2$.
+A negative planar answer would extend to every greater dimension
+by taking the product of the detector with full space and tensoring
+each trial datum with any fixed unit state. The factor in the new
+coordinates has constant norm.
+
+
+\section{A periodic test in one fixed direction}\label{period}
+Theorem~\ref{main} allows a further restriction of the test family.
+The moving-to-periodic construction of \cite{Strips} used rational
+directions chosen with the period. Here we keep one direction,
+prescribe the carrier in advance, and work with travelling waves on
+the plane. The period can be chosen last even at fixed physical time.
+
+\begin{corollary}\label{thin}
+Fix $e=(1,\sqrt2)/\sqrt3$, and let $N$ run through any unbounded
+increasing sequence of positive integers. Prescribe functions
+$r_N,b_N>0$ on this sequence satisfying
+\[
+             r_N\longrightarrow\infty,\qquad
+             r_N=o(N^2),\qquad b_N\longrightarrow\infty.
+\]
+In either reading of Theorem~\ref{main}, the planar assertion is
+equivalent to testing only static $N\Z^2$-periodic detectors in
+$\R^2$ and data supported in Fourier space on
+\[
+             \{\xi:|\xi-r_Ne|\le b_N\}.
+\]
+Require a uniform positive bound for all sufficiently large $N$.
+In the first reading it suffices to use lattice unit squares.
+In the prescribed-time reading quantify over all $L,\eta$.
+For example $r_N=N^2/\log(2+N)$ and $b_N=\log\log(3+N)$ suffice.
+\end{corollary}
+\begin{proof}
+Necessity follows by restriction. If the planar assertion fails,
+Theorem~\ref{main} supplies invisible moving-line trials at some
+fixed interval length $\ell$ and fraction $\eta$. In the finite-time
+reading choose durations $S\to\infty$ and dilate once so $\ell=1/2$.
+Otherwise put $S=T$. We construct periodic trials of the same
+durations. The parameters $S,\ell$, the moving mask and the unit datum
+are fixed during each limit in $N$. Approximate the datum with unit
+Schwartz data $g$ of compact Fourier support to within any given
+tolerance, and fix a unit Schwartz $\phi$ of compact Fourier support.
+
+Use coordinates $(x,y)$ along $e$ and $e^\perp=(-\sqrt2,1)/\sqrt3$.
+Take the travelling datum $e^{ir_N x}\phi(x)g(y)$, inside the
+prescribed ball for large $N$. Put $V=2r_N$.
+By the travelling product calculation in Section~\ref{passes}, the
+static assignment $y\in E_{x/V}$, with full slices outside the
+moving trial, has measurement converging to the moving measurement.
+Choose $Z$ so large that the fraction of the moving product density
+outside
+\[
+             [-Z,VS+Z]\times[-Z,Z]
+\]
+in these coordinates is below the tolerance for all $N$. Indeed
+the translated envelopes are $U_1(t)\phi(x-Vt)$ and $U_1(t)g(y)$,
+whose squared tails in their own frames tend uniformly to zero
+on this compact time interval.
+
+Copy the assignment inside the rectangle by translations by
+$N\Z^2$ in the original coordinates, filling all uncovered space.
+For large $N$ even the rectangles enlarged by $4\ell$ on each
+side are disjoint. If two enlarged copies met, some
+$m\in\Z^2\setminus\{0\}$ would satisfy
+\[
+ N|m|\le VS+C(Z+\ell),\qquad
+ N|e^\perp\cdot m|\le C(Z+\ell).
+\]
+But $|m_2^2-2m_1^2|\ge1$ implies
+$|e^\perp\cdot m|\ge 1/(3|m|)$. Multiplying gives a contradiction
+since $r_N=o(N^2)$ with the trial held fixed.
+Consequently every square of side $2\ell$ meets at most one copy.
+It contains a square aligned with $e,e^\perp$ of side $\ell$.
+On this smaller square the detector contains the translated
+assignment for that copy, or is full. Fubini gives coverage at least
+$\eta/4$ on the original square. The copied assignment costs at most
+the tolerance beyond the measurement on the infinite assignment,
+since it agrees on the central rectangle.
+Take tolerances tending to zero and choose $N$ sufficiently large
+at each trial. If one fixed finite time worked uniformly for
+the resulting parameters, subdivision would give a lower bound on
+all sufficiently long trials. At prescribed time the contradiction
+is immediate.
+\end{proof}
+
+In the plane formulation of \cite{Strips}, the
+long-time statement with $|p|\ge F(\max(1,N/T))$ is equivalent
+to the full finite-time problem for \emph{every} nonnegative
+$F(M)=o(M^2)$. Indeed take the above trials with $S\ge1$ and
+choose $r_N=o(N^2)$ tending to infinity and eventually greater
+than $2F(N/S)$ for each fixed $S$ in the countable list of trials.
+To see this, for trial indices $j\le m$ choose a threshold $N_m$
+above which all $F(N/S_j)/N^2<1/(4m)$ and all $N/S_j\ge1$.
+Take $N_m$ strictly increasing, $N_m\ge m^2$, and use
+$r_N=N^2/m$ on $[N_m,N_{m+1})$, with $b_N=\sqrt{r_N}$.
+The resulting supports lie above the desired cutoff.
+The reverse implication follows by restriction and subdivision.
+This comparison uses no uniform bound inferred from a fixed torus.
+
+
+\section{The missing estimate and what a failure requires}
+\label{endpoint}
+For a unit lattice cell $Q$ and nonnegative integrable density $h$,
+the least integral over a subset of measure $\eta$ is
+$\int_0^\eta h_Q^*(r)\,dr$ with increasing rearrangement. Indeed
+choose the strict sublevel of the quantile and fill the remainder
+inside the level set. Exchanging any chosen portion for an unchosen
+portion cannot lower the integral. Equivalently integrate the lower
+bound $\max(0,\eta-|\{h\le a\}\cap Q|)$ over $a\ge0$.
+Use $h=T^{-1}\int_0^T|U_d(t)f|^2dt$ for static trials and the actual
+intensity on space-time tiles for \eqref{eq:G}, normalizing tile
+measure and then multiplying back by tile volume. For the moving
+line do this at every time. Quantiles are measurable by testing
+rational thresholds, and ties can be cut from the left by integrating
+the level-set indicator. Thus the remaining moving problem is exactly
+whether the average of this sum over the spatial cells is bounded
+below uniformly over unit inputs, for some duration for each coverage.
+
+\paragraph{A precise strengthening that would suffice.}
+In the notation of Theorem~\ref{thm:clip}, specialize to the parabola
+and $Q$ of time length $1/H$ and spatial length one.
+The following step is \emph{unproved}. For each $\epsilon>0$ seek
+$H_0,C_\epsilon$ independent of $H\ge H_0$, the data and the measurable
+$E\subset Q$, such that
+\begin{equation}\tag{U}\label{unclip}
+ \mathbb E\sum_I\int_E |u_I|^2\,dm
+ \le \epsilon p_*+C_\epsilon\int_E |u|^2\,dm.
+\end{equation}
+Here the same $E$ is used throughout.
+This would settle even the prescribed-time version. To see why,
+rescale a putative moving counterexample to physical time $[0,1]$
+and approximate by compact spectra in $[-N,N]$, $N\to\infty$,
+with $o(1)$ error. Set $H=N^2$ and use
+$v(t,y)=\sqrt N\,u(N^2t,Ny)$ over a single time row.
+Its bandwidth is at most $H$. Sum \eqref{unclip} over unit spatial
+cells with the original rescaled mask, translating each cell and
+centering the time row. The sum of $p_*$ is bounded. After undoing
+the scaling, each block has bandwidth at most $(N+1)/N\le2$,
+so by Lemma~\ref{localanalytic} after modulation, the left side is
+at least a fixed positive constant. The right side tends to zero
+as the sequence limit is followed by $\epsilon\downarrow0$.
+
+\paragraph{A consequence with no extra hypothesis.}
+In the same single-row experiment Theorem~\ref{thm:clip}
+implies, for any fixed $K$, that
+\[
+ \mathbb E\sum_{Q,I}\int_{E\cap Q}
+ |v_I|^2\ind_{\{|v_I|\le K\sqrt{p_{I,Q}}\}}\,dm=o(1).
+\]
+Here $p_{I,Q}$ is the mass with that cell's midpoint normalization.
+Even the restriction to $E$ can be removed if the conclusion is
+formulated with the minimum of the two squared amplitudes:
+\begin{equation}\label{escape}
+ \mathbb E\sum_{Q,I}\int_Q
+        \min\{|v_I|^2,K^2p_{I,Q}\}\,dm=o(1).
+\end{equation}
+Indeed the same minimum on $E$ is small by the theorem. Return
+to the original coordinates, so each large spatial cell has length
+$N$ and the comparison amplitude is $a=K\sqrt{p_{I,Q}/N}$.
+At each time test a lattice cell of the original fixed thickness
+length inside this large cell. For the demodulated bandwidth-two
+block $b$ let $d$ be the local norm in Lemma~\ref{localanalytic}
+at this small cell. For every $\varepsilon>0$ there is $C_\varepsilon$
+such that
+\[
+ \int_{\text{cell}}\min(|b|^2,a^2)
+ \le\varepsilon d^2+C_\varepsilon
+          \int_{\text{observed part}}\min(|b|^2,a^2).
+\]
+For $d=1$, if the conclusion fails for an unbounded sequence of
+constants, $a$ stays bounded below and the normal family proof
+forces a zero analytic limit, a contradiction. Use the same
+constant for arbitrary $d$ by homogeneity. Sum in the small cells,
+time and blocks, using bounded total $d^2$ by spatial Plancherel
+and the partition. The two boundary strips per large cell cost
+$O_L(K^2p_{I,Q}/N)$ by the minimum. This proves \eqref{escape}.
+In particular virtually all separated energy would be carried
+where its intensity exceeds any fixed multiple of its local
+comparison value. Such high peaks occupy arbitrarily small relative
+measure per block and large cell by \eqref{eq:clip-bessel}.
+
+\paragraph{Where the proof loses the estimate.}
+For the successful test $z_J=f_Ju_J$ the diagonal contains $f_J$
+and the mixed product has squared norm $O_\delta(p_Ip_J)$.
+There is no such mixed bound with $f_J$ deleted. For example in the
+quadratic case take a unit Schwartz profile of Fourier support
+$[-1/20,1/20]$, dilate it to spatial width $1/P$, and give two
+copies carriers $0,3P$ with $P=\sqrt H$ a large integer. Choose
+blocks centered at multiples of $P$. Both local masses are at most
+one. In $Y=Py$, $s=P^2t$, the waves are $\sqrt P$ times two
+fixed waves up to phases, so their squared product integrated
+in $dm$ on $Q$ is at least $cP$ if the original profile is nonzero
+at zero. This refutes the product bound used in this proof.
+It leaves \eqref{unclip} undecided, since a large product need
+not cancel the total wave on $E$. Iterating the proved estimate
+also fails to supply \eqref{unclip}. The number of square roots to
+reach bounded bandwidth is unbounded, with no uniform modulus
+for the resulting compositions.
+
+
+\paragraph{An equivalent formulation of (U) without block outputs.}
+There is an exact way to see the missing information as a question
+about spatial translations. With the same quantifiers, normalizations
+and quadratic phase as in (U), replace its left hand side by
+\[
+                  \frac P2\int_{-1/P}^{1/P}
+                       \int_E |u(t,y+h)|^2\,dm\,dh ,
+                     \qquad P=\sqrt H .
+\]
+Call the resulting estimate (V). Then (U) and (V) are equivalent.
+Both statements are required for arbitrary measurable $E\subset Q$.
+A restriction to thick masks would change the question.
+
+To prove the assertion define
+$K_P(h)=(1-\cos(Ph))/(\pi P h^2)$, extended continuously at zero.
+It is a probability density with Fourier integral
+$\int K_P(h)e^{ixh}\,dh=(1-|x|/P)_+$, as follows by convolving
+two interval indicators. A pair of centers $j,k$ belongs to the
+same shifted block with exactly this probability at $x=j-k$.
+Thus the left side of (U) equals
+\[
+         \int_\R K_P(h)\int_E
+                   \left|\sum_j e^{ijh}u_j(t,y)\right|^2\,dm\,dh .
+\]
+The inner integral is at most $Cp_*$ for every $h$ by \eqref{eq:clip-bessel}.
+For $|h|\le1$, replacing the sum by $u(t,y+h)$ costs at most
+$C|h|p_*$ in the squared integral, since the difference of the
+two symbols on bin $j$ is $e^{ijh}(1-e^{i(\xi-j)h})$
+with its first 40 derivatives bounded by $C|h|$ there and on
+the enlarged bin. Cauchy--Schwarz and \eqref{eq:clip-bessel} apply. Consequently
+the left side of (U) is
+\[
+     \int_{|h|\le1} K_P(h)\int_E |u(t,y+h)|^2\,dm\,dh
+              + O\big(P^{-1}\log(2P)\big)p_* .
+\]
+Truncating before replacement avoids any assumption on translated
+masses at arbitrarily large distances. On $|h|\le1/P$ the kernel
+is bounded below by $cP$, proving the implication to (V).
+
+Conversely normalize $p_*=1$ and let the unshifted integral vanish
+along a sequence. For $a\in\R$ denote the integral shifted by $a/P$
+by $J(a)$. By \eqref{eq:clip-bessel} it stays uniformly bounded for $|a|\le P$.
+For bounded $a$, (V) applied to the spatially translated input gives
+\[
+       \frac12\int_{-1}^1 J(a+b)\,db
+                       \le C\epsilon+C_\epsilon J(a).
+\]
+Indeed the midpoint weights for bounded translations are comparable.
+Inductively the integral of $J$ against each fixed convolution power
+of the uniform law on $[-1,1]$ tends to zero. At each step take
+the sequence limit before decreasing $\epsilon$. For fixed $A>0$
+a convolution of integer order greater than $A+1$ has density
+bounded below on $[-A,A]$. Hence the part $|h|\le A/P$ in the
+last kernel formula vanishes. The remaining part costs $O(1/A)$.
+Let $A\to\infty$ to obtain (U) in sequential form, which implies
+the uniform estimate by the same normalization argument as in
+Theorem~\ref{thm:clip}. This explains why small observations on
+separate, individually modified masks do not give the desired
+conclusion about small translations of the original mask.
+
+
+\subsection{Why the global square estimate for the raw stopped sum fails}
+Consider the planar stationary problem with $R=100N$, $N$ large,
+and carriers $P_j=(\sqrt{R^2-(20j)^2},20j)$, $1\le j\le N$.
+For dyadic $B\to\infty$ let
+\[
+ u(z)=N^{-1/2}B^{-1}\phi(z/B)\sum_{j=1}^N e^{iP_j\cdot z},
+\]
+with $\phi$ unit Schwartz and Fourier support in a sufficiently small
+ball about zero. This has norm one and squared-energy width $O(R/B)$.
+Take unit packets in the second frequency, so the active indices
+are exactly $20j$. Use a smooth partition supported strictly in
+$(-1,1)$ around each integer, hence equal to one near its center.
+For each packet let $D_k$ be its intensity convolved with a
+nonnegative probability kernel of longitudinal scale $R$ along
+the carrier and transverse scale one, for instance the normalized
+product of $(1+x^2)^{-10}$ at the two scales.
+
+Take the integer dyadic tree shifted uniformly modulo a power of
+two larger than $4R$, joining the two occupied top intervals if
+necessary. With $D_I=\sum_{k\in I}D_k$, $I(k,l)$ the first common
+ancestor, $0<q<1$, and $0\le F\le1$ smooth, equal to one on
+$[0,1]$ and zero on $[2,\infty)$, define
+\[
+ Y_\lambda=\sum_k|u_k|^2+
+ \sum_{k\ne l}\mathbb E F(D_{I(k,l)}/(q\lambda))u_k\overline{u_l},
+ \qquad U=\sum_{|k-l|\le10}u_k\overline{u_l}.
+\]
+In this example $U$ is the diagonal. For any fixed $q$ and all
+sufficiently large $N$, $B$ chosen sufficiently large after $N,q$,
+\begin{equation}\label{raw}
+ \sum_{\lambda\in2^\Z}\lambda^{-1}\|Y_\lambda-U\|_2^2
+ \ \ge\ c q\log N .
+\end{equation}
+Indeed $D_k\le C/(NB^2)$. Put $\lambda=2^a/B^2$.
+If $C_0/N\le q2^a\le c_0$ consider pairs with
+$1\le|j-j'|\le c_1q2^aN$ for sufficiently small $c_1$ and large
+$C_0$. Choose a dyadic interval length between $40|j-j'|$ and
+$80|j-j'|$. With probability at least $1/2$ the two packet indices
+are in one interval of that length, with at most $5|j-j'|$ active
+indices. Its density is at most $q\lambda$ by choice of $c_1$.
+Thus each indicated coefficient is at least $1/2$ everywhere.
+
+For fixed $N,q,a$, in $z=Bz'$ coordinates the functions
+$B^2D_k(Bz')$ converge pointwise to $|\phi(z')|^2/N$ for active
+indices by dominated convergence. The coefficients therefore have
+limits and after multiplication by $|\phi|^2$ converge in $L^2$.
+All nonzero ordered carrier differences are distinct by strict
+concavity of the graph at fixed nonzero vertical difference.
+Consequently cross terms of different ordered pairs vanish after
+rescaling in the squared norm by the Riemann--Lebesgue lemma.
+There are at least $c q2^aN^2$ indicated pairs, each contributing
+at least $c/(N^2B^2)$ to the squared norm in this limiting
+calculation. Each level thus costs at least $c q$ in \eqref{raw}
+for sufficiently large $B$, and there are order $\log N$ levels.
+One can also ensure $R/B\to0$.
+
+This calculation concerns the unmodified full-space square. Many of
+the charged levels are far from the density at the point of interest.
+It does not falsify a decomposition allowing errors off the selected
+level sets, or an estimate restricted to invisible sequences.
+
+\section{Repeated differences and a test of nested refocusing}
+\label{sec:beats}
+
+A proposed way to hide a wave is to make copies of an envelope interfere
+like a geometric sum at a succession of different frequency spacings.
+The next bound controls such a construction when a bounded number of
+partners can contribute to each frequency block on a short ray segment.
+An example then shows a sharp distinction between choosing a spacing
+on the segment and choosing it at each instant.
+
+\subsection{A bound summed over the splitting tree}
+
+Let $p$ be $C^2$ with $0<c\le p''\le C$ on the frequency range,
+extended with the same bounds where needed.
+The choices $p(\xi)=\xi^2$ and $p=p_R$ on the prescribed sector both
+qualify. On the whole $(t,y)$ plane take a finite family $u_k$ of packets
+with Fourier supports in
+\[
+ |\xi-k|\le1,\qquad |\tau+p(\xi)|\le C_0,\qquad k\in\mathbb Z.
+\]
+We allow square-integrable functions or exact evolutions of bandlimited
+$L^2$ data. Use the densities
+\[
+ D_k(t,y)=\int_{\mathbb R^2}
+ \frac{|u_k(t-a,y-p'(k)a-b)|^2}{(1+a^2+b^2)^{10}}\,da\,db,
+ \qquad D_I=\sum_{k\in I}D_k,\quad u_I=\sum_{k\in I}u_k .
+\]
+Write $D$ for the sum over the root and let $\Omega=J\times\mathbb R$
+where $|J|\ge1$ or $J=\mathbb R$, assuming $\int_\Omega D<\infty$.
+An exact unit evolution split by a nonnegative smooth partition of
+unity has $\int_\Omega D\lesssim |J|$ by spatial Plancherel.
+
+Take a finite binary tree of integer intervals, with arbitrary terminal
+partition $\mathcal B$. At a split $I=L\cup H$, $H$ is the right child.
+Write $s=|I|$ for the number of integer sites and $v_I=p'(c_I)$ for
+the group velocity at the midpoint. Tile $\Omega$ by boxes $Q$ with
+side lengths in $[1/(2s),1/s]$ in $t$ and one in $y-v_I t$. Fix
+$\chi\in C_c^\infty((-1/4,1/4))$, equal to one on $[-1/8,1/8]$.
+For $z=(t,y)\in Q$ put
+\[
+ C_I(z)=\left[\chi\left(\frac{-i\partial_y-h}{r}\right)
+                  (u_H\overline{u_L})\right](z),
+ \qquad h=h_I(z),\quad r=r_I(z)\ge1.
+\]
+We also allow omission of any nodes by setting $C_I=0$.
+Here $h,r$ are frozen before applying the convolution. The choices can
+be measurable functions of the waves and the detector. Require
+$h-r/4\ge 2+\kappa s$ with fixed $\kappa>0$.
+In each $Q$ join terminal blocks $B\subset H$ and $B'\subset L$
+if for some $k\in B,l\in B'$ and some choice in $Q$,
+\[
+                    |k-l-h|\le 2+r/4 .
+\]
+Suppose the degree of this bipartite graph is at most $M$ in each box.
+For example, equal terminal widths $b$ allow a bounded number of
+intervals of possible spacings per box, each of length $O(b)$,
+with $1\le r\lesssim b$. The graph formulation also permits different
+resolutions on different branches.
+
+\begin{proposition}\label{prop:beat}
+Set $E_I(\delta)=\{\max_{B\in\mathcal B,\ B\subset I}D_B\le\delta D_I\}$.
+For every $0<\delta\le1$,
+\[
+ \sum_{I\ \mathrm{split}}\int_{\Omega\cap E_I(\delta)}
+             \frac{|C_I|^2}{D_I}
+ \ \lesssim\ M\delta\int_\Omega D .
+\]
+Zero denominators give zero. Constants depend only on $c,C,C_0,\kappa$
+and $\chi$. In particular the sum of the $D_I$ masses of events
+inside $E_I(\delta)$ where $|C_I|\ge\alpha D_I$ is
+$O(M\delta\alpha^{-2}\int_\Omega D)$, uniformly in the number of levels.
+\end{proposition}
+
+\begin{proof}
+At the center $z_Q$ write $d_k=D_k(z_Q)$.
+Demodulating and passing to the frame of $p'(k)$ puts the packet
+in a fixed Fourier rectangle by Taylor's theorem.
+Reproduction with a Schwartz kernel and Cauchy--Schwarz give
+$|u_k|^2\lesssim D_k$.
+Translation in the defining weight, using $|p'(k)-v_I|\lesssim s$,
+gives $D_k\asymp d_k$ throughout $Q$ for $k\in I$ and
+\[
+ D_k(z_Q+(a,v_Ia+b))\lesssim (1+s|a|+|b|)^{20}d_k.
+\]
+Let $F_Q$ sum $u_k\overline{u_l}$ over the individual pairs
+in $H\times L$ passing the displayed spacing test somewhere in $Q$.
+Only these terms can enter $C_I$ there.
+For $Q_j=Q+(0,j)$, $j\in\mathbb Z$, one has
+\[
+ \int_{Q_j}|F_Q|^2\lesssim
+ |Q|(1+|j|)^{40}\sum_{(k,l)\ \mathrm{in}\ F_Q}d_kd_l .
+\]
+Indeed multiply by a bandlimited Schwartz bump in the scaled box
+coordinates centered at $Q_j$, of modulus at least one on that box.
+For each product the resulting frequency support satisfies
+\[
+ |\zeta-(k-l)|\le C_1,\qquad
+ |\sigma+v_I\zeta+p(k)-p(l)-v_I(k-l)|\le C_1s .
+\]
+For each of the boundedly many integers $m=k-l$ in the first condition,
+$m\ge\kappa s$ and the derivative of $p(k)-p(k-m)$ in $k$
+is at least $cm$. Hence the overlap is bounded. Plancherel and
+the preceding growth estimate prove the assertion.
+
+The convolution for $C_I$ is bounded in absolute value by the
+convolution of $|F_Q|$ with $C_N r(1+r|y|)^{-N}$ in the spatial variable.
+For $|j|\le 2$ use the spatial Hardy--Littlewood maximal inequality
+on $F_Q$ restricted to those boxes, uniformly for the varying $r$.
+For $|j|>2$ the contribution to the $L^2(Q)$ norm is at most
+$C_N(1+|j|)^{-N}\|F_Q\|_{L^2(Q_j)}$ by Cauchy--Schwarz and $r\ge1$.
+Taking $N>22$ therefore gives the same square bound on $Q$ for $C_I$
+as for $F_Q$ at $j=0$.
+
+It remains to account for all boxes meeting $E_I(\delta)$.
+On each such box all its terminal shares are $\le A\delta$ for
+a fixed $A\ge1$, by comparability.
+After dividing the box estimate by $D_I$ it suffices to charge,
+at each point of the box, the sum over graph edges of
+$D_BD_{B'}/D_I$.
+For $a=2A\delta$ put
+\[
+ P_K=\sum_{B\subset K,\ B\in\mathcal B}
+            D_B\min\{a,D_B/D_K\}.
+\]
+All individual terminal contributions to $P_L+P_H-P_I$ are nonnegative.
+For one edge write $x=D_B$, $y=D_{B'}$, $X=D_H$, $Y=D_L$.
+If $x/X,y/Y\le a$, its endpoints contribute together
+\[
+       \frac{x^2Y/X+y^2X/Y}{X+Y}\ge\frac{2xy}{X+Y}.
+\]
+If $x/X>a$, the first endpoint contributes at least $ax/2$,
+which dominates $xy/(X+Y)$ since $y/(X+Y)\le a/2$.
+The other case is symmetric and zero masses can be omitted.
+Thus the charge is at most $M(P_L+P_H-P_I)$.
+Sum over the whole tree, including the nonnegative increments of
+omitted nodes. The terminal sum is bounded by $aD$, proving the claim.
+\end{proof}
+
+\subsection{Arbitrarily moving spacings can defeat the bound}
+
+\begin{proposition}\label{prop:fastbeat}
+There is no degree-free bound in Proposition~\ref{prop:beat}, even
+for $r=1$, singleton terminals and any fixed $0<\delta\le1$.
+This holds both for the quadratic evolution and for the exact circle
+phase on trials with lengths tending to infinity.
+\end{proposition}
+
+\begin{proof}
+First consider the periodic sum of $N=2^m$ equal modes
+$N^{-1/2}e^{iky-itk^2}$, $1\le k\le N$, with the balanced dyadic tree.
+Fix $\kappa=1/8$ and omit nodes of size below eight. At a node of size $s$ and integer $s/2\le h\le 3s/4$, the projection
+isolates $s-h$ pairs, whose phases form a geometric progression of
+ratio $e^{-2ith}$. Its modulus after summation is at least $c_1s/N$
+whenever $|t-\pi a/h|\le c_2/s^2$ for a small absolute $c_2$.
+For each sufficiently large $s$ these times occupy a fixed positive
+fraction of $[0,\pi]$. Indeed use $1\le a\le s/3$ coprime to $h$.
+The number of pairs before the coprimality restriction is
+$s^2/12+O(s)$. The number with a common divisor is bounded above by
+\[
+          (s^2/12)\sum_{d\ge2}d^{-2}+O(s\log s)
+\]
+by a union bound over $2\le d\le s$. The sum is less than one and
+distinct reduced fractions are separated by at least $s^{-2}$.
+Repeat on each period of length $\pi$. Choose a maximizing $h(t)$
+from this integer range, breaking ties by the smallest index.
+
+For actual $L^2(\mathbb R)$ inputs take a unit Schwartz function $g$
+with Fourier support in $(-1/100,1/100)$ and $g(0)\ne0$. Set
+\[
+ f(y)=\frac{g(y/B)}{\sqrt{BN}}\sum_{k=1}^N e^{iky}.
+\]
+The summands are orthogonal and $\|f\|_2=1$. Use each summand as
+a packet on $[0,S]$, $S$ any positive integer multiple of $\pi$.
+Let $B/(SN)\to\infty$, and for the circle take
+$R/(N^2\sqrt S)\to\infty$.
+Fourier inversion bounds the error in each packet relative to
+$g(y/B)e^{iky-itk^2}/\sqrt{BN}$ in absolute value by
+\[
+      \frac{C_g}{\sqrt{BN}}\left(\frac{SN}{B}
+                     +\frac{SN^4}{R^2}\right)
+\]
+uniformly on the slab, omitting the last term for the quadratic.
+Here the first term uses the derivative bound on the packet,
+the second uses $|p_R(k)-k^2|\lesssim N^4/R^2$.
+The projection at each integer $h$ still selects exactly the
+corresponding pairs, by the narrow Fourier supports.
+On $|y|\le c_3 B$ for small $c_3>0$ we have $D_k\asymp (BN)^{-1}$.
+For the upper bound use the global Fourier $L^1$ bound.
+For the lower bound integrate over $|a|,|b|\le1$ in the definition
+of $D_k$, using the same approximation up to time $S+1$ and
+$|p'(k)|\lesssim N$. Thus $E_I(\delta)$ contains this region
+for $s\ge C_g/\delta$. On the selected times
+$|C_I|\gtrsim s/(BN)$ throughout it. Each node contributes
+$\gtrsim Ss/N$ and there are $N/s$ nodes at this size.
+The sum grows at least as $S\log N$ for fixed $\delta$ while
+$\int_\Omega D\asymp S$.
+\end{proof}
+
+This failure concerns the normalization by $D_I$. It does not prove
+small observed mass. The same time can be counted at many different
+nodes, and large correlations at those nodes need not cancel the
+full wave on a common set.
+
+\subsection{Checks of the lower tail}
+
+The accompanying \texttt{check\_beats.py} uses a single coefficient
+vector for every cell of a trial. On a spatial period $2\pi J_0$
+it takes equal coefficients of squared sum one at angular frequencies
+$k/J_0$ and integrates over the full time period $2\pi J_0^2$.
+In each spatial cell of length $2\pi$ at every time it selects the
+lowest quarter of the intensities. The selected total divided by
+the total untrimmed mass is shown below.
+The coarse grid has $8\max |k|^2$ times and
+$8(\max k-\min k+1)$ spatial points rounded up to a multiple of
+$4J_0$. The fine grid doubles the factor eight and changes both
+quadrature offsets. The script checks the untrimmed mean to $10^{-11}$.
+\begin{center}\small
+\begin{tabular}{lrrr}
+Modes $k$ & $J_0$ & Coarse & Fine\\
+\hline
+$-8,\ldots,7$ &1&0.048970&0.048886\\
+$-16,\ldots,15$ &1&0.048679&0.048689\\
+$-32,\ldots,31$ &1&0.048461&0.048457\\
+$[-32,-17]\cup[16,31]$ &1&0.036552&0.036530\\
+$a+4b+16c-21$, $a,b,c\in\{0,1,2\}$ &1&0.039318&0.039291\\
+$-32,\ldots,31$ &4&0.051264&0.051232\\
+$-64,\ldots,63$ &8&0.052437&0.052406
+\end{tabular}
+\end{center}
+In the flat examples the separate test of
+$\pi^{-1}\int_0^\pi\max_h|\sin((s-h)ht)/(s\sin(ht))|^2\,dt$
+over the range in Proposition~\ref{prop:fastbeat} gives $0.070520$
+at $s=64$ and $0.068312$ at $s=256$ on the fine grid.
+The computations concern periodic quadratic trials with slice-wise
+selection. For a fixed finite polynomial the limit of the rectangular
+tile cost as the time mesh goes to zero agrees with the slice cost
+by uniform continuity of the intensity. This statement takes the
+time mesh limit before increasing the frequency range. The numerical
+values are diagnostics only and yield no uniform bound or counterexample.
+
+\paragraph{Exact circle and rectangular coverage.}
+As a separate check, \texttt{check\_tiles.py} evaluates $p_R(k)$
+without a quadratic approximation. Spatial periods have length $2\pi$,
+time rows length $\pi/R$, and the duration is $2\pi D$. Use
+equal positive coefficients of squared sum one. In the first
+pair of columns of results the lowest quarter is taken separately
+on each space-time tile. In the last pair one spatial subset is
+used throughout the trial, selected by rearranging the exact
+time-averaged intensity. This last test is static in the transverse
+variable. For frequencies $k,l$ the time average multiplier is
+$e^{-i\theta}\sin(\theta)/\theta$ with
+$\theta=\pi D(p_R(k)-p_R(l))$, extended by one at zero.
+\begin{center}\small
+\begin{tabular}{lrr|rr|rr}
+& & & \multicolumn{2}{c|}{Tile}&\multicolumn{2}{c}{Static in $y$}\\
+Modes & $R$ & $D$ & Coarse & Fine & Coarse & Fine\\
+\hline
+Flat & 256 & 1 & .044525 & .044495 & .224168 & .224390\\
+Flat & 1024 & 2 & .048240 & .048241 & .224250 & .224478\\
+Two bands & 256 & 1 & .035708 & .035692 & .189022 & .189343\\
+Two bands & 1024 & 2 & .036842 & .036824 & .189065 & .189381\\
+Nested & 256 & 1 & .037422 & .037416 & .203938 & .204256\\
+Nested & 1024 & 2 & .038959 & .038954 & .203867 & .204172
+\end{tabular}
+\end{center}
+Flat means $-16,\ldots,15$, the two bands use
+$[-16,-9]\cup[8,15]$, and the nested digits are as above.
+The two meshes use 8 and 16 samples per time row with the same
+respective oversampling factors in space and independent offsets.
+All phases are fixed across cells. The untrimmed mean differs from
+one by less than $10^{-11}$. Every sampled tile choice extends by
+constant pixels to exact lattice coverage and hence translated
+coverage $1/16$ at doubled lengths, filling unused time rows.
+The finite quadrature errors for the trimmed costs are not certified.
+
+For each fixed trial the periodic model is the broad-envelope limit
+of line data. Multiply the polynomial at time zero by
+$B^{-1/2}g(y/B)$ as in Proposition~\ref{prop:fastbeat}.
+The norm is exactly one for large $B$ by disjoint Fourier supports.
+Plancherel bounds the error from leaving the envelope fixed during
+propagation by $O_g(D\max_k(1+|k|)/B)$, using the exact derivative.
+The weighted spatial mean of every periodic measurement is exact by
+periodization of $w_B$. This accounts for the full spatial tails.
+The envelope limit here is taken with the modes, radius and duration
+fixed. These six finite trials do not supply a shrinking-shell
+sequence of vanishing measured fraction.
+
+\subsection{Failure of a rule allowing a different stop at every time}
+\label{sec:talbotstop}
+
+Here is a second obstruction for the same equal-coefficient examples.
+It distinguishes a predetermined block partition from a choice of
+partition made after looking at the time. It also matters whether all
+the blocks must use the same observation set.
+
+\begin{proposition}\label{prop:talbotstop}
+Use the unit inputs of Proposition~\ref{prop:fastbeat} with $S$ an
+integer multiple of $2\pi$, $N=2^{2^d}$ for integers $d\to\infty$,
+and the same conditions on $B,R$.
+For the quadratic or circle phase the full wave $u$ satisfies
+\[
+ \liminf_{N\to\infty}\ \inf_{A}\frac1S\int_0^S\int_{A_t}|u|^2\,dy\,dt
+       \ \ge\ 1-1/\sqrt{2}
+\]
+over all masks of coverage $3/4$ on translated rectangles of spatial
+length $2\pi$ and time length $b_N=o(S)$.
+Yet there are measurable dyadic sizes $s(t)\le\sqrt N$, tending to
+infinity in normalized time measure, and masks $A_I$ for the dyadic
+nodes, each covering a fraction $1-o(1)$ of every spatial interval
+of length $2\pi$ uniformly in the node and time, such that
+\[
+ \frac1S\int_0^S
+     \sum_{I:\,|I|=s(t)}\int_{(A_I)_t}|u_I|^2\,dy\,dt\longrightarrow0 .
+\]
+Here the same size is used for all nodes at a given time. The sizes
+are drawn from the iterated square roots $N^{1/4^j}$ with
+$1\le j\le\lfloor d/4\rfloor$. For each value $s$, its selected
+set of times is a union of complete grid intervals of length
+$2\pi/s^2$. In particular
+one can take $b_N=\pi/R$ in the circle setting. Intersecting each $A_I$
+with any one common detector of coverage $3/4$ retains the vanishing
+measurement and loses only $o(1)$ in the fraction covered on every
+detector rectangle.
+\end{proposition}
+
+\begin{proof}
+Write $w_B(y)=B^{-1}|g(y/B)|^2$, and let
+$T_I(t,y)=|I|^{-1/2}\sum_{k\in I} e^{iky-itk^2}$.
+Uniformly in $t\in[0,S]$ and $I$, Plancherel and disjointness of
+packet spectra give
+\[
+ \Big\|u_I(t)-\sqrt{|I|/N}\,B^{-1/2}g(\cdot/B)T_I(t)\Big\|_2
+ \le C_g\sqrt{|I|/N}\left(SN/B+SN^4/R^2\right),
+\]
+with the second term omitted for the quadratic. Indeed on each
+support the neglected phase is bounded by a constant times the
+parentheses. The squared errors sum to $o(1)$ on any partition.
+Integration against $w_B$ of any bounded $2\pi$-periodic spatial
+function equals its spatial mean, since the periodization of $w_B$
+is constant by Fourier support and has integral one on a period.
+
+For the full polynomial $T$ the time average of this spatial mean
+of $|T|^4$ is $2-1/N$. Equality of the sums and the sums of squares
+of two pairs of integers forces the unordered pairs to agree.
+Tiling the trial by full detector rectangles gives
+\[
+ \frac1S\int_0^S\int_{A_t^c} w_B(y)\,dy\,dt
+ \le \tfrac14+O(b_N/S+\|w_B'\|_1)=\tfrac14+o(1).
+\]
+Indeed replacing the weight by its cell mean costs at most
+$2\pi\|w_B'\|_1$ per unit time. Cauchy--Schwarz applied on the
+complement with measure $w_B\,dy\,dt/S$ proves the first claim.
+
+Put $\theta=t/(2\pi)\bmod 1$. Fix an integer $m\ge 4$.
+Inspect the indicated sizes $s$ in \emph{increasing} order.
+At each size mark the half-open grid cells of length $1/s^2$
+in $[0,1)$ containing a reduced fraction $a/q$ with
+$s/(2m)\le q\le s/m$. Distinct such fractions have separation
+at least $m^2/s^2$. Select the first successful size for each
+$\theta$, assigning any remaining failures to the largest size.
+Because the grids are nested, the assertion about the selected
+time intervals follows.
+
+We verify that failures have small measure. In any interval of
+length $l$ in $[0,1)$ the number of admissible reduced fractions
+at size $s$ is at least
+\[
+ c l(s/m)^2-C(s/m)\log(2s)
+\]
+with absolute $c,C>0$ for $s\ge 2m$. Indeed with $X=s/m$
+the count before imposing coprimality is
+$(3/8)l X^2+O(X)$ by summation in $q$. The count with a common
+divisor is at most the sum, for integers $2\le h\le X$, of
+$(3/8)l(X/h)^2+O(X/h)$. Use $\sum_{h\ge2}h^{-2}<1$.
+The set of previously unsuccessful times in the unit period
+is a union of at most $\sqrt s$ grid intervals, since the preceding
+size was $s^{1/4}$. Each marked cell containing such a fraction
+lies entirely in this set if the fraction belongs to it.
+Multiplying the count by $s^{-2}$ and summing the errors gives
+a decrease of at least $c/m^2$ times the unsuccessful measure,
+up to $O(\log(2s)/(m\sqrt s))$ per step. The smallest $s$ is
+at least $2^{2^{d/2}}$. Hence even with $m=\lfloor d^{1/4}\rfloor$
+the sum of errors is $o(1)$ and
+$(1-c/m^2)^{\lfloor d/4\rfloor}=o(1)$.
+The parameter $\theta$ is uniform over the trial.
+
+At a successful time, for a block starting at $k_0$, modulation and translation
+replace the summation indices by $0,\ldots,s-1$ and the spatial
+argument by $y-2k_0t$. Write $\theta=a/q+\beta$
+with $|\beta|\le s^{-2}$. The rational quadratic phase is periodic
+in the index modulo $q$. On the set
+\[
+       \{y:\operatorname{dist}(q(y-2k_0t),2\pi\mathbb Z)
+                                  \ge\pi m^{-1/4}\}
+\]
+each partial sum of the rational polynomial,
+divided by $\sqrt s$, has mean square $O(m^{1/2}q/s)$.
+Indeed all its complete periods contribute the first $q$-term
+polynomial times a geometric sum of modulus $O(m^{1/4})$ divided
+by $\sqrt s$. The incomplete period has total mean square at most
+$q/s$. Reinserting the factors $e^{-2\pi i\beta n^2}$,
+$0\le n<s$, preserves the bound up to a constant by summation by
+parts and the triangle inequality in spatial $L^2$, since these
+factors have total variation $O(|\beta|s^2)=O(1)$.
+Use the displayed set for $(A_I)_t$ and the whole line at unused times.
+The omitted fraction on each spatial period is at most $m^{-1/4}$.
+The periodization identity now bounds the sum of the model measurements
+by $O(m^{-1/2})$
+at each successful time. On the remaining times the sum is at most
+one. Restoring the $L^2$ errors proves the second assertion.
+\end{proof}
+
+Thus even when the selected blocks typically span many modes, observation
+of the full wave need not be inherited by these time-selected blocks
+after vanishingly small block-dependent deletions. The example uses
+different deleted sets for different blocks. It gives no disproof for
+an unchanged common detector.
+
+\paragraph{An unchanged common set gives the opposite conclusion.}
+For the same data and any measurable choice of a common dyadic
+size $s(t)\le\sqrt N$, the sum of the separate squares on any common
+detector with rectangle coverage $\eta$ has observed fraction
+at least $\eta-o(1)$. For fixed $s$ put
+$X_s=\sum_{|I|=s}(s/N)|T_I|^2$. On the normalized time and space
+period, $\|X_s-1\|_2^2=(s-1)/N$, because all ordered nonzero
+differences $(k-l,k^2-l^2)$ are distinct and there are
+$N(s-1)$ ordered pairs. Sum this over dyadic $s\le\sqrt N$
+to bound $\|\sup_s|X_s-1|\|_2^2$ by $2/\sqrt N$.
+Use periodization against $w_B$ as above, the cell-mean estimate
+for the common mask, and the summed approximation errors.
+This proves the claim even when the choice of size depends on the mask.
+
+
+\clearpage\section*{Sources and scope}
+The direct travelling construction and gluing follow
+\cite{Slices}. The presentation of the heat and selection steps
+draws on \cite{Cyl,Sparse}. The earlier band reduction \cite{Bands}
+used a hypothesis predicting total density in ray coordinates.
+Section~\ref{sec:clipped} replaces that input for this transfer
+by a test against a bounded version of an entire frequency block.
+The recurring-ray and nested constructions \cite{Ray,Nested}
+motivated the tests in the last section. The proofs of the
+equivalences above are independent of the conditional estimates
+for those constructions. This is an AI-generated research draft
+with internal checks. No human verification or priority is claimed.
+
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{Miller} L. Miller,
+Controllability cost of conservative systems: resolvent condition and
+transmutation, \href{https://doi.org/10.1016/j.jfa.2004.02.001}
+{J. Funct. Anal. 218 (2005), 425--444}.
+\bibitem{Slices} C. D. Long,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/slices.tex}{Observing free Schr\"odinger waves through hyperplane slices},
+project manuscript (2026), Sections 4--5.
+\bibitem{Cyl} C. D. Long,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cylinders.tex}{Observation of planar Schr\"odinger waves from unions of singly periodic sets},
+project manuscript (2026).
+\bibitem{Sparse} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/sparse-bands.tex}{Separating frequency bands on sparse
+observation intervals}, project draft (27 December 2026),
+Sections 2 and 5.
+\bibitem{Bands} C. D. Long,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/bands.md}{From short ray intervals to frequency bands}, project note (26 December 2026).
+\bibitem{Ray} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/ray-recurrence.tex}{Ray recurrence and a telescoping interference
+bound}, project draft (27 December 2026).
+\bibitem{Nested} C. D. Long,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/nested.tex}{Observation through arbitrarily many frequency scales},
+project manuscript (2026).
+\bibitem{Strips} C. D. Long,
+\href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/strips.tex}{Overlapping rational strips and moving detectors},
+project manuscript (26 December 2026).
+\end{thebibliography}
+\end{document}

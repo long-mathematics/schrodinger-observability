@@ -1,0 +1,11 @@
+11933 nonempty splits, exact Dini and path identities, power inequalities in floats
+213 exact nonzero ancestor probabilities
+120 balanced depths, equality and unweighted growth
+Stopping-time lengths and selection mass checked
+Tones    detector fraction at focus     whole-cycle mean
+    4             0.0755868184216     0.5
+   16             0.0198181066498     0.5
+   64            0.00497237919362     0.5
+  256            0.00124337902161     0.5
+ 1024           0.000310849201779     0.5
+ 4096           7.77123699251e-05     0.5

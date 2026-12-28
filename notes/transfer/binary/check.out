@@ -1,0 +1,14 @@
+binary cube tests 30
+child size    exact second moment    lower bound    cumulative cost
+         2              0.1250000      0.1250000          0.0312500
+         4              0.2187500      0.2031250          0.0859375
+         8              0.3701172      0.2597656          0.1784668
+        16              0.5333862      0.2941895          0.3118134
+        32              0.7022324      0.3131409          0.4873714
+        64              0.8745399      0.3230782          0.7060064
+       128              1.0465982      0.3281655          0.9676560
+       256              1.2193875      0.3307393          1.2725028
+       512              1.3922159      0.3320338          1.6205568
+stopped pair tests 90
+checking harmonic collision map
+four-index expansions verified 4
