@@ -6,6 +6,8 @@
 
 [Moving Fourier measures](moving-measures.md) gives a working proof for minorants with bounded Fourier measure norm **on the entire line at each time**. Neither the frequencies nor their number need stay fixed. For example, take any Boolean combination of a bounded number of periodic arc tests with periods bounded above and with fixed positive coverage of each cell. The periods and phases may change arbitrarily in time. The proof uses [a count of the spatial frequency scales](coefficients.md) at which a wave can maintain a large coefficient. Both steps await independent review. [Finite checks](../../../checks/moving-line/#moving-fourier-measures) are available.
 
+[Independent patterns per cell](cell-scales.md) allows separate Fourier choices in each spatial cell when the frequencies fall in finitely many common ranges. Each range can extend from any $N$ to $N^P$ with fixed $P$. The proof compares spatial averages of the wave at radii related by fixed powers. [Large local coefficients](cell-coefficients.md) gives a uniform count of significant scales in each such range, averaged in local wave mass. Both working proofs await review.
+
 ## Results with independent AI reviews
 
 Use the unit time slab and the separated frequency tree from the [progression theorem](../progressions/). At each split the child centers lie on a progression of length $M$ and spacing $G\ge A M b^2$, with child sites within $b\ge1$ of the centers. Here **all** labels may be occupied. The following results impose no bound on how often a difference between labels occurs.

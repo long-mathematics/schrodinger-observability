@@ -32,6 +32,12 @@ python3 check_all_stripes.py
 python3 check_coefficients.py
 ~~~
 
+[Cellwise frequencies](../../notes/transfer/detectors/cell-scales.md) localizes the observation comparison to independent spatial patterns. The [local coefficient count](../../notes/transfer/detectors/cell-coefficients.md) gives a double logarithmic bound in the frequency cutoff. Run [the localization checks](check_cell_scales.py) with NumPy and compare with [the output](check_cell_scales.out).
+
+~~~sh
+python3 check_cell_scales.py
+~~~
+
 ## Arbitrary moving clusters
 
 [The two-time bound](clusters.md) controls concentration on short intervals selected separately in each spatial cell, including time-dependent widths and spacings. Run [the checks](check_clusters.py) with standard Python and compare with [this output](check_clusters.out).

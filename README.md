@@ -24,6 +24,8 @@ The [moving detector results](notes/transfer/detectors/) allow consecutive label
 
 A [new working proof for arbitrary line waves](notes/transfer/detectors/moving-measures.md) allows the detector frequencies to change at every time if a single Fourier measure of uniformly bounded total variation gives a minorant on the whole spatial slice. This includes thick patterns built from a bounded number of periodic arc tests of bounded periods. The proof counts [frequency scales with a large coefficient](notes/transfer/detectors/coefficients.md) and awaits independent review.
 
+[A spatially localized version](notes/transfer/detectors/cell-scales.md) lets each cell choose its own frequencies when they fit into a bounded number of common ranges, each of the form $[N,N^P]$ with fixed $P$. The choices can also change freely in time. A [local count](notes/transfer/detectors/cell-coefficients.md) bounds the average number of scales with a large coefficient between one and $N$ by a constant times $1+\log\log(3+N)$. These proofs also await review.
+
 Two earlier steps explain the role of time. [Sparse bands](papers/sparse-bands.pdf) can be separated on the same detector once the observation interval is long enough relative to their gap and the span condition holds. The [ray recurrence paper](papers/ray-recurrence.pdf) bounds interference through a frequency tree and constructs observable waves that defeat its recurrence test.
 
 [Proof guide](notes/transfer/) · [Independent AI reviews](notes/transfer/progressions/audit-transfer.md) · [Reproducible checks](checks/plane-line/)

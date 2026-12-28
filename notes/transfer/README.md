@@ -35,6 +35,8 @@ For the last four rows the result is (V) in the indicated class. The proofs in f
 
 The [detector guide](detectors/) gives observation bounds when the separated progressions above have unrestricted labels, including consecutive ones. It covers [cellwise periodic patterns](detectors/combs.md) and [signed Fourier minorants](detectors/wiener.md). Both hypotheses allow the frequencies to vary in time and space. A [separate draft](detectors/lift.md) treats arbitrary input spectra with finitely many common detector frequencies. Its nonlinear estimate still awaits review.
 
+For arbitrary line data, [moving Fourier measures](detectors/moving-measures.md) allows new frequencies at each instant under a common variation bound on the entire spatial slice. [Cellwise patterns](detectors/cell-scales.md) allows independent choices in every cell when the frequencies lie in finitely many common ranges, each extending from any $N$ to $N^P$ with fixed $P$. These working proofs await independent review.
+
 ## Reading the unbounded branching proof
 
 1. The [cube estimate](partitions/cube.md) accounts for the interference created when a frequency group splits. Its loss is uniform in the number of children.
