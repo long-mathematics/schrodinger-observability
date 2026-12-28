@@ -8,6 +8,7 @@ python3 checks/plane-line/check_beats.py
 python3 checks/plane-line/check_tiles.py
 python3 checks/plane-line/check_ray_recurrence.py
 python3 checks/plane-line/check_sparse_bands.py
+python3 checks/plane-line/check_selected_rays.py
 ~~~
 
 | Script | Reference output | What it checks |
@@ -17,6 +18,7 @@ python3 checks/plane-line/check_sparse_bands.py
 | [Exact circle](check_tiles.py) | [Two grids](check_tiles.out) | Lowest quarter on each space-time tile versus the cost for a static transverse detector after time integration |
 | [Ray recurrence](check_ray_recurrence.py) | [Tests](ray-tests.txt) | Weighted telescopes, grid probabilities and sampling clocks |
 | [Sparse bands](check_sparse_bands.py) | [Tests](sparse-tests.txt) | Finite band separation, refocusing, overlap and sampling diagnostics |
+| [Selected rays](check_selected_rays.py) | [Exact results](check_selected_rays.out) | Mixed tree form, unbalanced choices, ordered-interval sum and offset projection for [the ray estimate](../../notes/transfer/levels/selected-rays.md) |
 
 The [transfer notes](../../notes/transfer/) have six additional scripts. To compare them to their included reference outputs, use Bash with the standard Python library and the diff utility.
 

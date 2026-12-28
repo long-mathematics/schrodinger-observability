@@ -1,6 +1,6 @@
 # Local densities and translation estimates
 
-27 December 2026. The planar problem remains open in these notes. These are working proofs, counterexamples to intermediate estimates and tests for future attempts. No claim of priority or publication is made.
+28 December 2026. The planar problem remains open in these notes. These are working proofs, counterexamples to intermediate estimates and tests for future attempts. No claim of priority or publication is made.
 
 ## The original objective
 
@@ -28,6 +28,7 @@ Here (V) denotes the global form of the equivalent local estimate from the earli
 ## What to read first
 
 * **[onelevel.pdf](onelevel.pdf)** proves transfer on any one dyadic range of the transported packet density. The supremum over the location of the range is inside the limit. There is no coverage assumption on the event.
+* **[selected-rays.md](selected-rays.md)** allows the range to be chosen separately on each packet ray. For thick slices, two independent times on a packet sampled in its own mass must see a density ratio escaping every compact subinterval of $(0,\infty)$ in an invisible sequence.
 * **[boxes.md](boxes.md)** upgrades this to a range chosen separately on each of an arbitrary number of moving boxes in an arbitrary partition of time. On time intervals of length $\tau$, smoothing is at $\sqrt\tau$ and the permitted box width is at least $\sqrt\tau+H\tau$ for frequency radius $H$. For thick slices at mesh at most $\sqrt\tau$, the escape of the density from each chosen range holds even on the whole box.
 * **[cone-obstruction.md](cone-obstruction.md)** disproves an attempted extension of the scalar holomorphic estimate to varying amplitudes. **[singleray.md](singleray.md)** realizes the obstruction along an actual Schrödinger ray with the actual packet density. This ray has zero spatial measure. **[spatial.md](spatial.md)** proves that the same example satisfies the full spatial transfer test by matching every fixed moment after a short random translation.
 * **[chirp.pdf](chirp.pdf)** and **[profiles.md](profiles.md)** prove a stronger form of the translation estimate for arbitrary periods and quadratic phases when the normalized coefficient profiles are precompact after removing the chirp. This includes flat intervals. **[phase.md](phase.md)** treats phase randomization, Gaussian displacements and a deterministic digit construction that defeats the unlocalized Hilbert–Schmidt bound while satisfying (V).
