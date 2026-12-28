@@ -6,6 +6,8 @@ $K$ positive on a neighborhood of zero. All integrals use $dt\,dx$.
 The statements below apply to the global problem. Localized (V)
 uses a different normalization.
 
+**Update, 28 December 2026.** The [Gaussian refocusing calculation](theta-tail.md) disproves the uniform untruncated reverse-entropy bound and the uniform weighted Fisher bound considered below. The identities still apply. The [regularized criterion](green.md) and the main translation question remain open.
+
 ## A scalar criterion
 
 Uniform transfer $\rho_n(E_n)\to0\Rightarrow\mu_n(E_n)\to0$ for
