@@ -48,7 +48,7 @@ The [detector guide](detectors/) gives observation bounds when the separated pro
 
 [Recombination](partitions/recombine.md) allows the intervals in a frequency partition to change with the time and the detector. Small measured energies of all pieces imply a small measured first moment of the full wave. Reversing this implication would be an additional step.
 
-A different approach uses [one common detector weight](progressions/spatial-test.md) and [Hilbert transforms along the rays](progressions/tangent-synthesis.md). The remaining sufficient estimate is (2) there. The signed linear term is controlled. The [angular estimates](detectors/stages.md) treat parts of the linearized synthesis. The nonlinear term (9) for arbitrary detectors remains open.
+A different approach uses [one common detector weight](progressions/spatial-test.md) and [Hilbert transforms along the rays](progressions/tangent-synthesis.md). The remaining sufficient estimate is (2) there. The signed linear term is controlled. The [angular estimates](detectors/stages.md) treat parts of the linearized synthesis. The nonlinear term (9) for arbitrary detectors remains open. A [full-period form](levels/magnetic.md) identifies the phase with a magnetic line integral and gives an exact exponential threshold at small mesh.
 
 ## Reproducibility and status
 
