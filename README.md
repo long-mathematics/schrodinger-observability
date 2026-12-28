@@ -22,6 +22,8 @@ A [ray selection estimate](notes/transfer/levels/selected-rays.md) tests general
 
 The [moving detector results](notes/transfer/detectors/) allow consecutive labels at every separated split when the detector contains periodic patterns or admits a minorant represented by a Fourier measure of bounded total variation. The detector may choose new frequencies in every cell at every time. The guide lists the reviewed estimates and the drafts still awaiting review.
 
+A [new working proof for arbitrary line waves](notes/transfer/detectors/moving-measures.md) allows the detector frequencies to change at every time if a single Fourier measure of uniformly bounded total variation gives a minorant on the whole spatial slice. This includes thick patterns built from a bounded number of periodic arc tests of bounded periods. The proof counts [frequency scales with a large coefficient](notes/transfer/detectors/coefficients.md) and awaits independent review.
+
 Two earlier steps explain the role of time. [Sparse bands](papers/sparse-bands.pdf) can be separated on the same detector once the observation interval is long enough relative to their gap and the span condition holds. The [ray recurrence paper](papers/ray-recurrence.pdf) bounds interference through a frequency tree and constructs observable waves that defeat its recurrence test.
 
 [Proof guide](notes/transfer/) · [Independent AI reviews](notes/transfer/progressions/audit-transfer.md) · [Reproducible checks](checks/plane-line/)

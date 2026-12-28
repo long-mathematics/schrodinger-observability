@@ -24,6 +24,14 @@ python3 stripes.py
 python3 check_all_stripes.py
 ~~~
 
+## Moving Fourier measures
+
+[Large coefficients](../../notes/transfer/detectors/coefficients.md) counts octaves above any fixed positive threshold. [Moving Fourier measures](../../notes/transfer/detectors/moving-measures.md) uses this to obtain an observation result for arbitrary line waves. Run [the diagnostics](check_coefficients.py) with NumPy and compare with [the output](check_coefficients.out). They test finite Weyl shifts, the entropy error budget, Gaussian moving-window identities, and steps in both directions of the sampling comparison.
+
+~~~sh
+python3 check_coefficients.py
+~~~
+
 ## Arbitrary moving clusters
 
 [The two-time bound](clusters.md) controls concentration on short intervals selected separately in each spatial cell, including time-dependent widths and spacings. Run [the checks](check_clusters.py) with standard Python and compare with [this output](check_clusters.out).

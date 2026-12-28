@@ -1,0 +1,7 @@
+171940 finite Weyl Gram identities and 75 selection steps
+3000 determinant prediction checks and a rounding entropy budget
+432 moving-window marginals at real and interior times
+3807 far-frequency neighbor tests
+90 signed octave removals and integrated error checks
+7869 clique subdivisions dropping a distance octave
+90 finite phase-return probability tests

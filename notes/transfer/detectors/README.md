@@ -1,6 +1,10 @@
 # Moving detectors with controlled spatial patterns
 
-**The unrestricted thickness question remains open.** These notes treat moving detectors on the line. Two different hypotheses permit control of oscillations in the detector. The distinction is whether the same spatial frequencies must work throughout the trial.
+**The unrestricted thickness question remains open.** These notes treat moving detectors on the line. The relevant restrictions concern spatial variation of the pattern, changes with time, and the wave's own spectrum.
+
+## Moving frequencies for arbitrary input spectra
+
+[Moving Fourier measures](moving-measures.md) gives a working proof for minorants with bounded Fourier measure norm **on the entire line at each time**. Neither the frequencies nor their number need stay fixed. For example, take any Boolean combination of a bounded number of periodic arc tests with periods bounded above and with fixed positive coverage of each cell. The periods and phases may change arbitrarily in time. The proof uses [a count of the spatial frequency scales](coefficients.md) at which a wave can maintain a large coefficient. Both steps await independent review. [Finite checks](../../../checks/moving-line/#moving-fourier-measures) are available.
 
 ## Results with independent AI reviews
 
