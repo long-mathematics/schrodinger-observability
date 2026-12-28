@@ -12,6 +12,7 @@ python3 checks/plane-line/check_selected_rays.py
 python3 checks/plane-line/check_marked_bands.py
 python3 checks/plane-line/check_squeeze.py
 python3 checks/plane-line/check_magnetic.py
+python3 checks/plane-line/check_landau.py
 python3 checks/plane-line/check_fast_clocks.py
 ~~~
 
@@ -25,6 +26,7 @@ python3 checks/plane-line/check_fast_clocks.py
 | [Selected rays](check_selected_rays.py) | [Exact results](check_selected_rays.out) | Mixed tree form, unbalanced choices, ordered-interval sum and offset projection for [the ray estimate](../../notes/transfer/levels/selected-rays.md) |
 | [Moving bands](check_marked_bands.py) | [Exact results](check_marked_bands.out) | Nested marks, exterior terms, charges, selection and shift counts for [the maximal test](../../notes/transfer/levels/marked-bands.md) |
 | [Gaussian packet widths](check_squeeze.py) | [Results](check_squeeze.out) | Quadratic forms, Gaussian convolution, conditional variances and scale derivatives for [the packet identity](../../notes/transfer/levels/squeeze.md) |
+| [Hermite windows](check_landau.py) | [Exact results](check_landau.out) | Two-copy coefficients and radial moments for [the uniform window bound](../../notes/transfer/levels/landau.md) |
 | [Magnetic line integral](check_magnetic.py) | [Results](check_magnetic.out) | Hilbert sign, derivative, Hermite projections and Gaussian norm in [the oscillator test](../../notes/transfer/levels/magnetic.md) |
 | [Fast clocks](check_fast_clocks.py) | [Exact results](check_fast_clocks.out) | Shifted grids, variance telescope and the square-step obstruction in [the clock argument](../../notes/transfer/partitions/fast-clocks.md) |
 

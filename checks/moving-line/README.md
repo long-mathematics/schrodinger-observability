@@ -18,6 +18,14 @@ python3 sine_certificate.py
 python3 stripes.py
 ~~~
 
+## Arbitrary moving clusters
+
+[The two-time bound](clusters.md) controls concentration on short intervals selected separately in each spatial cell, including time-dependent widths and spacings. Run [the checks](check_clusters.py) with standard Python and compare with [this output](check_clusters.out).
+
+~~~sh
+python3 check_clusters.py
+~~~
+
 ## Earlier search
 
 Run with Python 3, NumPy and SciPy, leaving assertions enabled.
