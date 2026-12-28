@@ -1,0 +1,4 @@
+3960 integer law pairs with the entropy gain and exact TV check
+35378 exact sum/difference recovery tests and a Gaussian tail bound
+40 Gaussian-smoothed entropy comparisons on two grids
+2048 dyadic selection and counting tests

@@ -65,6 +65,8 @@ Repeated refocusing is one way a wave might try to hide. The paper rules it out 
 
 [Finite periodic waves and persistent zeros](checks/moving-line/sine.md) give three rigorous upper bounds on the line. At half coverage a moving detector can see less than **12.5139%** of the energy for any prescribed duration. For each fixed finite periodic input, the optimal full-period measurement as coverage tends to zero has linear or cubic order. The cubic case occurs exactly when there is a persistent line of zeros.
 
+[Moving stripes at arbitrary frequencies](checks/moving-line/all-stripes.md) rules out another way to hide. Fix a number of stripes per period and an upper bound on the period. If the unobserved region fits inside that many stripes of sufficiently small relative width in each period, the wave is observable. The period and the stripe centers may all change at every instant. [An estimate without periodicity](checks/moving-line/clusters.md) allows separate clusters in each cell when the widths and spacings meet its scale condition.
+
 ### How many times must we narrow the frequency band?
 
 A wave packet can meet many other packets for a short time. If the combined density can be predicted on $M$ equal time intervals, a wave that escapes observation would give another escaping wave in a frequency band of width about $M$. Can we keep narrowing the band until ordinary spatial sampling applies?

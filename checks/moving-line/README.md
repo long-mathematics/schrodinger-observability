@@ -18,6 +18,12 @@ python3 sine_certificate.py
 python3 stripes.py
 ~~~
 
+[The all-frequency argument](all-stripes.md) removes the octave and variation assumptions at a cost of two logarithms. An entropy bound for plane vectors with nearly integral pairwise determinants gives a uniform lower bound when the unobserved region fits in a fixed number of sufficiently thin stripes per period. The period can change arbitrarily in time. Run [these checks](check_all_stripes.py) with NumPy and compare with [the output](check_all_stripes.out).
+
+~~~sh
+python3 check_all_stripes.py
+~~~
+
 ## Arbitrary moving clusters
 
 [The two-time bound](clusters.md) controls concentration on short intervals selected separately in each spatial cell, including time-dependent widths and spacings. Run [the checks](check_clusters.py) with standard Python and compare with [this output](check_clusters.out).
