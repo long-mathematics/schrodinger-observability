@@ -1,0 +1,3 @@
+3718 exact Hermite coefficient comparisons, with Poisson folding checks
+90 window entropy trials, 30 outer factor and 10 conditional mean checks
+180 periodic Gaussian broadening checks

@@ -15,6 +15,7 @@ python3 checks/plane-line/check_laplace.py
 python3 checks/plane-line/check_theta_line.py
 python3 checks/plane-line/check_theta_sums.py
 python3 checks/plane-line/check_theta_rank.py
+python3 checks/plane-line/check_window_entropy.py
 python3 checks/plane-line/check_magnetic.py
 python3 checks/plane-line/check_landau.py
 python3 checks/plane-line/check_projected_shells.py
@@ -35,6 +36,7 @@ python3 checks/plane-line/check_fast_clocks.py
 | [Gaussian packet sums](check_theta_line.py) | [Results](check_theta_line.out) | Transformations, lattice invariants, phase systems, zero factors and quadratures for [line waves](../../notes/transfer/levels/theta-line.md) and [the entropy obstruction](../../notes/transfer/levels/theta-tail.md) |
 | [Coherent sums](check_theta_sums.py) | [Results](check_theta_sums.out) | Lattice action, polynomial differences, pivot weights and near cancellation in [the coherent extension](../../notes/transfer/levels/theta-sums.md) |
 | [Fixed lattice dimension](check_theta_rank.py) | [Results](check_theta_rank.out) | Symplectic transformations, quotient volumes, Gaussian ratios and phases in [the fixed-dimensional estimate](../../notes/transfer/levels/theta-rank.md) |
+| [Window entropy](check_window_entropy.py) | [Results](check_window_entropy.out) | Widths, rotations, test densities and broadening for [the entropy bounds](../../notes/transfer/levels/window-entropy.md) and [the lower examples](../../notes/transfer/levels/window-sharpness.md) |
 | [Hermite windows](check_landau.py) | [Exact results](check_landau.out) | Two-copy coefficients and radial moments for [the uniform window bound](../../notes/transfer/levels/landau.md) |
 | [Projected shells](check_projected_shells.py) | [Results](check_projected_shells.out) | Annulus geometry, Jacobians, Hermite eigenvalues and projections for [the band estimate](../../notes/transfer/levels/projected-shells.md) |
 | [Magnetic line integral](check_magnetic.py) | [Results](check_magnetic.out) | Hilbert sign, derivative, Hermite projections and Gaussian norm in [the oscillator test](../../notes/transfer/levels/magnetic.md) |
