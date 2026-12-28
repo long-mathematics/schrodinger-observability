@@ -31,6 +31,10 @@ In the tree results below the input has Fourier support in bands of radius one c
 For the last four rows the result is (V) in the indicated class. The proofs in fact bound the transported sum of the individual packet densities. It has a positive integral on every moving thick detector, which gives a positive lower bound for the original measured energy.
 
 
+## What changes when the detector has spatial structure?
+
+The [detector guide](detectors/) gives observation bounds when the separated progressions above have unrestricted labels, including consecutive ones. It covers [cellwise periodic patterns](detectors/combs.md) and [signed Fourier minorants](detectors/wiener.md). Both hypotheses allow the frequencies to vary in time and space. A [separate draft](detectors/lift.md) treats arbitrary input spectra with finitely many common detector frequencies. Its nonlinear estimate still awaits review.
+
 ## Reading the unbounded branching proof
 
 1. The [cube estimate](partitions/cube.md) accounts for the interference created when a frequency group splits. Its loss is uniform in the number of children.
@@ -44,7 +48,7 @@ For the last four rows the result is (V) in the indicated class. The proofs in f
 
 [Recombination](partitions/recombine.md) allows the intervals in a frequency partition to change with the time and the detector. Small measured energies of all pieces imply a small measured first moment of the full wave. Reversing this implication would be an additional step.
 
-A different approach uses [one common detector weight](progressions/spatial-test.md) and [Hilbert transforms along the rays](progressions/tangent-synthesis.md). The remaining sufficient estimate is (2) there. The signed linear term is controlled, while the nonlinear term (9) is still open.
+A different approach uses [one common detector weight](progressions/spatial-test.md) and [Hilbert transforms along the rays](progressions/tangent-synthesis.md). The remaining sufficient estimate is (2) there. The signed linear term is controlled. The [angular estimates](detectors/stages.md) treat parts of the linearized synthesis. The nonlinear term (9) for arbitrary detectors remains open.
 
 ## Reproducibility and status
 

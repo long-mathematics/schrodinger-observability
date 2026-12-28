@@ -1,0 +1,27 @@
+# Independent audit of [wiener.md](wiener.md)
+
+**Verdict.** The minorant extension passes under the tree assumptions and the common bounds $B,\eta$, using [combs.md](combs.md) and the unweighted fourth-power source estimate. I found no dependence on the number of frequencies, no measurable selection of minorants is required, and the argument does not require a quantitative modulus in the number of retained harmonics.
+
+## Local lower bound in probability
+
+On the bounded time slab, reversing the evolution on each unit band in its moving frame uses a uniformly Schwartz kernel. Weighted Cauchy–Schwarz and convolution with $w$ give $D\le Cw*\sum_k|u_k(t)|^2$. The tail $T_R$ beyond distance $R$ satisfies $\mathbb E(T_R/D)\lesssim R^{-19}$ by unitarity and the definition of the base measure. Since $1\le C(Z_R+T_R/D)$, for any fixed $\beta>0$ first take $R$ large to ensure $Z_R\ge1/(2C)$ outside probability $\beta/4$. The local upper bound on $Z_R$ may depend on that fixed $R$.
+
+This supplies the nontrivial packet normalization at points selected inside a putative bad event of probability $\beta$. The exceptional probabilities for (16) of the comb proof can independently be made summable with total less than $\beta/4$. In the final random-site selection the positive lower norm is now on $[-R,R]$. This still yields a nonzero central compact-band limit, which is enough since the spectral gap interpolation in the comb proof gives vanishing on every compact interval. No relation between the length of the open interval in (19) of that proof and $R$ is needed. This verifies (2).
+
+## Simultaneous selections
+
+The Fourier transform of $\mu_\chi$ is the original root correlation divided by $D$, up to the phase from the changed spatial origin. Multiplication by the base probability density leaves the integrand $D^{-3}|c_{\rm root}|^4$ up to a fixed constant. For the inherited terms one has $m_I^{-3}|\sum_i c_i|^4\le\sum_i m_i^{-3}|c_i|^4$. The new terms have disjoint support from the inherited sum, and the leaves have no high part. This proves (3) by the unweighted source estimate and the low-frequency local bound.
+
+The constant $B'$ may be fixed from $B,\phi$ before imposing any of the lower bounds $c_m$. For each fixed $m$ the torus function $\Psi(\Re\sum_j b_j e^{i\theta_j})$ has bounded derivatives of every order uniformly in $\sum |b_j|\le B'$. Its Fourier coefficient tails satisfy the comb hypothesis independently of the integer frequencies, even when some frequencies coincide. For each integer tuple the admissible coefficient set in (4) is compact and the unnormalized integral is continuous there. The countable dense list therefore gives the same infimum. A single near-minimizer chosen per time and cell with tolerance $\delta D(t,a)$ is sufficient at every $x$ in that cell, because $D(t,a)/D(t,x)$ is bounded. Applied to these measurable near-minimizers, (2) controls the probability of a small infimum, with the threshold changed only by a fixed factor.
+
+The expected normalized observation on the unit cell equals $(\int w)^{-1}\int_E|u|^2$. One may ignore the common null set of exceptional time sections by Fubini. The countable lower bounds, the Fourier fourth norm bound and the vanishing observed integral can thus be imposed by removing measurable exceptions of total probability strictly below $\beta$. An admissible set of outer probability at least $\beta$ must meet their complement. Minorants need only be chosen at the resulting individual points.
+
+## Fourier tails and limiting order
+
+The cutoff $\phi g_n$ periodizes continuously and has coefficient sum bounded by $B\sup_\lambda\sum_k|\widehat\phi(2\pi k-\lambda)|$. Uniform absolute summability of each series and uniqueness identify the periodic function. For decreasing coefficient moduli, $\max_{j>M}|b_{j,n}|\le B'/(1+M)$. This gives the asserted $\ell^{4/3}$ tail and the $L^2$ approximation by the real part of a partial sum. On the extracted subsequence $\sum_j |b_j|\le B'$ by Fatou. The mean margin $\eta-2B\int(1-\phi)-3\eta/4$ is strictly positive independently of $n$. Therefore one fixed $m$ can meet both requirements stated below (5), producing $\int p_n\,d\mu_n\ge c_m>0$.
+
+For (6), the translated positive denominator $\chi$ is bounded below on the relevant fixed compact set. The Fourier $L^1$ norm of $q_n$ is bounded independently of the actual frequencies by the absolute coefficient expansion at this fixed $m$. For $|s|\le\pi$, the sequence $\widehat\zeta(s+2\pi l)$ has uniformly bounded $\ell^1$ norm. Discrete Young at each such $s$, followed by integration, gives the asserted $L^{4/3}$ bound for the cutoff tail. Real parts involve only reflection and conjugation. Convolution with $\widehat q_n$ does not alter the tail exponent. Fourier inversion and duality with the selected $\widehat{\mu_\chi}$ are justified also by absolute integrability of the transform, from the full $\ell^1$ coefficient bound. This gives a constant independent of $M,n$.
+
+For fixed $M\ge m$, the intervening absolute coefficient sum has limit less than $\eta/16$, so eventually $P_{M,n}\ge\eta/8$ wherever $p_n>0$. The test is nonnegative and $h_n\le1_E$ on that cell even for signed minorants. Consequently the order $n\to\infty$ first and $M\to\infty$ second contradicts the fixed positive $\eta c_m/8$. There is no passage requiring uniform ordinary $\ell^1$ tails of the full minorants. No repairs needed.
+
+[Detector guide](README.md)
