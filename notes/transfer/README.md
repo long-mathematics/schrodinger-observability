@@ -48,6 +48,8 @@ The [detector guide](detectors/) gives observation bounds when the separated pro
 
 [Recombination](partitions/recombine.md) allows the intervals in a frequency partition to change with the time and the detector. Small measured energies of all pieces imply a small measured first moment of the full wave. Reversing this implication would be an additional step.
 
+[Fast clocks](partitions/fast-clocks.md) tests a proposed counterexample using many short refocusing opportunities. It permits arbitrary new labels, repeated differences and phase resets across a sequence of periodic waves. The clock budget and grid resolution matter. The example below quadratic resolution uses different inputs at different stages.
+
 A different approach uses [one common detector weight](progressions/spatial-test.md) and [Hilbert transforms along the rays](progressions/tangent-synthesis.md). The remaining sufficient estimate is (2) there. The signed linear term is controlled. The [angular estimates](detectors/stages.md) treat parts of the linearized synthesis. The nonlinear term (9) for arbitrary detectors remains open. A [full-period form](levels/magnetic.md) identifies the phase with a magnetic line integral and gives an exact exponential threshold at small mesh.
 
 ## Reproducibility and status
