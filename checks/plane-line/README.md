@@ -13,6 +13,7 @@ python3 checks/plane-line/check_marked_bands.py
 python3 checks/plane-line/check_squeeze.py
 python3 checks/plane-line/check_laplace.py
 python3 checks/plane-line/check_theta_line.py
+python3 checks/plane-line/check_theta_sums.py
 python3 checks/plane-line/check_magnetic.py
 python3 checks/plane-line/check_landau.py
 python3 checks/plane-line/check_projected_shells.py
@@ -31,6 +32,7 @@ python3 checks/plane-line/check_fast_clocks.py
 | [Exponential windows](check_laplace.py) | [Results](check_laplace.out) | Critical window, packet equations, logarithmic identity, flux and weighted determinant in [the Laplace calculation](../../notes/transfer/levels/laplace.md) |
 | [Gaussian packet widths](check_squeeze.py) | [Results](check_squeeze.out) | Quadratic forms, Gaussian convolution, conditional variances and scale derivatives for [the packet identity](../../notes/transfer/levels/squeeze.md) |
 | [Gaussian packet sums](check_theta_line.py) | [Results](check_theta_line.out) | Transformations, lattice invariants, phase systems, zero factors and quadratures for [line waves](../../notes/transfer/levels/theta-line.md) and [the entropy obstruction](../../notes/transfer/levels/theta-tail.md) |
+| [Coherent sums](check_theta_sums.py) | [Results](check_theta_sums.out) | Lattice action, polynomial differences, pivot weights and near cancellation in [the coherent extension](../../notes/transfer/levels/theta-sums.md) |
 | [Hermite windows](check_landau.py) | [Exact results](check_landau.out) | Two-copy coefficients and radial moments for [the uniform window bound](../../notes/transfer/levels/landau.md) |
 | [Projected shells](check_projected_shells.py) | [Results](check_projected_shells.out) | Annulus geometry, Jacobians, Hermite eigenvalues and projections for [the band estimate](../../notes/transfer/levels/projected-shells.md) |
 | [Magnetic line integral](check_magnetic.py) | [Results](check_magnetic.out) | Hilbert sign, derivative, Hermite projections and Gaussian norm in [the oscillator test](../../notes/transfer/levels/magnetic.md) |
