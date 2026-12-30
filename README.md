@@ -12,6 +12,12 @@ The same bound has to work for arbitrarily high frequencies. **The general plana
 
 [Plane–line equivalence](papers/plane-line.pdf) · [Transfer results](notes/transfer/) · [Nested frequency scales](papers/nested.pdf) · [Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
+## What if the number of binary digits grows?
+
+The [time-averaged estimate](papers/digit-time.pdf) allows all $2^r$ subset sums of $r$ powers $B^{b_j}$ with a bound independent of $r$. The integer base must be sufficiently large. The exponent sums $b_i+b_j$ for $i\le j$ must be distinct, and the gaps between successive exponents must have a common lower bound tending to infinity with the index. A thick detector may change at every time. For these same spectra a thick detector can miss almost all the energy at a single instant.
+
+[Proposition 4](papers/digit-time.tex) gives a planar result with these frequencies in one coordinate and fixed-order lacunary sums in the other, with arbitrary offsets. The [audit](audits/digit-time.md) explains how many spatial differences can give exactly the same temporal frequency for regularly spaced digit positions. The case of unrestricted consecutive frequencies remains open.
+
 ## Can exact resonances coexist with uniform observation?
 
 **Yes, for a fixed number of lacunary summands.** Take all sums of at most $r$ distinct powers of two, thicken each frequency by a fixed width and translate the whole spectrum arbitrarily. A moving thick detector on the line sees a uniform fraction of the wave at every time. For $r=2$, one difference already has arbitrarily many representations, and the triples $(0,3,3)$ and $(1,1,4)$ agree in both sum and energy.
@@ -161,6 +167,7 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can the number of active digits grow? | [Observation on binary spectra with Sidon exponents](papers/digit-time.pdf) | [TeX](papers/digit-time.tex) · [Audit](audits/digit-time.md) · [Checks](checks/check_digit_time.py) |
 | Can a difference repeat arbitrarily often? | [Repeated differences and observation of free waves](papers/cancellation.pdf) | [TeX](papers/cancellation.tex) · [Audit](audits/cancellation.md) · [Checks](checks/check_cancellation.py) |
 | Can a detector adapt to random phases? | [Phase perturbations and thick observation of free waves](papers/phase.pdf) | [TeX](papers/phase.tex) · [Audit](audits/cancellation.md) · [Checks](checks/check_phase.py) |
 | Does the moving line capture the entire planar problem? | [Planar Schrödinger observation and arbitrary moving thick sets on the line](papers/plane-line.pdf) | [TeX](papers/plane-line.tex) · [Audit](audits/plane-line-audit.pdf) · [Checks](checks/plane-line/) |

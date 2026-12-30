@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{105D63}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Observation on binary spectra with Sidon exponents}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf1}
+\newcommand{\av}{\mathcal A}
+\newcommand{\wt}{\mathcal W}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}\markright{\upshape\small\textsc{Working proof}\quad Observation on binary spectra with Sidon exponents}
+\begin{document}
+\begin{center}
+{\color{ink}\small\scshape Research draft \quad / \quad 30 December 2026}\\[9pt]
+{\LARGE\bfseries Observation on binary spectra with Sidon exponents}\\[7pt]
+Christopher D. Long
+\end{center}
+\begin{abstract}
+We give a bound independent of the number of digits for observation of a free line wave whose spectrum lies in unit neighborhoods of binary sums of powers with Sidon exponents. The detector can change measurably at every time. The result includes full cubes of rank $r$ with logarithmic frequency span of order $r^2$. Instantaneous observation fails uniformly even in this family. We also obtain a planar result for these spectra in one coordinate and fixed-order lacunary sums in the other. The main point is that in a comparison between two children of a frequency tree, the temporal frequency identifies the spatial difference up to bounded error. We show why this identification can fail even for widely spaced geometric digits. Unrestricted planar thickness remains open.
+\end{abstract}
+
+\section{Result}
+Call increasing positive integers $b_1,\ldots,b_r$ Sidon if the sums $b_i+b_j$, $i\le j$, are distinct. Fix a nondecreasing sequence $m_j\ge1$ tending to infinity. Require
+\begin{equation}\label{gap}
+ b_j-b_{j-1}\ge m_j\qquad (2\le j\le r).
+\end{equation}
+There is no prescribed rate. Use angular frequencies. Put
+\[
+ a_j=B^{b_j},\quad \Lambda=\Big\{\sum_{j=1}^r\epsilon_j a_j:\epsilon_j\in\{0,1\}\Big\},
+ \quad u=e^{it\partial_x^2}f,\quad J=[-1/2,1/2].
+\]
+\begin{thm}\label{main}
+Let $B$ be an integer at least a sufficiently large absolute constant. Suppose $\|f\|_2=1$ and $\supp\widehat f\subset c+\Lambda+[-1,1]$ for some real $c$. For arbitrary measurable events $E\subset J\times\R$ and each fixed $L>0$, along any sequence of these waves,
+\begin{equation}\label{transfer}
+ \int_E |u|^2\to0\quad\Longrightarrow\quad
+ \int_E\frac1{2L}\int_{-L}^L |u(t,x+z)|^2\,dz\,dx\,dt\to0 .
+\end{equation}
+The assertion is uniform in $r,B,c$, in the exponents subject to the fixed condition above, and in all packets. In particular if $E_t$ covers a fraction at least $\eta>0$ of each interval of length $L$ for a set of times of measure at least $p>0$, then $\int_E|u|^2\ge C(m,L,\eta,p)>0$.
+\end{thm}
+Indeed the leftward or rightward spatial averages on such slices give a lower bound by Fubini. Time translation and extension by empty slices include any prescribed shorter duration, with $p$ adjusted. Longer durations contain a unit interval. A common modulation shears the event without changing the transfer assertion, so take $c=0$. No restrictions on relative phases or energy shares are imposed. The statement permits omissions.
+
+\paragraph{Scope.}
+The previous fixed-summand argument \cite{cancel} allows a fixed number of ones. Here every subset may occur. The binary tree argument \cite{tree,cont,fixed} already handles unbounded depth under stronger separation assumptions. We retain its estimates and stopping method, replacing the mixed temporal overlap step and checking the remaining scale costs. Our arithmetic works at the scale of each split, even when a low quadratic discrepancy is invisible at the scale of the full spectrum. For the planar connection see \cite{plane}. A result uniform for all moving line waves would apply there. The present spectral restriction prevents this inference.
+
+\paragraph{Examples.}
+For an odd prime $p$ take the Erd\H os--Tur\'an construction \cite{et}
+\[
+ b_{i+1}=1+2pi+(i^2\bmod p),\qquad 0\le i<p.
+\]
+Equality of two sums first forces equality of the index sums by the bound on the residues. Modulo $p$ the sums of squares then agree, so the products agree and the two unordered pairs coincide. Consecutive gaps are at least $p$, so $m_j=j$ works. At fixed $B$ the span is $\exp(\Theta(p^2))$. The ratio of the top gap to the sum of child widths is at most $B^{O(p)}$, whereas any fixed number of generations below the root still has width $B^{\Theta(p^2)}$. This violates the earlier bounded-depth condition in this tree and every fixed power improvement over linear separation. For an infinite example choose $b_j$ in $[10j^4,10j^4+j^3]$ successively. Fewer than $j^3$ candidates are excluded by equalities $b_j+b_i=b_k+b_l$ with earlier indices. The new diagonal sum exceeds all the others. The initial segments also work with $m_j=j$.
+
+\section{How time distinguishes the differences}
+Take the full binary tree, splitting at the highest unfixed digit $n$ into $L$ and $R$ with digit zero and one. Letters for nodes are local and will also denote their sets of sites. Write $g=\operatorname{dist}(L,R)$, $w_U=1+\operatorname{diam}(U)$ and $b=w_L+w_R$. Then $g\asymp a_n$, $b/g\lesssim a_{n-1}/a_n$, with $a_0=1$. We assume all packets are nonzero by an arbitrarily small perturbation in norm within the bands. For each finite trial this is possible, with error tending to zero across trials. Both integrals in \eqref{transfer} are continuous uniformly on the unit ball. As usual $D_x=-i\partial_x$.
+
+Let $u_k$ be the evolution on the band about $k\in\Lambda$, $u_U=\sum_{k\in U}u_k$. Choose a real Schwartz function $\chi$ of Fourier radius one, at least one in modulus through distance two from zero. Write
+\[
+ c_U(t,x,h)=\int\chi(y-x)|u_U(t,y)|^2 e^{-ih(y-x)}dy .
+\]
+We can also take individual terms with $u_k\overline{u_{k'}}$ in this definition. They require $|h-(k-k')|\le3$. Distinct numerical differences of sites are separated by at least $B$.
+
+\begin{lem}\label{overlap}
+Fix $v\in L$, $x=x_0+2vt$. In a product of individual terms of $c_L\overline{c_R}$ at the same $h$, write $d=k-k'=l-l'$ for the center differences on the two sides. After multiplying by a time cutoff of Fourier radius $g$, the temporal spectra belonging to distinct $d$ are disjoint for sufficiently large $B$. There is bounded overlap for contributions integrated over unit intervals of $h$, even with arbitrary constant coefficients on the individual terms.
+\end{lem}
+\begin{proof}
+The center differences coincide since both are within three of $h$. The temporal Fourier support is within $C g$ of
+\[
+ -(k+k'-2v)d+(l+l'-2v)d=2d(l-k).
+\]
+This follows by varying each input frequency by at most one in the moving frame, where their distances to $v$ are $O(g)$. The cutoff is included in the error. Write $d=\sum_{i<n}d_i a_i$ and $l-k=a_n+\sum_{j<n}e_j a_j$, with digits in $\{-1,0,1\}$. In the difference of two such products $d(l-k)$, coefficients at the powers $B^{b_i+b_j}$ have absolute values at most four. By the Sidon property the coefficient at $B^{b_n+b_i}$ is exactly $d_i-\tilde d_i$. If the two labels differ then the leading nonzero power is at least $B^{b_n+b_1}$, and the absolute difference is at least $(1-4/(B-1))B^{b_n+b_1}$. This exceeds the required constant times $g$. Each $d$ meets only a bounded number of unit intervals of $h$. The frequency support computation uses finite Fourier measures, since compactly supported $L^2$ Fourier data are integrable.
+\end{proof}
+
+The conclusion distinguishes different values of $d$. It permits arbitrarily many pairs giving the same $d$. In particular no separation of the different temporal centers at a single $d$ is used.
+
+\section{The integrated estimates}
+We give details of the argument to make the dependence on depth explicit. Let
+\[
+ w(x)=(1+x^2)^{-10},\quad D_k(t,x)=(w*|u_k(0)|^2)(x-2kt),\qquad
+ D_U=\sum_{k\in U}D_k,\quad H_U=\sum_{k\in U}(D_k/D_U)^2 .
+\]
+Omit subscripts for the root. At $I=L\cup R$ set $p=D_L/D_I$, $q=D_R/D_I$. Put $\mu=(1+t^2)^{-N}$ for a sufficiently large fixed $N$. Unless otherwise indicated double integrals here are in $t,x$ over the full plane. Fix a large absolute $h_0$ and write $\int'$ for integration over $|h|\ge h_0$. Define
+\[
+ S_U=D_U^{-4}\int' |c_U|^4,\quad
+ W_U=(1+H_U/\delta)^{-a},\qquad a=0\ \text{or}\ 1/8,\quad 0<\delta\le1 .
+\]
+Write $e_I=c_I-c_L-c_R$. Its two signs have disjoint supports near $\pm a_n$, disjoint from both child correlations. These assertions still hold with $\chi^2$ in place of $\chi$, and leaf correlations are below $h_0$. All constants in the proof are independent of rank.
+
+\paragraph{Local bounds.}
+On $J$, $|u_k|^2\lesssim D_k$ and $D_k\lesssim w*|u_k(t)|^2$. Indeed, demodulate and apply a smooth unit-band cutoff with either sign of the time multiplier. Its kernel is uniformly Schwartz. Use weighted Cauchy--Schwarz and $w*w\lesssim w$. On a unit cell about $x$, multiplication by a translated bandlimited Schwartz majorant in modulus gives
+$\int_{x-1}^{x+1}|u_U(t,y)|^2dy\lesssim D_U(t,x)$
+by separation and Plancherel. Thus $|c_U|\lesssim D_U$. On the whole time line the forward bounds incur fixed polynomial losses in $1+|t|$, by integration by parts in the kernel. These are absorbed by choosing $N$ large. Spatial displacements cost at most $C\langle z\rangle^{20}$ on each density in either direction, where $\langle z\rangle=(1+z^2)^{1/2}$. On a line of velocity $2v$ with $v\in I$, time shifts $s/g$ therefore cost fixed polynomials in $1+|s|$ for all node weights in $I$ and their ratios. Derivatives of order $j$ along this line cost $C_j g^j$ relative to each positive density and any fixed powers of ratios. These facts follow by differentiation of $w$.
+
+\begin{prop}\label{sum}
+With sums over splits,
+\begin{align}
+ \sum_I\iint\mu W_I D_I^{-3}\int' |e_I|^4 &\lesssim \delta^a,\label{high}\\
+ \sum_I\iint\mu D_I W_I pq (p^{2a}S_L+q^{2a}S_R)&\le C\epsilon_a(\delta),\label{inherit}
+\end{align}
+where $\epsilon_0(\delta)=1$ and $\epsilon_{1/8}(\delta)\to0$.
+\end{prop}
+\begin{proof}
+We include the two estimates from \cite{tree} with the modified summation. For a node $U$ set
+\[
+ A_U(z)=\sum_{k\in U}\sqrt{D_k}\one_{[-C_0,C_0]}(z-k),\quad
+ P_U=D_U^{-4}\int_{\R^4}\prod_{\omega\in\{0,1\}^3}A_U(z+\omega\cdot s)\,dz\,ds
+\]
+with a sufficiently large absolute $C_0$, taking $B$ larger afterwards. An affine cube meeting both children crosses in only one coordinate, since a crossing step is longer than both thickened diameters and all its parallel edges must cross the same way. A mixed cube with opposite faces in the children costs at most the geometric mean of their pure integrals, by integrating the base and the crossing step first and applying Cauchy--Schwarz in the remaining steps. Thus
+\[
+ P_I\le p^4P_L+q^4P_R+6p^2q^2\sqrt{P_LP_R}\le C H_I .
+\]
+The last inequality follows from the leaf bound by induction since $9pq\le(1+p)(1+q)$ and $H_I=p^2H_L+q^2H_R$.
+
+For the positive crossing, fix $h\asymp g$, use a frame $v\in L$ and divide time into intervals of length $1/g$. On each multiply by a Schwartz bump $\beta(g(t-t_j))$ of Fourier radius $g$, at least one in modulus there, and freeze $\mu W_I D_I^{-3}$ at the midpoint. A term from $l\in R,k\in L$ requires $|l-k-h|\le3$ and has temporal spectrum in
+$-2h(k-v)-h^2+[-Cg,Cg]$.
+After expanding the fourth power and integrating the bumped expression on the whole line only $|k_1+k_2-k_3-k_4|\le C'$ can survive. Each product costs $C g^{-1}(1+|t_j|)^C\prod_{i=1}^4\sqrt{D_{k_i}D_{l_i}}$ at the midpoint, by the local bounds and rapid decay. The $h$ length is bounded for each tuple. The tuple sum is bounded by the mixed cube integral. Indeed take the base and steps within one of $k_1,k_3-k_1,k_4-k_1,l_1-k_1$, respectively. Every vertex then lies within $C'+20$ of its assigned site. Take $C_0$ larger than this. Expansion counts the tuples with their own assignments. Unfreezing by comparability and including the other sign bounds the first left side by
+\[
+ C\sum_I\iint\mu(1+|t|)^C D_I W_I p^2q^2\sqrt{H_LH_R}.
+\]
+Use $W_I\le\delta^a(p^2H_L)^{-a}$ for the $H_L$ half of the arithmetic mean, and symmetrically for $H_R$. The child sum minus parent for $D_U H_U^{1-a}$ dominates
+$D_I[(p-p^{2-2a})H_L^{1-a}+(q-q^{2-2a})H_R^{1-a}]$
+by subadditivity. This telescopes to at most $D$, proving \eqref{high}.
+
+For \eqref{inherit} expand $|c_L+c_R|^4$. The balanced terms after normalization by $D_I^4$ are $p^4 X^4+q^4Y^4+4p^2q^2 X^2Y^2$ for $X=|c_L|/D_L$, $Y=|c_R|/D_R$. Put $B_R=q^2H_R/(\delta+H_I)$ and define $B_L$ symmetrically. The difference from the weighted child sum in units of $D_IW_I$ dominates
+\begin{equation}\label{damp}
+ c\big[p^{1+2a}(q+a B_R)X^4+q^{1+2a}(p+a B_L)Y^4\big].
+\end{equation}
+Indeed $W_L/W_I\ge p^{2a}(1-B_R)^{-a}$, and
+$1-p^{3-2a}-2p^{1-2a}q^2\ge q(1+p-2\sqrt p\,q)\gtrsim q$.
+
+For each unbalanced monomial the temporal spectrum avoids $[-c g|h|,cg|h|]$ in either child frame. In a left frame $c_L$ has radius $O(w_L(|h|+1))$ about zero, and $c_R$ has radius $O(g+w_R(|h|+1))$ about $-2(v_R-v)h$, with $v_R\in R$. Take $h_0$ and the gap ratio large. Convolving $M=\mu W_I D_I^{-3}$ along this frame with a mass-one Schwartz kernel of Fourier radius $cg|h|/2$ therefore contributes zero against the monomial. Relative differentiation of $M$ costs $C g(w_L/g+q+aB_R)$ in this frame, using $|\mu'|\lesssim\mu$ and differentiating $H_I$. The subtraction thus costs
+$C |h|^{-1}(w_L/g+q+aB_R)M$
+by moderation and the first moment of the kernel. Apply the left frame for the cubic-left term and the right frame for the cubic-right term on the full domain, before any pointwise comparison.
+
+For $p\ge q$ the two-by-two and cubic-right errors are bounded in normalized units by $C|h|^{-1}(p^2q^2X^2Y^2+pq^3XY^3)$. They and the $q+aB_R$ part of the cubic-left error are absorbed by \eqref{damp} using Young's inequality and large $h_0$. In particular $q X^3Y\lesssim X^4+q^4Y^4$. The remaining $C |h|^{-1}q(w_L/g)X^3Y$ costs an arbitrarily small multiple of $qX^4$ plus $C|h|^{-4}q(b/g)^4(1+|t|)^C$. Exchange labels for $q>p$.
+
+For this last cost the required path bound is
+\[
+ \sum_I D_I W_I(b/g)^4\lesssim D\sum_{j=1}^r
+ \min(1,(2^j\delta)^a) B^{-4(b_j-b_{j-1})},\qquad b_0=0 .
+\]
+Distribute each $D_I$ over its leaves and use $H_I\ge2^{-j}$ at digit $j$. The positive gaps with $j\ge2$ are distinct by the Sidon property. Their tail after index $K$ is bounded in the sum by $\sum_{l\ge m_{K+1}}B^{-4l}$, uniformly. Thus the series is bounded at $a=0$ and tends uniformly to zero for $a=1/8$ as $\delta\downarrow0$. Integrate in $h,t,x$ and telescope the weighted child sums minus parents. The leaves have zero high correlation. The only additional cost is \eqref{high}, by disjointness of the crossing frequencies. This proves \eqref{inherit}.
+\end{proof}
+
+\section{Mixed correlations and the fourth moment}
+For integers $m\ge0$ define, on $|h|\ge h_0$,
+\[
+ T_{U,m}=\sum_{A\subseteq U\ \mathrm{split}} (D_A/D_U)^m e_A,\quad
+ Z_{I,m,l}=(D_LD_R)^{-1}\int' T_{L,m}\overline{T_{R,l}} .
+\]
+In particular $T_{U,0}=c_U$ there. We claim
+\begin{equation}\label{mixed}
+ \sum_I\iint \mu D_I W_I pq |Z_{I,m,l}|^2
+       \lesssim_{m,l} \sqrt{\epsilon_a(\delta)} .
+\end{equation}
+We may increase $\epsilon_a$ by $\delta^a$ in this formula.
+
+Put $S_{U,0}=S_U$ and, for $m\ge1$, put
+\[
+ S_{U,m}=\sum_{A\subseteq U\ \mathrm{split}}
+    (D_A/D_U)^{4m+1}D_A^{-4}\int'|e_A|^4 .
+\]
+At each $h$ contributing nodes are incomparable, so Jensen with weights $D_A/D_U$ bounds $D_U^{-4}\int'|T_{U,m}|^4$ by $S_{U,m}$. For $m>0$ this works with arbitrary additional coefficients of modulus at most one. Estimate \eqref{inherit} persists with $S_{L,m},S_{R,l}$ in place of $S_L,S_R$. Indeed for a fixed $A\subseteq L$ the factor against $\mu D_A^{-3}\int'|e_A|^4$ on the left side is
+\[
+ q p^{2a} W_I(D_A/D_L)^{4m}\le q W_A(D_A/D_L)^{4m-2a}.
+\]
+Here $H_I\ge (D_A/D_I)^2H_A$. Sum up the ancestor chain, including right ancestors with interchanged roles, using $q\le1-p^{4m-2a}$ and telescoping. Apply \eqref{high}.
+
+To prove \eqref{mixed}, localize time on each left-frame line at length $1/g$ as before. Freeze the positive outside weight $\mu D_I W_I pq/(D_LD_R)^2$. For $m>0$, multiply each scalar coefficient $(D_A/D_L)^m$ by a smooth cutoff on $|s|<2$ equal to one on $|s|\le1/2$, $s=g(t-t_j)$, and expand in a period-four Fourier series. The coefficient at index $i$ is bounded by
+$C_m(1+|i|)^{-3}(D_A/D_L)^m(t_j)$
+by differentiation. For $m=0$ keep the single constant one, preserving the entire correlation. Do the same on the right. Use Cauchy--Schwarz with the summable index weights, then drop each common phase and insert the time bump $\beta(s)$ for the squared norm on the full line.
+
+For each pair of frozen series indices, split the $h$ integral into unit intervals. Lemma~\ref{overlap} and Plancherel bound the squared time norm of their sum by a constant times the sum of their squared norms. Cauchy--Schwarz within each interval leaves the integral of squared products in $h$. The fourth-power bounds above apply to the two frozen sums after removal of the summable weights, with an additional fixed polynomial in $1+|s|$ from changing the ratios at $t_j$ back to those at $t$. At order zero use exactly $S_U$. Thus by Cauchy--Schwarz in $h$, unfreezing the outside weight and summing the rapidly decaying bumps, the cost is bounded by
+\[
+ C_{m,l}\sum_I\iint\mu D_I W_I pq\sqrt{S_{L,m}S_{R,l}} .
+\]
+On $p\ge q$ apply weighted \eqref{inherit} for the left side and the unweighted version for the right, using $W_I^2\le W_I$. Reverse the choice elsewhere. This proves \eqref{mixed}.
+
+For later use let $F_U=D_U^{-2}\int\chi(y-x)^2|u_U(t,y)|^4dy$. Disjointness of the two crossing bands from the child intensities gives exactly
+\[
+ F_I=p^2F_L+q^2F_R+4pq G_I,\qquad
+ G_I=(D_LD_R)^{-1}\int\chi(y-x)^2 |u_Lu_R|^2dy .
+\]
+By Plancherel $G_I\lesssim 1+|Z_{I,0,0}|$ on $J$, with the constant covering low $h$. Leaves have bounded $F$. Write $r_U=D_U/D$. Iteration bounds $DF_{\rm root}$ by $C D+C\sum_I D_I r_I pq |Z_{I,0,0}|$, since $\sum_I r_I^2 pq\le1/2$ by telescoping squared masses. Cauchy--Schwarz with \eqref{mixed} at $a=0$ and $\sum_I D_I r_I^2pq\le D/2$ proves
+\begin{equation}\label{four}
+ \int_{J\times\R}|u|^4/D\lesssim1 .
+\end{equation}
+Here we used spatial moderation and the lower bound on $\chi$.
+
+\section{From a small signal to small sibling sums}
+We recall the spatial argument of \cite{cont,fixed}. Assume $\int_E |u|^2\to0$. First,
+\begin{equation}\label{heavy}
+ \int_{E\cap\{H\ge\gamma\}}D\to0\qquad(\gamma>0).
+\end{equation}
+Here are the details. Retain in $E$ only $|u|\le\varepsilon_n\sqrt D$ for some $\varepsilon_n\downarrow0$ slowly enough, and spatial centered maximal function of $|u|$ through radius one bounded by $C_1\sqrt D$. The discarded $D$-mass is $o(1)+O(C_1^{-2})$ by the maximal theorem. Call the retained part where $D_k\ge\gamma D$ the set $E_k$. In ray coordinates $x=y+2kt$ let $S$ be the closure of its time section, $d=D_k(t,y+2kt)$, constant in $t$. For $d>0$ use
+\[
+ F(t)=d^{-1/2}e^{-itk^2}u(t,y+2kt).
+\]
+It is analytic in the lower half-plane and continuous to the boundary. On $S$ it has modulus at most $\varepsilon_n/\sqrt\gamma$. In every region $0<r<M$, $\operatorname{dist}(s,S)<Ar$ one has $|F(s-ir)|\le C_{A,M,\gamma,C_1}$ by the complex heat kernel from a nearest retained time. Its modulus is dominated by $C_A r^{-1/2}e^{-c_A z^2/r}$ in spatial displacement $z$. Use the maximal bound through distance one and the polynomial local bounds farther out, passing to closure by continuity.
+
+Uniformly, $\int_S|F(t-i)|^2dt=o(1)$. To see this fix $\nu>0$, let $P_r$ be the Poisson kernel, and take $G$ analytic with real part $P_r*\one_S$. On the sides and top of a region as above this real part is at most $\nu$ for sufficiently large $A,M$. The maximum principle on that region applied to $F\exp(K(G-\nu))$ gives a bound independent of $K$ for each fixed $K$ and sufficiently large $n$, using the small trace on $S$. Hence at height one where $\Re G\ge2\nu$ the modulus of $F$ is $O_\nu(e^{-K\nu})$. If a point of $S$ has $\Re G<2\nu$ at that height then $|S|=O(\nu)$ by the lower bound on the kernel on $[-1,1]$. Use the original fixed cone bound there. Take limits in the order $n,K,1/\nu$.
+
+Integration against $d\,dy$ and summation give $\sum_k\int_{E_k}|e^{-(D_x-k)^2}u|^2=o(1)$. On each unit cell meeting $E_k$ at a fixed time divide by $\sqrt{D(t,x_0)}$ at its center and demodulate at $k$. The heat outputs form a normal family on complex compact sets, by Gaussian convolution and the polynomial local bounds for the demodulated input. A smooth Fourier cutoff isolating $[-1,1]$ multiplied by the inverse heat symbol recovers the normalized packet. On any subsets of the cell, vanishing integral of the squared heat output implies the same for this packet. For shrinking subsets use uniform bounds. Otherwise analytic uniqueness forces every limiting function to vanish, and Schwartz tails permit passing the multiplier to the limit. Equivalently the packet cost is bounded by any positive tolerance plus a fixed multiple of the heat cost after normalization. This sums since only $O_\gamma(1)$ sites qualify per cell by moderation. Repeat for the packet normalized by $\sqrt{D_k(t,x_0)}$, now transferring to every bounded spatial average of its intensity by the same compactness. The cost of the tail of $w$ beyond distance $R$ is $O(R^{-19})$ in total by unitarity. Thus $\sum_k\int_{E_k} D_k=o(1)$. Since $H\le\max D_k/D$, restoring the deletions and sending $C_1\to\infty$ proves \eqref{heavy}.
+
+Restrict $E$ henceforth to $H\le\gamma_n\to0$ slowly enough to lose vanishing $D$-mass. Given a unit spatial cell $Q$ meeting this event at time $t$, use its center $x_0$ and let
+\[
+ B_k(y)=\left(|u_k(t,y)|^2+\sum_{U\ \mathrm{sibling\ on\ path}\ k}|u_U(t,y)|^2\right)/D(t,x_0).
+\]
+We claim, uniformly over such cells and paths, for every $\sigma>0$,
+\begin{equation}\label{small}
+ \lim_{\epsilon\downarrow0}\limsup_n
+ |\{y\in Q: |u(t,y)|\le\epsilon\sqrt{D(t,x_0)},\ B_k(y)\ge\sigma\}|=0 .
+\end{equation}
+Use the first $K$ digits (or all if fewer) as a core on this path. At fixed $K$ at most $2^K$ sites occur there, each of mass share $O(\sqrt{\gamma_n})$ at the center. The normalized core field and vector of omitted amplitudes are $o(1)$ on the doubled cell by the local bounds. After removing the carrier $k$, write the remaining normalized fields as $e^{id_j y}\varphi_j(y)$ in ascending order, where $d_j$ points from $k$ to a representative of the sibling at digit $j>K$. Its bandwidth divided by $|d_j|$, and $|d_j|/|d_{j+1}|$ if a next term exists, are $O(\tau_K)$ with $\tau_K=B^{-m_{K+1}}$ for $K\ge1$.
+
+Let independent $U_j$ be uniform on $[0,1]$, $s=\sum 2\pi U_j/d_j$ and $s_{<j}$ the earlier partial sum. At $y+s$ the remaining sum is approximated by the martingale with increments
+\[
+ e^{id_j(y+s_{<j})+2\pi i U_j}\varphi_j(y+s_{<j}) .
+\]
+Take $y$ uniform on the doubled cell as initial information. Uniformly over angles the total squared error there is $O(\tau_K^2)$ for the remaining sum and for the vector of increments. Indeed the argument change is $O(1/|d_j|)$ and the phase from later terms is $O(\tau_K)$. The local envelope norm is bounded by a constant times the square root of its sibling share, with polynomial growth away from the cell. Its derivative obeys the same bound times its width plus one, by smooth frequency reproduction. The individual errors thus cost $O(\tau_K^2)$ times the sibling share in squared norm with a fixed Schwartz majorant. The scalar errors have disjoint bands after multiplication by the majorant of small Fourier radius, so their squared costs add. The terminal second moment is uniformly bounded.
+
+For completeness, if the martingale reaches modulus $r_0\in(0,1)$, its chance of doing so and ending below $\alpha<r_0$ is at most $(C+|\log r_0|)/|\log\alpha|$ by the submartingale $\log\max(|M|,\alpha)$, the circle mean inequality and the terminal second moment. On paths never reaching $r_0$, the probability of squared increments totaling at least $\sigma/2$ is at most $18r_0^2/\sigma$. Stop at the first exit or just before a predictable step exceeding $2r_0$. The stopped modulus is at most $3r_0$, so use orthogonality. Every shifted doubled cell covers $Q$ for large $K$. Discard errors exceeding $\sqrt{\tau_K}$ by Chebyshev and use $\alpha=\epsilon+2\sqrt{\tau_K}$. Taking $n\to\infty$, $\epsilon\downarrow0$, $K\to\infty$ and then $r_0\downarrow0$ proves \eqref{small}.
+
+For uniform integrability, $D(t,x_0)B_k$ is the sum of the leaf intensity and the sibling intensities in the path expansion of $|u|^2$, obtained by removing the crossing terms on that path. These removed terms have mutually disjoint supports after multiplication by $\chi^2$. The sum of their squared norms is bounded by $C\int\chi^4|u|^4$ by iterating the fourth moment identity above along the path with weight $\chi^4$. Thus $\int_Q B_k^2\lesssim D(t,x_0)^{-2}\int\chi(y-x_0)^4 |u(t,y)|^4dy$. This bound sums after multiplying by $D(t,x_0)$ and integrating in time, by \eqref{four} and moderation. Apply \eqref{small}, the small measurement and Cauchy--Schwarz first on cells with weights $D_k(t,x_0)$, then use comparability within bounded distance. We obtain
+\begin{equation}\label{siblings}
+ \int_{J\times\R}\int_{E_t\cap[x-1,x+1]}
+ \sum_k\frac{D_k(t,x)}{D(t,x)}
+ \left(|u_k(t,y)|^2+\sum_{U\ \mathrm{sibling\ on\ path}\ k}|u_U(t,y)|^2\right)dy\,dx\,dt=o(1).
+\end{equation}
+
+\section{Recovering the sum of packet intensities}
+At $(t,x)$ draw $M$ independent leaves with probabilities $D_k/D$. Split every node containing a draw down to singletons. Let $Y$ be the expected sum of the terminal intensities evaluated at $(t,y)$ and $X=\sum_k|u_k(t,y)|^2$. Every terminal is a sampled leaf or a sibling on one of the sampled paths. Hence the integral of $Y$ on the domain of \eqref{siblings} is $o(1)$ for fixed $M$. A pair survives together precisely when its first common ancestor gets no draw. Thus
+\[
+ Y-X=\sum_{I\ \mathrm{split}}(1-r_I)^M
+                 (u_L\overline{u_R}+u_R\overline{u_L})(t,y).
+\]
+All coefficients are frozen at $t,x$. Use $\Omega=\{t\in J,H(t,x)\le C\gamma_n\}$, containing the unit neighborhood of the restricted event by moderation. We prove
+\[
+ \limsup_n\int_{\Omega} D^{-1}\int\chi(y-x)^2 |Y-X|^2dy\,dx\,dt\lesssim M^{-1}.
+\]
+By Plancherel the inner integral is a fixed multiple of $\int'|\sum_I (1-r_I)^M e_I|^2$. The diagonal after division by $D$ is bounded by $C\sum_I D_I r_I pq(1-r_I)^{2M}(1+|Z_{I,0,0}|)$ from the formula for $G_I$. For any decreasing nonnegative $F$,
+\[
+ \sum_I r_I^2 pq F(r_I)\le\tfrac12\int_0^1 F(s)ds.
+\]
+Indeed on a random leaf path, average the sum of $(r_I-r_{\rm child})F(r_I)$ and compare with the integral. The constant term therefore costs $O(1/M)$ after integration. Cauchy--Schwarz with \eqref{mixed} at $a=0$ handles the other since $\sum_I r_I^3pq(1-r_I)^{4M}\lesssim M^{-2}$.
+
+Nested crossings have disjoint supports. Group incomparable pairs at their first common ancestor $I$. On each side the sum expands, for example, as $\sum_{m=0}^M(-1)^m\binom M m r_L^m T_{L,m}$. It suffices for each fixed $m,l$ to have
+$\int_\Omega\sum_I D_I r_I pq|Z_{I,m,l}|\to0$.
+For $r_I\le\beta$ this is $O_{m,l}(\sqrt\beta)$ by Cauchy--Schwarz, \eqref{mixed} at $a=0$ and $\sum_{r_I\le\beta}r_I^3pq\le\beta/2$. Otherwise $H_I\le C\gamma_n/\beta^2$ there. Use this last bound as $\delta$ in \eqref{mixed} at $a=1/8$, so $W_I$ is bounded below. Cauchy--Schwarz now gives $o(1)$ for fixed $\beta$. Let $\beta\downarrow0$. This proves the variance estimate. No uniformity in polynomial degree was used.
+
+Cauchy--Schwarz and \eqref{siblings} give $\limsup\int_E X\lesssim M^{-1/2}$ by integrating over $|x-y|\le1$. Send $M\to\infty$. On a unit cell $X/D(t,x_0)$ is of bandwidth two with uniform polynomial bounds after centering. The compactness argument in the proof of \eqref{heavy} transfers vanishing measurement to every fixed bounded spatial average, with additive tolerance times $D(t,x_0)$. Integrate and sum, then remove the tail of $w$ by unitarity. Since $D\lesssim w*X$, we obtain $\int_E D\to0$. Restore the deleted part using \eqref{heavy}. The local bounds with fixed radius $L$ imply \eqref{transfer}, proving Theorem~\ref{main}.
+
+\section{A planar consequence with arbitrary carriers}
+There is a direct application on the plane that does not require any angular restriction. It also allows moving planar masks. The frequencies of the two coordinates may be correlated arbitrarily.
+
+\begin{prop}\label{plane}
+Fix $T,L,W>0$, $0<\eta\le1$, and a nonnegative integer $s$. Let $v_j\ge1$ satisfy $v_{j+1}\ge qv_j$ for a fixed $q>1$ with $\sum_{i=1}^s q^{-i}<1$. Suppose the planar input $F$ has Fourier support in
+\[
+ (c+\Lambda+[-1,1])\ \times\
+ \left(b+\left\{\sum_{j\in A}v_j: |A|\le s\right\}+[-W,W]\right) .
+\]
+Then for every jointly measurable detector $E$ whose slices occupy fraction at least $\eta$ in every translated square of side $L$ at almost every time,
+\[
+ \frac1T\int_0^T\int_{E_t}|e^{it\Delta}F|^2\ge C\norm F_2^2,\qquad C>0 .
+\]
+The constant depends only on $T,L,W,\eta,s,q$ and the gap schedule in Theorem~\ref{main}. Both offsets are arbitrary.
+\end{prop}
+
+\begin{proof}
+For $s=0$ remove $b$ by Galilean translation, which preserves slice thickness. Tile the second coordinate $y$ by cells $Q$ of side $L$. Let $S_Q(t)$ consist of the $x$ where the $y$ section of $E_t$ occupies fraction at least $\eta/2$ of $Q$. Fubini gives fraction at least $\eta/2$ on each length-$L$ interval in $x$. For a function $g$ of $y$ with spectrum in $[-W,W]$ and $A\subset Q$ of that size, uniformly for $0\le t\le T$,
+\[
+ \int_Q|e^{-it\partial_y^2}g|^2
+ \le \epsilon\int (1+|y-y_Q|^2)^{-4}|g(y)|^2dy+C_\epsilon\int_A|g|^2 ,
+\]
+where $y_Q$ is the center. Indeed normalize the weighted norm to one, translate the cell to zero and reproduce with a smooth compactly supported symbol equal to one on the band. If the last integral tends to zero, normality on complex compact sets and analytic uniqueness force convergence to zero on every compact interval. The reproducing kernels with the backward time multiplier have uniform Schwartz tails, so the left side tends to zero as well and is uniformly bounded. This proves the inequality by contradiction.
+
+Apply it to $g=(e^{it\Delta}F)(x,\cdot)$ on $S_Q(t)$ with the actual observed section. Integrate in $x,t$ and sum over $Q$. The left side controls $\norm F_2^2$ by Theorem~\ref{main} applied to $F(\cdot,y)$ on each $S_Q(t)$, using the cancellation of the $y$ evolution. Almost every such slice has the required first-coordinate spectrum by partial Plancherel. The weighted errors sum to $O_L(T\epsilon)\norm F_2^2$, which can be absorbed.
+
+For clarity, the extension to $s>0$ uses the two event lemmas in \cite[Section 5]{cancel}. We give the reduction, since the uniformity in $b$ is necessary here. Suppose unit data have vanishing measurement. For each fixed $R$, the mass in $\zeta\le b+R$ tends to zero, where $\zeta$ denotes the second frequency. Apply the one-sided edge lemma of \cite{cancel} to the evolving field on the observed event, with $t,x$ passive and normalized time measure. The spectrum is bounded below by $b-W$. Choose a continuous compact frequency cutoff on this half-line equal to one through $b+R$, fixed relative to $b$. Its output has vanishing measurement, commutes with the evolution and satisfies the case $s=0$ with a fixed enlarged width. This proves the mass assertion.
+
+Assign one representation to each frequency in an overlap. By a diagonal choice discard all representations with every summand at most $B_n\to\infty$, losing $o(1)$ mass. For $l_n,R_n\to\infty$ sufficiently slowly with $R_n^{l_n}\le B_n$, one of the $l_n$ ranges $[R_n^i,R_n^{i+1})$, $0\le i<l_n$, meets represented digits of total mass at most $s/l_n$. Discard these as well. Write $H=R_n^{i+1}$ and group by the nonempty set of summands at least $H$. The group centers divided by $H$, after removing $b$, satisfy the separated reduced-difference count of \cite[Section 4]{cancel} uniformly. Indeed the largest uncancelled digit dominates by the factor $1-\sum_{j=1}^s q^{-j}$, so a unit difference interval permits boundedly many choices at each of at most $2s$ successive deletions. The residual bandwidth is at most $sH/R_n+W=o(H)$. The separation lemma on the same event in \cite{cancel} yields vanishing summed measurements for the groups. Each group retains the first-coordinate condition and has at most $s-1$ remaining summands after a translation in the second frequency. Induction gives a contradiction since the retained squared norms sum to $1-o(1)$. Finite spectral truncation suffices throughout by unitarity.
+\end{proof}
+
+The single-band planar case uses only the line theorem and the elementary local estimate above. The extension to more bands also depends on the cited fixed-summand proof. The first-coordinate restriction remains even for $s=0$.
+
+\section{Two sharp distinctions}
+\paragraph{Time is necessary for this conclusion.}
+On the circle with normalized measure put $P=2^{-r/2}\prod_j(1+e^{ia_j x})$, $Z=\sum_j\cos(a_j x)$. Under Lebesgue probability $Z$ has mean zero and variance $r/2$. Under $|P|^2$ it has mean $r/2$ and variance $r/4$. Expand $|P|^2=\prod(1+\cos(a_j x))$ and use dominance of the highest digit for coefficients of magnitude at most three. Thus $\{Z\le r/4\}$ has Lebesgue probability at least $1-8/r$ and intensity mass at most $4/r$. Repeat it periodically on the line and multiply $P$ by a unit envelope with Fourier support in $[-1/4,1/4]$. Its squared modulus periodizes to the constant $1/(2\pi)$ by its Fourier coefficients. Hence the same bounds hold for a unit line input and a detector thick at length $2\pi$. No uniform instantaneous lower bound is possible.
+
+\paragraph{Regularly spaced positions defeat the overlap lemma.}
+Even for large fixed $B$ take all exponents $1,\ldots,n$. For $m\ge1$ put $s_i=2^{i-1}$, $S=2^m-1$, $j=S+1$, $n=2S+2$. For every subset $A$ of the $m$ indices let
+\[
+ d_A=B^j\prod_{i\in A}(1+B^{-s_i}),\qquad
+ z_A=B^n\prod_{i\notin A}(1+B^{-s_i}).
+\]
+Unique subset sums give binary words with disjoint supports, respectively in $[1,j]$ and $[j+1,n]$. Use $k'=0,k=d_A,l'=z_A,l=z_A+d_A$. Both pairs have difference $d_A$ in their respective children at the top split. All $2^m$ distinct differences give the same temporal center $2d_A z_A$. This refutes the uniform counting step, with no assertion that the weighted variance or observation fails. In particular a route to ordinary consecutive frequencies must accommodate coherent sums inside a temporal bin. The full problem remains open.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{et} P. Erd\H os and P. Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. 16 (1941), 212--215.
+\bibitem{cancel} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/cancellation.tex}{\emph{Repeated differences and observation of free waves}}, project draft.
+\bibitem{tree} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/transfer/binary/part2.md}{\emph{Two integrated telescopes for hierarchically separated bands}}, project note.
+\bibitem{cont} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/transfer/binary/part2-continuous.md}{\emph{Spatial transfer for the continuous binary hierarchy}}, project note.
+\bibitem{fixed} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/transfer/binary/part2-fixed.md}{\emph{A fixed bounded-depth separation condition}}, project note.
+\bibitem{plane} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/plane-line.tex}{\emph{Planar Schr\"odinger observation and arbitrary moving thick sets on the line}}, project manuscript.
+\end{thebibliography}
+\noindent AI-generated research draft with an internal proof audit and finite checks. No external review or formal verification is claimed.
+\end{document}

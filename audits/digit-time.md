@@ -1,0 +1,54 @@
+# Binary spectra with Sidon exponents
+
+30 December 2026. [Manuscript](../papers/digit-time.pdf) · [Source](../papers/digit-time.tex) · [Finite checks](../checks/check_digit_time.py)
+
+**Verdict.** The working proof gives a rank-independent time-averaged estimate for a restricted family, including all subsets of the allowed positions. It proves neither the consecutive binary case nor unrestricted planar observability. I rederived the calculations and checked the proof against the earlier project arguments. This is an internal AI audit by the same system, with no separate reviewer or formal verification.
+
+## Which assumptions do work?
+
+The frequencies are unit neighborhoods of all subset sums of powers of a sufficiently large integer base. The exponents form a Sidon set including diagonal sums, and successive gaps have a common lower bound tending to infinity with the index. The exponent list itself can change with the trial. No bound on digit count, packet shape, relative energy or phase is used. The proof does not give a useful numerical base threshold or observation constant.
+
+At a split with top power G, internal differences of the children can match in many ways. Write k and k′ in the left child, l and l′ in the right child. For a shared spatial difference d = k − k′ = l − l′, subtracting the energies gives
+
+$$
+l^2-(l')^2-k^2+(k')^2=2d(l-k).
+$$
+
+In the difference of two product expansions the coefficient at the exponent of G plus the exponent of any lower digit identifies the difference of those two spatial digits. A lower-by-lower product cannot touch this exponent. The leading nonzero term dominates the remaining terms by a geometric series, even allowing a coefficient of magnitude four. The result separates distinct d on the scale G. There is no count of representations with the same d. The argument retains their sum before applying Plancherel.
+
+## Adversarial checks
+
+1. **Unbounded common offset.** Remove the carrier by a Galilean shear before all estimates. In any subtree frame the relevant input distances to the velocity center are bounded by a constant times G. Unit perturbations then have energy uncertainty of order G. Computing this in an unshifted frame with the full spectral diameter would invalidate the overlap argument.
+2. **Continuous frequency, sharp bins and time cutoffs.** Each correlation requires its center difference within three of the real integration variable h. Distinct differences are separated by at least the base. A single numerical difference meets only a bounded number of unit bins. The cutoff in time has Fourier radius of order G. Fourier series for the variable coefficients are separated first and integrated on the original short interval before majorization by the bumped full-line norms for the frozen coefficients. At polynomial degree zero one must keep the entire child correlation to preserve cancellation.
+3. **Where width used to enter.** The old power assumption was used for summing a fourth-power error, for approximating spatial shifts, and for temporal overlap. The first uses distinct consecutive exponent gaps together with the common diverging lower bound on their tail. The second uses disjoint sibling spectra to add squared errors and drops a fixed number of bottom digits only after excluding heavy leaves. The third uses the product calculation above. No fixed exponent greater than one is needed in these substitutions.
+4. **Absorption and integration.** After the two frames have been used separately on the full domain, the term with three left factors for p at least q costs a constant times q times the sum of q, the weighted derivative contribution and the left width divided by the split gap, all divided by the absolute displacement. Young's inequality against the heavier-child damping leaves the fourth power of the width ratio times the integrable fourth inverse power of displacement. Derivatives of the time weight cost a constant, covered by the width term. Powers of time in the local estimates are fixed before choosing the decaying time weight. In unfreezing the series coefficients, a Schwartz bump absorbs any fixed polynomial in the displacement from the center of the short interval.
+5. **Small versus zero energy shares.** Missing leaves can be filled before estimating with arbitrarily small total norm. All bounds are independent of that perturbation. The cube count includes both orientations and three choices of direction. Two crossing directions are impossible because a step crossing the children forces every parallel edge to cross in the same direction. In the high-frequency fourth moment estimate each site assignment contributes its own positive term in the thickened cube expansion. Counting only the geometric volume of the union would lose multiplicities.
+6. **Heavy local packet with small global energy.** The analytic heat test uses the packet density on its own ray. It pays in the integral of that density over the base point. The spatial maximal-function deletion costs inverse square in the cutoff. Only a bounded number of heavy packets can meet a cell. Analytic compactness needs positive subset measure only when the subsets do not shrink. The other case uses uniform boundedness. After removing these events, take the heavy threshold down slowly. In the martingale approximation the limits are first in the trial at a fixed core size, then in that size, then in the exit radius. An unrestricted growing core would be unjustified.
+7. **Stopping.** The event that a pair survives is avoidance of its entire first common ancestor by all draws. Averaging the decrease in node mass over a sampled path gives twice the sum of squared node shares times the product of child proportions. The diagonal variance therefore costs order one over the number of draws. For incomparable crossings expand the polynomial at a fixed number of draws. On nodes of small share use the unweighted mixed estimate, and on large nodes use the weighted estimate with the threshold divided by squared share. The number of draws tends to infinity last.
+8. **Planar extension.** At one transverse band, removing its carrier changes the detector and preserves its slice thickness. Reverse only the bounded transverse evolution locally. Fubini then supplies moving longitudinal sets for almost every transverse coordinate, and the longitudinal support persists on almost every slice by partial Plancherel. There is no tensor-product assumption. The multiple-band extension additionally invokes Lemmas 6 and 7 of [the fixed-summand paper](../papers/cancellation.tex). The constants are uniform in both carriers and can depend on the number of summands in the second coordinate.
+9. **Two attempted overextensions.** The Riesz product gives thick sets at a single time with measured fraction tending to zero. The periodic normalization follows because the squared line envelope has no nonzero integer Fourier coefficients. Separately, the collision construction has 2 to the power m different spatial labels giving one temporal center. It works for any large fixed base. The exponents in this construction may all be multiplied by the same positive integer, even one growing faster than their count, by replacing the base by a power. This retains all collisions while making all successive gaps large. Thus large gaps alone do not prove the temporal multiplicity bound. Neither test supplies an invisible time-dependent wave.
+
+## Prior work and scope
+
+The closest ingredients are internal to this project. The [integrated estimates](../notes/transfer/binary/part2.md), [stopping argument](../notes/transfer/binary/part2-continuous.md) and [heavy-band lemma](../notes/transfer/binary/part2-fixed.md) already prove transfer for other unbounded-depth families. The [power extension](../notes/transfer/binary/part2-powers.md) and [subdivision proof](../notes/transfer/binary/subquadratic.md) require stronger growth or bounded subdivision. For the prime-length example at fixed base, the top ratio is at most exponential in rank, while the width at every fixed descendant depth is exponential in the square of rank.
+
+The [digit resonance argument](../notes/transfer/binary/digit-resonances.md) already uses distinct sums of exponent pairs. Its global mismatch hypothesis fails for the prime-length example. For example the signed parallelogram with vertices 0, the first two digits and their sum has zero spatial mismatch and nonzero digit second moment. Its energy mismatch is twice the product of the two low digits. Dividing by the full diameter tends to zero in this example. The present use of products at each split only needs to resolve the lower spatial digit paired with the current top digit. This distinction also separates it from a claim of priority for the Sidon construction itself.
+
+The prime-length construction is the classical [Erdős–Turán construction](https://doi.org/10.1112/jlms/s1-16.4.212). A public literature search checked combinations of Sidon exponents, lacunary subset sums, thick sampling, moving observability and Schrödinger equations. [Saucedo and Tikhonov](https://arxiv.org/abs/2603.21950) concern spatial sampling of lacunary bands under a strong Zygmund condition. Their result does not supply this time-dependent estimate for full subset sums. In the present examples every fixed digit difference repeats after adding any common higher subset. The [moving-window paper](https://hexagonmath.org/pdf/2612.07742v1) is a precedent for analytic propagation on rays. I found no exact statement of the split-by-split product criterion in the sources checked. This limited search establishes no first-publication claim.
+
+## Reproduction
+
+From the repository root, before rebuilding the PDF, run
+
+~~~sh
+python3 -I checks/check_digit_time.py | diff -u checks/digit-time-results.txt -
+cd papers
+grep '  digit-time\.' SHA256SUMS | sha256sum -c -
+unzip -t digit-time.zip
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error digit-time.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error digit-time.tex
+~~~
+
+The script uses exact integers and rational numbers. It tests the exponent lists, a superset of admissible products, actual four-site assignments, the collision example, the first two moments of a Riesz product and the stopping identity with unequal weights. The finite checks do not verify compactness, uniformity or limit transitions. Regenerated PDF metadata may differ.
+
+**Next test.** For regularly spaced exponents, group all products in the same temporal bin before squaring. The unresolved issue is whether the associated packet weights and phases control that grouped sum, uniformly over the inherited correlations. Counting labels alone fails. Even a positive result for large fixed geometric bases would leave the additional loss of separation for consecutive ordinary binary frequencies.

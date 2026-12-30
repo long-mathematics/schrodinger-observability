@@ -1,0 +1,7 @@
+Greedy Sidon prefix length: 100
+Product centers including relaxed labels: 597871
+Exact four-site identities: 55987
+Distinct differences in a single temporal bin: 256
+Riesz product moments through rank: 8
+Stopping probabilities and path bound: 112
+These finite identities do not establish the uniform analytic estimates.
