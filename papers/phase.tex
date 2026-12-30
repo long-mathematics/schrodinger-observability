@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{105D63}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Phase perturbations and thick observation of free waves}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\m}{\mathcal M}
+\newcommand{\U}{U}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}\markright{\upshape\small\textsc{Working proof}\quad Free waves on thick sets}
+\begin{document}
+\begin{center}
+{\color{ink}\small\scshape Research note \quad / \quad 30 December 2026}\\[10pt]
+{\LARGE\bfseries Phase perturbations and thick observation\\[3pt] of free waves}\\[8pt]
+{\small Working document for Christopher D. Long}
+\end{center}
+\begin{abstract}
+Independently rotate each unit frequency cube of an arbitrary unit input through a uniform angle on an arc of fixed positive length. The probability that some moving thick detector sees at most $s$ of the energy is at most $C\exp(-c s^{-q})$ for small $s$. The constants are independent of the input, including its bandwidth. A separate deterministic argument forces a signed imbalance of finite moments on a positive mass of moving boxes in any escaping sequence. It proves observation under a finite nonresonance hypothesis. The unrestricted deterministic conjecture remains open in this note.
+\end{abstract}
+
+\section{The order of the quantifiers}
+Fix $d\ge1$, $T,L>0$, $0<\eta\le1$. Write $J=[-T/2,T/2]$,
+$U(t)=e^{it\Delta}$ with Fourier characters $e^{ix\cdot\xi}$ and unitary transform. Define
+\[
+ \m(f)=\inf_E\frac1T\int_J\int_{E_t}|U(t)f|^2\,dx\,dt,
+ \qquad |E_t\cap Q|\ge\eta L^d
+\]
+for almost every $t$ and every $Q=L(j+[0,1)^d)$, $j\in\mathbb Z^d$. The infimum uses jointly measurable sets. This larger class includes static and moving translated-cube thick sets. Time translation changes the datum unitarily and commutes with the randomization. The function $\sqrt{\m}$ is 1-Lipschitz on $L^2$ by the triangle inequality, including when the minimizing mask changes.
+
+Let $f=\sum_j f_j$ be the orthogonal decomposition by half-open unit frequency cubes, $\|f\|_2=1$. Put $\mu=\sup_j\|f_j\|_2^2$. For independent uniform angles $\theta_j$ on $[-a,a]$, $0<a\le\pi$, set $f^\theta=\sum_j e^{i\theta_j}f_j$.
+\begin{theorem}\label{main}
+There exist $c,C>0$ depending only on $d,T,L,\eta,a$ such that for $0<s<c$,
+\[
+ \PP\{\m(f^\theta)\le s\}\le C\exp(-c/\mu)
+ \quad\text{and}\quad
+ \PP\{\m(f^\theta)\le s\}\le C\exp(-c s^{-q}).
+\]
+One can take $q=(\eta/\pi)\arctan(T/(2\tau))$ for any fixed
+$\tau\ge\max(1,d^2 L^2/\eta^2)$, with constants allowed to depend on $\tau$.
+Thus $\E\m(f^\theta)^{-p}$ is uniformly bounded for every fixed $p>0$.
+\end{theorem}
+The detector can inspect every angle before making any choice. Arbitrary deterministic phases already present in $f_j$ are allowed. Replacing $a$ by zero is precisely where the argument loses its uniformity.
+
+\newpage
+\section{A deterministic bound from a single frequency cap}
+We include the details because the frequency-independent exponent in the second probability bound needs a deterministic implication. The argument combines the maximizing cap and moving-frame Jensen methods in the project notes [1,2].
+\begin{lemma}\label{cap}
+For every unit input, $\m(f)\ge (c_0\mu)^{1/q}$ with $c_0>0$ independent of $f$.
+\end{lemma}
+\begin{proof}
+First take compact frequency support. Maximize
+\[
+ D(k)=\int e^{-2\tau|\xi-k|^2}|\widehat f(\xi)|^2\,d\xi
+\]
+over $k\in\R^d$. This continuous positive function vanishes at infinity. At a maximizer write $D=D(k)$ and $H=\mathcal F^{-1}(e^{-\tau|\xi-k|^2}\widehat f)$. Testing cube centers gives $D\ge e^{-\tau d/2}\mu$. The Laplacian test at the maximum gives
+\[
+ \|\nabla(e^{-ik\cdot x}H)\|_2^2\le dD/(4\tau).
+\]
+For any admissible slice and any spatial translation of that slice, the integral of $|H|^2$ there is at least $(\eta-dL/(2\sqrt\tau))D$. Indeed average the intensity within each translated lattice cube, then bound the error there by its $L^1$ deviation from its cube average. In detail, the one-dimensional inequality
+$\int_I|g-g_I|\le (L/2)\int_I|g'|$ follows by averaging differences and integrating the derivative. Apply it successively in all coordinates, using contraction of averaging in $L^1$. The sum of derivative norms of $|H|^2$ is at most $2\sqrt{dD}\|\nabla(e^{-ik\cdot x}H)\|_2$. This proves the asserted estimate, at least $\eta D/2$.
+
+For each $y$ use the bounded analytic function on the lower half-plane
+\[
+ F_y(z)=(2\pi)^{-d/2}\int e^{iy\cdot\xi-iz|\xi-k|^2}\widehat f(\xi)\,d\xi.
+\]
+At $-i\tau$ it equals $H(y)$ and at real $t$ its modulus is $|U(t)f(y+2tk)|$. Set $w_y(t)=1_J(t)1_{E_t}(y+2tk)$ and $p_y=\int P_\tau w_y$, where $P_\tau(t)=\tau/(\pi(t^2+\tau^2))$. Logarithmic submean and arithmetic-geometric mean imply, for $B>1$,
+\[
+ |H(y)|^2 B^{p_y}\le \int P_\tau(t)|F_y(t)|^2 B^{w_y(t)}\,dt .
+\]
+One may apply submean first to $\log(|F|^2+\epsilon)$ and pass to zero. Integrate in $y$ and apply Jensen with probability density $|H|^2/D$. Its mean of $p_y$ is at least $q$ by the translated slice estimate. Hence
+\[
+ D B^q\le 1+(B-1)\frac1{\pi\tau}\int_J\int_{E_t}|U(t)f|^2.
+\]
+Take $B=(2/D)^{1/q}$ and absorb fixed factors. Normalized finite cube truncations give the result for general data by continuity. All cap masses are unchanged under the phase rotations.
+\end{proof}
+
+\newpage
+\section{Lower tails with an adaptive detector}
+\begin{lemma}\label{arc}
+Given $a>0$ and $b>0$ there is $r>0$ such that for any finite complex coefficients with $\sum |z_j|^2=1$,
+\[
+ \sup_{w\in\mathbb C}\PP\{|\sum_j z_j e^{i\theta_j}-w|\le r\}<b .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise pass to radii decreasing to zero. If a coefficient stays bounded away from zero, condition on the others. The arc length in a disk of shrinking radius tends to zero uniformly in the center by the chord formula. Otherwise center the independent summands and pass to a subsequence of converging real two-dimensional covariance matrices. Both eigenvalues are uniformly positive since the covariance of one arc has positive minimum eigenvalue and the squared coefficient lengths sum to one. The bounded summands satisfy the Lindeberg condition, so the centered sum tends to a nonsingular normal law. Tightness and passage to a convergent subsequence of bounded disk centers contradict a positive small-ball probability.
+\end{proof}
+
+Fix time and put $u_j=U(t)f_j$, $V=\sum_j|u_j|^2$. We give the proof for finite sums. There is a $b_0>0$ depending only on $d,L,\eta$ such that
+\[
+ \sum_Q\inf_{A\subset Q,\ |A|\ge\eta|Q|/2}\int_A V\ \ge b_0.
+ \tag{1}
+\]
+In fact on every union of such subsets apply the bandlimited Logvinenko--Sereda theorem [3] separately to each demodulated unit cube and add. The union is translated-cube thick at side $2L$ with fraction $2^{-d}\eta/2$. Taking the infimum commutes with the countable sum by summable approximation errors.
+
+Write $Z=\sum e^{i\theta_j}u_j$ and call a cell bad if the part with $|Z|^2<r^2 V$ occupies more than $\eta|Q|/2$. Use Lemma~\ref{arc} with $b=\eta/8$. Fubini and Markov give bad probability at most $1/4$ for each cell. On every good cell, every admissible mask captures at least $r^2$ times the corresponding infimum in (1). Take the sum over good cells, integrate over time, then take the expectation. This lower bound holds simultaneously for all masks, with measurable right side (cell infima are Lipschitz in $L^1$). It gives
+\[
+ \E\m(f^\theta)\ge 3r^2 b_0/4=:b_1.
+\]
+For $X=\sqrt{\m(f^\theta)}\in[0,1]$, $\E X\ge b_1$. As a function of the angle vector its Euclidean Lipschitz constant is at most $\sqrt\mu$ by orthogonality. Realize the angles by $a(2\Phi(g_j)-1)$ for independent standard normals and their distribution function $\Phi$. This map has Lipschitz constant at most $a\sqrt{2/\pi}$. Gaussian concentration [4] gives
+$\PP(X\le b_1/2)\le \exp(-\pi b_1^2/(16a^2\mu))$.
+For infinite sums the expectation bound passes by uniform norm approximation using normalized truncations. The concentration estimate passes with a slightly smaller threshold. Lemma~\ref{cap} forces $\mu\le s^q/c_0$ whenever the bad event is nonempty. This proves Theorem~\ref{main}, including the moment assertion by tail integration.
+
+\newpage
+\section{A deterministic obstruction of finite order}
+Here we take $d=1$. No randomization is made in the hypothesis or conclusion. Let $u=\sum_{j=1}^n u_j$ for the disjoint nonzero frequency pieces of a unit input, each supported in frequency in $[\xi_j-1,\xi_j+1]$. After one common Galilean shift suppose $|\xi_j|\le N$, $N\ge1$. Such a shift preserves translated thickness. For the lattice version the following statement uses the lattice in the indicated frame. Put
+\[
+ M=\lceil T(1+N)\rceil,\qquad h=T/M .
+\]
+Partition $J\times\R$ into boxes $B$ of length $h$ in time and $L$ in space, with centers $(t_B,x_B)$. Use coordinates $z=(s,y)$ with $t=t_B+hs$, $x=x_B+Ly$. Define
+\[
+ D_B=\sum_j\int_\R (1+|x-x_B|^2)^{-5}|u_j(t_B,x)|^2dx,
+ \qquad v_j(z)=u_j(t_B+hs,x_B+Ly)/\sqrt{D_B}.
+\]
+Fix a real Schwartz function $b$ on $\R^2$ with smooth compactly supported Fourier transform, strictly positive on $[-1/2,1/2]^2$. For instance square a real bandlimited bump after a sufficiently small dilation. Put $W=b^2/\int b^2$. For independent full-circle phases $\omega_j$ of modulus one define
+\[
+ A=|b\textstyle\sum_j v_j|^2,\qquad A_*=|b\textstyle\sum_j\omega_j v_j|^2,
+ \qquad \Delta_p(B)=\int W(A^p-\E A_*^p)\,dz .
+\]
+Only unpaired products enter $\Delta_p$ since phase averaging retains precisely equal multisets on the two sides.
+\begin{theorem}\label{witness}
+There are $K<\infty$ and $c>0$ depending only on $T,L,\eta,b$ such that if some admissible measurement is below $c$, then
+\[
+ \frac{h}{T}\sum_{B:\ \max_{1\le p\le K}|\Delta_p(B)|\ge c}D_B\ge c.
+ \tag{2}
+\]
+In particular uniform observation holds if for every $1\le p\le K$ and every two unequal multisets $I,I'$ of $p$ indices, repetitions allowed,
+\[
+ \left|\sum_I\xi_j-\sum_{I'}\xi_j\right|>C_K
+ \quad\text{or}\quad
+ \left|\sum_I\xi_j^2-\sum_{I'}\xi_j^2\right|>C_K/h.\tag{3}
+\]
+Here $C_K$ is a sufficiently large constant depending also on the fixed parameters. The bound is uniform in $n,N$ and the phases.
+\end{theorem}
+In (2) positive mass refers to the sum of the packet weights. The constants need not be the same as in Theorem~\ref{main}.
+
+Condition (2) is stronger than finding an unpaired relation. It requires an imbalance after summing all unpaired terms with their actual signs and phases. It applies separately to every admissible partition of an escaping sequence.
+
+\newpage
+\section{Proof of the finite-order obstruction}
+The weights satisfy $c_1\le(h/T)\sum_B D_B\le C_1$ by summing translates of the weight and using unitarity. Uniformly in the box and input,
+\[
+ V_B(z)=\sum_j|v_j(z)|^2\le C(1+|s|+|y|)^m \tag{4}
+\]
+for a fixed $m$. Indeed, after removing the carrier phase
+$e^{i(Ly\xi_j-hs\xi_j^2)}$, the kernel acting on the demodulated packet at $t_B$ is the inverse Fourier transform of $\psi(\nu)e^{-ihs\nu^2}$ evaluated at $x_B+Ly-2hs\xi_j-x'$, where $\psi$ is smooth, compactly supported and one on $[-1,1]$. Integration by parts ten times gives a bound $C(1+|s|)^{10}(1+|x_B+Ly-2hs\xi_j-x'|)^{-10}$. Weighted Cauchy--Schwarz gives (4) since $hN\le1$. The same kernel estimate with constants on any fixed complex compact holds for complex $s,y$ after removing the carrier, integrating by parts against the real spatial displacement. Thus $V_B$ extends to a locally bounded family of entire functions in two variables by multiplying each demodulated term by its conjugate reflected across the real slice.
+
+Call a box active if $\int_{[-1/2,1/2]^2}V_B\ge\delta$. For a sufficiently small fixed $\delta>0$ the active boxes have $(h/T)\sum D_B\ge c_2>0$, since the same sum weighted by the displayed integral is $1/L$. There is $v_0>0$ such that on each active central square the portion where $V_B<v_0$ has area below $\eta/4$. Otherwise compactness on complex compact sets gives a limit real analytic on the square, nonzero by activity, vanishing on a set of positive area. This contradicts one-variable uniqueness and Fubini.
+
+We claim that on any active box where the integral of $|\sum v_j|^2$ on a subset of the central square of area at least $\eta$ is sufficiently small, some moment difference up to a fixed order is bounded away from zero. Suppose the contrary. Choose such boxes with integral tending to zero and $|\Delta_p|\le 1/l$ through order $l\to\infty$. Let $P_l,Q_l$ be the laws of $A,A_*$ respectively with $z$ sampled from $W\,dz$, and phases also sampled for $Q_l$. Write $w_0=\min_{[-1/2,1/2]^2} W>0$. For every fixed $r>0$,
+\[
+ \liminf_l P_l([0,r])\ge w_0\eta.
+\]
+For $Q_l$, the central square alone need not carry nearly full probability. We must exclude spurious zeros outside it. On every fixed larger square $V_B$ has the same uniform small-sublevel property with arbitrarily small prescribed area by the identical compactness argument, using activity on the original square. The zero set of $b$ has area zero. First remove the $W$ tail, then the small values of $|b|$ and $V_B$ on the remaining square. Lemma~\ref{arc} applied to the normalized coefficients on the rest proves $\lim_{r\downarrow0}\sup_l Q_l([0,r])=0$.
+
+\newpage
+By the multinomial formula and (4),
+\[
+ \E A_*^p\le p!\,(|b|^2 V_B)^p\le p!C^p
+\]
+uniformly on the real plane. The moments of each fixed order of $P_l$ have the same limiting upper bounds. Pass to weak subsequential limits of both laws by the first moment bound. The next moment gives uniform integrability for each fixed moment on the tail of the sequence. Thus both limits have identical moments and a finite exponential moment near zero, so they coincide by uniqueness of the Laplace transform. The first limit has an atom of mass at least $w_0\eta$ at zero by the closed-set inequality. The second has none by the open-set inequality applied to $[0,r)$ in $[0,\infty)$. This contradiction proves the claim. Summing on active boxes uses
+\[
+ \frac1T\int_E |u|^2=\frac{hL}{T}\sum_B D_B\int_{E_B}|\textstyle\sum v_j|^2\,dz,
+\]
+where $E_B$ is the normalized subset of the central square. Each has area at least $\eta$. Markov's inequality now proves (2).
+
+For (3), the Fourier support of each $v_j$ lies within a fixed rectangle around $(-h\xi_j^2,L\xi_j)$ since $h(2N+1)\le2$. Multiplication by $W b^{2p}$ adds a bounded Fourier radius depending on $p$. Thus (3) makes the integral of every unpaired term zero by Fourier support. The computation is valid directly by Fourier inversion of the packets, whose compactly supported Fourier data are integrable. This proves Theorem~\ref{witness}.
+
+\paragraph{A family with repeated spatial differences.}
+Choose an integer $B_0>4K+4$. Take centers $m_j$ and $m_j+H$ for $m_j=A_0 B_0^j$, $0\le j<n$, $H=10K m_{n-1}$ and $N=H+m_{n-1}$. Choose $A_0$ sufficiently large independently of $n$. If two spatial sums are within $C_K$, they use equally many shifted centers, then have identical multiplicities of the underlying $m_j$ by base expansion. If the shifted submultisets differ, the energy difference is at least $2HA_0$, since the $H^2$ and $m_j^2$ terms cancel. This exceeds $C_K/h$ for sufficiently large $A_0$ because $1/h\le1+N+1/T$. Thus the spatial difference $H$ can have arbitrarily many representations.
+
+\paragraph{An adversarial check.}
+For dense consecutive labels $0,1,2,3,4$ the multisets $(0,3,3)$ and $(1,1,4)$ have the same sum and the same sum of squares. Scaling preserves this identity. Condition (3) cannot exclude these interactions at order three. Their existence alone gives no lower bound in (2) and no example of invisibility.
+
+\newpage
+\section{Scope and checks}
+\paragraph{What is controlled.}
+The probability estimate controls the exceptional volume for any deterministic input, even with unknown packet profiles, in every dimension. For a deterministic escaping sequence, Lemma~\ref{cap} implies $\mu\to0$. Conditional on the original packets, a fresh phase perturbation then satisfies the common lower bound with probability tending to one, for every fixed positive arc length. As a consequence, if a law $Q$ on phases gives the event $\{\m\le s\}$ probability at least $p$, its relative entropy with respect to the independent arc law $P$ satisfies
+\[
+ D_{\rm KL}(Q\Vert P)\ge p(c s^{-q}-\log C)-\log 2
+\]
+for small $s$, by applying the log-sum inequality on the event and its complement. A point mass at the original phases may have infinite relative entropy.
+
+\paragraph{What the finite test leaves open.}
+The localized moments use the whole extended solution with a decaying weight around each box. They use only the original time slab to infer small measurement. The order $K$ is obtained by compactness, with no practical numerical bound. An unbounded moment can witness the discrepancy through a very small high peak. Consequently (2) by itself does not imply a positive proportion of the wave vanishes. To reverse this test one must control the lower tail, including for data with many exact additive relations. In particular the probabilistic estimate leaves the deterministic choice of phases unresolved.
+
+\paragraph{Relation to existing arguments.}
+The deterministic cap calculation adapts [1,2]. Averaging for a fixed detector occurs in randomized observability [5]. Here the infimum is taken inside the phase expectation, which requires a simultaneous lower bound even on the realization-dependent least favorable cells. Our earlier \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/transfer/levels/phase.md}{phase note} already permits an optimized mask for full-circle phases. Here the arc can be small and fixed. Concentration and the deterministic cap estimate give the exponential bounds. The \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/notes/transfer/levels/spatial.md}{spatial moment argument} precedes our use of time-frequency boxes in (2). This is an AI-generated working proof with internal checks. No external review or formal verification is claimed.
+
+\small
+\begin{enumerate}
+\item C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/thick-damping.tex}{Polynomial wave decay for measurable thick damping}, section on polynomial observation on shells, project manuscript.
+\item C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/moving-windows.tex}{Moving windows and intermittent observation of the free Schr\"odinger equation}, project manuscript.
+\item O. Kovrijkine, Some results related to the Logvinenko--Sereda theorem, Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\item M. Ledoux, The concentration of measure phenomenon, AMS, 2001. We use the standard Gaussian Lipschitz concentration inequality.
+\item Y. Privat, E. Tr\'elat and E. Zuazua, Optimal observability of the multi-dimensional wave and Schr\"odinger equations in quantum ergodic domains, J. Eur. Math. Soc. 18 (2016), 1043--1111, especially Section 2.
+\end{enumerate}
+\end{document}

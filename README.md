@@ -12,6 +12,14 @@ The same bound has to work for arbitrarily high frequencies. **The general plana
 
 [Plane–line equivalence](papers/plane-line.pdf) · [Transfer results](notes/transfer/) · [Nested frequency scales](papers/nested.pdf) · [Band reduction](notes/bands.md) · [Cycling arrays](notes/comb.md) · [Packet overlap](papers/stairs.pdf) · [Moving detectors](papers/moving-line.pdf) · [Overlapping strips](papers/strips.pdf) · [Growing periods](papers/periods.pdf) · [Ray intersections](papers/intersections.pdf) · [Diffuse angular momentum](papers/diffuse.pdf) · [Angular interference](papers/angular.pdf) · [Radial detectors](papers/radial.pdf) · [One spatial period](papers/cylinders.pdf) · [Open problems](notes/thick-set-observability-problems.md)
 
+## Can exact resonances coexist with uniform observation?
+
+**Yes, for a fixed number of lacunary summands.** Take all sums of at most $r$ distinct powers of two, thicken each frequency by a fixed width and translate the whole spectrum arbitrarily. A moving thick detector on the line sees a uniform fraction of the wave at every time. For $r=2$, one difference already has arbitrarily many representations, and the triples $(0,3,3)$ and $(1,1,4)$ agree in both sum and energy.
+
+The [deterministic proof](papers/cancellation.pdf) counts differences after removing common summands. It also covers more general lacunary sequences. For a static thick detector in the plane, Theorem 5 applies when the transverse spectrum has this form and the frequencies obey $|\zeta|\le C(1+|\xi|)$. The constant depends on $r$. The [audit](audits/cancellation.md) explains why a uniform bound for growing $r$ would need time evolution.
+
+The separate [phase estimate](papers/phase.pdf) allows arbitrary spectra and a detector chosen after independent phase rotations on any fixed positive arc. It leaves individual exceptional phase choices open.
+
 ## Can a static detector be replaced by a moving one?
 
 **The planar question is equivalent to its moving version on the line.** At almost every time, let a detector cover a fixed positive fraction of every interval of a given length. Its position and shape may change arbitrarily. Must it see a uniform fraction of every free wave in some finite time? [Theorem 1](papers/plane-line.pdf) shows that a positive answer for all lengths and coverage fractions would settle the planar question, and conversely. The equivalence also holds for a prescribed positive time when both statements quantify over all thickness parameters. The [audit](audits/plane-line-audit.pdf) checks the two time regimes separately.
@@ -153,6 +161,8 @@ There is a different tradeoff if we control what disappears on large squares. We
 
 | Question | Paper | Supporting material |
 | --- | --- | --- |
+| Can a difference repeat arbitrarily often? | [Repeated differences and observation of free waves](papers/cancellation.pdf) | [TeX](papers/cancellation.tex) · [Audit](audits/cancellation.md) · [Checks](checks/check_cancellation.py) |
+| Can a detector adapt to random phases? | [Phase perturbations and thick observation of free waves](papers/phase.pdf) | [TeX](papers/phase.tex) · [Audit](audits/cancellation.md) · [Checks](checks/check_phase.py) |
 | Does the moving line capture the entire planar problem? | [Planar Schrödinger observation and arbitrary moving thick sets on the line](papers/plane-line.pdf) | [TeX](papers/plane-line.tex) · [Audit](audits/plane-line-audit.pdf) · [Checks](checks/plane-line/) |
 | How many frequency groups can be treated together? | [Transfer estimates for separated spectra](notes/transfer/) | [Unbounded branching](notes/transfer/progressions/) · [Extension](notes/transfer/progressions/extension.md) · [Review](notes/transfer/progressions/audit-extension.md) |
 | How short can an observation interval be? | [Separating frequency bands on sparse observation intervals](papers/sparse-bands.pdf) | [TeX](papers/sparse-bands.tex) · [Audit](audits/sparse-bands.md) · [Checks](checks/plane-line/check_sparse_bands.py) |

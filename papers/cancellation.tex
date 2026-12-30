@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{105D63}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Repeated differences and observation of free waves}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}\markright{\upshape\small\textsc{Working proof}\quad Repeated differences and free waves}
+\begin{document}
+\begin{center}
+{\color{ink}\small\scshape Research draft \quad / \quad 30 December 2026}\\[9pt]
+{\LARGE\bfseries Repeated differences and observation of free waves}\\[7pt]
+Christopher D. Long
+\end{center}
+\begin{abstract}
+We give a local lower bound for exponential sums indexed by sets of bounded cardinality. We count differences after deleting the common labels of both endpoints. A single actual difference can have arbitrarily many representations. Inclusion--exclusion over shared labels bounds the number of small eigenvalues of the restriction Gram matrix. Applications include inverse estimates on sets of any positive measure for positive sums of lacunary integers, thick sampling of intervals around such sums, and observation from arbitrary static thick sets in the plane under a transverse spectrum and direction hypothesis. The general planar question remains open.
+\end{abstract}
+
+\section{A count after cancellation}
+Use angular frequencies and Lebesgue measure. In proofs by contradiction all varying objects may depend on the sequence index. A finite family $\F$ consists of distinct subsets of an arbitrary finite alphabet, each of size at most $r$. Assign a real frequency $\xi_A$ to $A\in\F$. For $A\ne B$ retain the ordered pair
+\[
+       d(A,B)=(A\setminus B,B\setminus A).
+\]
+Assume the frequencies are $\gamma$-separated, $\gamma>0$, and
+\begin{equation}\label{red}
+ \sup_{s\in\R}\#\{d(A,B): A\ne B,\ \xi_A-\xi_B\in[s,s+1]\}\le D .
+\end{equation}
+Braces count distinct ordered pairs. We do not require $\xi_A$ to be additive in the labels. A common translation is harmless.
+
+\begin{thm}\label{tones}
+For every interval $I$ of length one and every measurable $E\subset I$ with $|E|\ge\eta>0$,
+\[
+ \int_E\left|\sum_{A\in\F} c_A e^{i\xi_A x}\right|^2 dx
+       \ge b(r,D,\gamma,\eta)\sum_A |c_A|^2,\qquad b>0 .
+\]
+\end{thm}
+Rescaling gives a version on any fixed interval. For size at most one this is a bounded-difference theorem of Nazarov type \cite{naz,st,sparse}. Already for two-element labels the differences $(a_i+b_j)-(a_k+b_j)$ can repeat for every $j$. No restrictions on higher moments occur in the statement.
+
+\paragraph{Main applications.}
+Fix $r\ge1$ and $q>1$ with $\sum_{j=1}^r q^{-j}<1$. For a positive sequence $a_{j+1}\ge q a_j$ let
+\[
+ S_r(a)=\Big\{\sum_{j\in A}a_j:|A|\le r\Big\},\qquad
+ \Sigma_r(b,W)=b+S_r(a)+[-W,W].
+\]
+We include zero in $S_r$. Theorems below are uniform in the sequence and the offset $b$. We take $a_1\ge1$ for convenience. We prove sampling for $\Sigma_r$ and, for spatial frequencies $(\xi,\zeta)$ in the plane, observability at any prescribed positive time under
+\begin{equation}\label{cone}
+        \zeta\in\Sigma_r(b,W),\qquad |\zeta|\le C(1+|\xi|).
+\end{equation}
+The second condition matters for a high carrier transverse to the first axis.
+
+\section{A uniform bound on small eigenvalues}
+Translate to $I=[0,1]$. On any bounded interval the integral of the square of the sum is at most a constant times $\sum |c_A|^2$. Multiply by a translated bandlimited Schwartz majorant in modulus and use bounded Fourier overlap by separation. Write $C_0\ge1$ for a common upper bound on the restriction Gram operators on $I$.
+
+For $F\subset I$ put $G_{AB}=\int_F e^{i(\xi_B-\xi_A)x}\,dx$. For each possible nontrivial ordered pair of disjoint sets $(P,Q)$ let
+\[
+ k(P,Q)=\max_{d(A,B)=(P,Q)} |G_{AB}|
+\]
+with empty maximum zero. Then
+\begin{equation}\label{budget}
+                  \sum_{P,Q} k(P,Q)^2\le C D .
+\end{equation}
+Assign a maximizing difference to one integer unit bin. At most $D$ distinct pairs are assigned to a bin. The sum of the squared suprema of $|\widehat{\one_F}|$ on those bins is bounded by its squared $H^1(\R)$ norm times an absolute constant. This norm is bounded by Plancherel since $F\subset I$. We use the unnormalized integral for this transform. For a diagonal step put $k(\varnothing,\varnothing)=|F|$.
+
+For a symbol set $X$ let $G_X$ denote the principal submatrix on vertices containing $X$. Powers and functions of it are extended by zero to the full index space \emph{after} functional calculus. In particular its identity is a coordinate projection. For a fixed polynomial $p$, put
+\[
+          R_p=\sum_{|X|\le r}(-1)^{|X|}p(G_X).
+\]
+The term at $X=\varnothing$ is $p(G)$.
+
+\begin{lem}\label{paths}
+$\norm{R_p}_{\HS}\le C(p,r,D)$ uniformly in the alphabet, frequencies and $F$.
+\end{lem}
+\begin{proof}
+For $p(t)=t^m$, each path $(A_0,\ldots,A_m)$ in a matrix entry contributes its product of entries times
+$\sum_{X\subset\bigcap_i A_i}(-1)^{|X|}$. Only paths with empty common intersection remain. For $m=0$ only the empty vertex remains, if present.
+
+For $m>0$, square the Hilbert--Schmidt norm, take absolute values and join two surviving paths with equal endpoints, reversing the second. This gives a closed walk of $2m$ steps. No symbol is present throughout. Every symbol used in the walk therefore changes membership at least twice, including the step back to the initial vertex. Bound each step by the corresponding $k$, using the orientation of the walk since $G$ is Hermitian.
+
+There are only finitely many incidence patterns up to renaming, depending on $m,r$. For one pattern give each distinct abstract symbol its own summation variable. A step factor uses precisely the variables in the symmetric difference of its endpoints. Its squared sum over those variables is at most $(r!)^2(1+CD)$ by \eqref{budget}, allowing for permutations within each side. Define it to be zero when two variables used in that step coincide. This gives an upper bound on dropping global distinctness constraints. Each variable occurs in at least two factors. Sum it out by H\"older with exponent the number of incident factors, using $\ell^p\le\ell^2$ for counting measure and $p\ge2$. Replace each incident factor by its partial $\ell^2$ norm. Iterate for all variables, keeping the formal incidence lists. The resulting bound is the product of the full $\ell^2$ norms, including scalar factors. This proves the lemma by summing the finitely many patterns and taking linear combinations.
+\end{proof}
+
+\begin{lem}\label{rank}
+Suppose Theorem~\ref{tones} holds through size $r-1$. For $|F|\ge\eta/2$ there are $\lambda>0$ and a finite integer $M\ge1$, depending only on the fixed parameters, such that $G$ has at most $M$ eigenvalues in $[0,\lambda]$.
+\end{lem}
+\begin{proof}
+Deleting the forced symbols $X$ in $G_X$ does not change any reduced difference. Hence every nonempty $X$ with a nonempty submatrix has spectrum in $[b_*,C_0]$ with $b_*>0$ by induction. Choose $p(t)=(1-t/C_0)^m$ with $m$ large enough that $\sup_{[b_*,C_0]}|p|\le 2^{-r-2}$. For any vector $v$, the sum over $X\ne\varnothing$ of the squared norms of the corresponding restrictions of $v$ is at most $(2^r-1)\norm v^2$. Thus $\norm{R_p-p(G)}_{\rm op}\le1/4$. Take $\lambda>0$ so small that $p\ge3/4$ on $[0,\lambda]$. Every unit vector of the low spectral subspace has $\norm{R_p v}\ge1/2$. Sum over an orthonormal basis and apply Lemma~\ref{paths}.
+\end{proof}
+
+\section{From bounded rank to a lower bound}
+Here we give the translation argument explicitly, following \cite[Section on instantaneous samples]{sparse} and the bounded-difference method of \cite{naz}. Size zero is immediate. For the induction step suppose a sequence of sums $f$ with unit coefficient norm satisfies $\int_E|f|^2\to0$, $|E|\ge\eta$. All constants below are uniform for that sequence.
+
+First, for at most $m$ terms with minimum gap $g>0$ the conclusion holds with a constant depending on $m,g,\eta$. Induct on $m$. With more than one term let $\nu$ be a frequency other than a largest coefficient's frequency $\mu$. Since
+\[
+ \int_0^1 |E\cap(E-s)|\,ds=|E|^2/2,\qquad
+ |\{s\in[0,1]:|e^{is(\mu-\nu)}-1|<a\}|\le C a(1+g^{-1}),
+\]
+one can keep $|E\cap(E-s)|\ge\eta^2/4$ while keeping that phase difference at least a fixed $a>0$. Use $f(x+s)-e^{is\nu}f(x)$ on the intersection. It retains a coefficient of size at least $a/\sqrt m$ and its measurement is at most four times the original. The single-term case starts the induction.
+
+Take $M$ as in Lemma~\ref{rank} and $\delta=\eta/(4(M+1))$. Let $h\in(0,1]$ be the first shift with $|E\triangle(E-h)|=\delta$, using continuity and zero extension. For every $s\in[0,h/M]$ the set $F_s=\bigcap_{j=0}^M(E-js)$ has measure at least $\eta/2$. The $M+1$ coefficient vectors of $f(x+js)$ have measurements tending to zero uniformly on $F_s$. They are within $o(1)$ of the same subspace of dimension at most $M$ for each $s$, by the positive threshold in Lemma~\ref{rank}. Their Gram determinant tends uniformly to zero.
+
+For independent draws $Y_0,\ldots,Y_M$ with masses $|c_A|^2$ at $\xi_A$, the determinant identity of Cauchy--Binet therefore gives
+\[
+ \int_0^1 {\mathbb E}\prod_{i<j}|e^{ith(Y_i-Y_j)/M}-1|^2\,dt=o(1).
+\]
+Indeed the expectation is $(M+1)!$ times the determinant at $s=th/M$. If all $h|Y_i-Y_j|\ge\rho>0$, the integral for that tuple is bounded below by a positive constant by the phase estimate above and a union bound. Hence for every fixed $\rho$ the mass can be covered up to $o(1)$ by $M$ intervals of radius $\rho/h$. Otherwise each successive draw has a uniformly positive conditional probability of avoiding the earlier intervals. By a diagonal choice one can use radii $o(1)/h$. Passing to a subsequence and merging centers whose scaled distance tends to zero gives finitely many centers $\mu_i$ with $h|\mu_i-\mu_j|\ge g_0>0$. Discarding the leftover mass costs $o(1)$ in local squared norm by separation. If $h$ stays bounded below, the clusters are singletons eventually, contradicting the finite-term estimate.
+
+Suppose $h\to0$. Write the retained sum as $\sum_i e^{i\mu_i x} b_i(x)$. The interval upper bound, also applied to differentiated relative sums, gives
+\[
+ \sum_i\int_{-2}^3|b_i|^2=O(1),\qquad
+ h^2\sum_i\int_{-2}^3|b'_i|^2=o(1).
+\]
+On each length-$h$ cell meeting $I$, freeze $b_i$ to its mean there, using that same mean also on the preceding cell. The total squared error is $o(1)$ by Poincar\'e on doubled cells and bounded overlap. On cells with $E$ fraction at least $\alpha>0$, the finite-term bound after scaling forces the sum of $h$ times squared means to be $o(1)$. This controls the translated observation on their preceding cells. On the other cells the translated observed portions cost $O_M(\alpha)$ in sum since the sum of $h$ times squared means is bounded. Let $\alpha$ decrease to zero. Thus $\int_{E-h}|f|^2\to0$.
+
+Replacing $E$ by $(E\cup(E-h))\cap I$ increases its length by at least $\delta/2-h\ge\delta/4$ eventually and preserves vanishing. Repeating on subsequences with the original parameters only finitely many times is impossible. This finishes the induction and proves Theorem~\ref{tones}.
+
+\section{Positive sums and inverse estimates}
+Let $\delta_r=1-\sum_{j=1}^r q^{-j}>0$. For any two different index sets with at most $r$ elements, the largest remaining term $a_k$ after cancellation satisfies
+\begin{equation}\label{dom}
+ \delta_r a_k\le\left|\sum_{j\in A}a_j-\sum_{j\in B}a_j\right|\le 2r a_k .
+\end{equation}
+Indeed the opposite side has at most $r$ smaller terms. Consequently all sums are distinct. To count reduced differences in a unit interval, the largest term must lie in a multiplicative interval of bounded ratio, since $a_k\ge1$. More precisely if the distance of the target interval to zero is $d$, the range is
+$[\max(1,d/(2r)),(d+1)/\delta_r]$. There are boundedly many choices by the ratio condition. Choose its sign and subtract it from the target interval. Repeat at most $2r$ times, allowing termination whenever the residual interval contains zero. This bounds \eqref{red} uniformly, including for arbitrary subsequences rescaled to first term one.
+
+\begin{cor}\label{inverse}
+For integer $a_j$ as above, the inverse Parseval inequality
+\[
+       \sum_{m\in S_r}|c_m|^2\le C(r,q,\eta)
+          \int_E\left|\sum_{m\in S_r}c_me^{imx}\right|^2\,dx
+\]
+holds for finite sums and every measurable $E\subset[0,2\pi]$ of length at least $\eta>0$. For a row-finite summation matrix $(t_{nm})$ uniformly bounded in its entries and tending to one in each column, pointwise boundedness of the row sums with coefficients $t_{nm}c_m$ on a positive-measure set implies $c\in\ell^2$. Convergence of those sums to zero there implies $c=0$.
+\end{cor}
+\begin{proof}
+Rescale Theorem~\ref{tones}. In the boundedness assertion pass to a subset of positive measure where all rows are uniformly bounded and apply Fatou to the coefficient sums. In the zero assertion the rows now converge in $L^2$ to the Fourier series by dominated convergence on coefficients. Its restriction vanishes by a subsequence. The lower bound passes by $L^2$ approximation.
+\end{proof}
+
+The condition on $q$ is $q>\lambda_{r+1}$ in the notation of Karagulyan and Karagulyan \cite[Definition 1.3, Theorems 1.3--1.4]{KK} for $r\ge2$. Their cited inverse results use a lower threshold on the measure. Corollary~\ref{inverse} allows every positive measure for their positive sums. This comparison concerns the cited version, not a claim of first publication. For $a_j=2^j$ the conclusion applies to all positive integers with at most $r$ ones in binary. For $r\ge2$ even the fourth-order condition excluding equal sums of two frequencies fails, since common summands can be exchanged. With $r\ge2$ each difference $a_i-a_j$ occurs for arbitrarily many actual pairs.
+
+\paragraph{Signed frequencies in the discrete theorem.}
+Corollary~\ref{inverse} also holds for sums of at most $r$ distinct terms with either sign when $q\ge3$. Use symbols $(j,+)$ and $(j,-)$. After cancellation a difference has coefficients of magnitude one or two and at most $2r$ distinct indices. The leading term dominates in absolute value by at least
+\[
+     a_k\left(1-2\sum_{j=1}^{2r-1}3^{-j}\right)>0 .
+\]
+The counting proof removes one index at a time, with at most a fixed number of ways to place a signed digit on either side. In the dyadic case one can instead use signed digits with no consecutive nonzero positions in each word. After cancellation the leading digit of the difference, of size $2^k$, belongs on at least one side. On that side the smaller terms have total magnitude at most $2^k\sum_{j=1}^{r-1}4^{-j}$. On the other side, if the leading index is absent, they have magnitude at most $2^k\sum_{j=1}^r 2^{1-2j}$. These two coefficients sum to strictly less than one. If the leading index occurs with opposite signs on both sides the bound is even stronger. The same domination continues after deleting the leading index from both words. Hence the count is uniform for each fixed $r$.
+
+In fact every signed sum of at most $r$ powers of two has a nonadjacent representation of weight at most $r$. Here is a proof. Let $w(m)$ be the minimum number of signed powers of two, repetitions allowed, summing to $m$. In a minimizing expression repeated indices cancel or combine. Hence $w(2m)=w(m)$ and $w(2m+1)=1+\min(w(m),w(m+1))$. For consecutive integers the even one has weight no greater than the odd one. Apply the odd formula and $|w(j+1)-w(j)|\le1$. At each odd step choose the even quotient after subtracting a sign and dividing by two. This preserves minimality and enforces the empty next position. The recursion terminates, including at $\pm1$. Thus the dyadic signed conclusion applies to the set of distinct resulting frequencies. No signed extension is used in the continuous-band induction below.
+
+\section{Thickened sums and the planar result}
+Write $U_d(t)=e^{it\Delta}$ on $\R^d$. A set is $(L,\eta)$-thick if its fraction in every translated axis-parallel cube of side $L$ is at least $\eta$. We prove the following for $W,L,T>0$, $0<\eta\le1$.
+\begin{thm}\label{main}
+There are uniform positive lower bounds in both assertions below for unit inputs, with dependence only on $r,q,W,L,\eta$ and, where relevant, $C,T$.
+\begin{enumerate}
+\item On the line, if $\supp\widehat f\subset\Sigma_r(b,W)$ then $\int_E|f|^2\ge c$ on every $(L,\eta)$-thick set. Thus the same bound holds for $U_1(t)f$ at every time on arbitrarily moving such sets.
+\item In the plane, if the Fourier support satisfies \eqref{cone}, then
+\[
+              T^{-1}\int_0^T\int_E |U_2(t)f|^2\ge c
+\]
+on every static $(L,\eta)$-thick set.
+\end{enumerate}
+\end{thm}
+One can use lattice cubes by adjusting $L,\eta$ by fixed factors. Both assertions are invariant under reflection of the transverse coordinate. In the plane $x$ is the first coordinate and $y$ the transverse one. On the line use $y$ alone. We use two reductions in $y$ with all other variables passive, including physical time in the plane. Write $\int_A$ for integration on a measurable event in these variables.
+
+\begin{lem}[Selection near a one-sided edge]\label{edge}
+Suppose $\norm u_2\le1$, the $y$ frequencies lie in $[b-W,\infty)$, and $\int_A|u|^2\to0$ along a sequence. Then $\int_A|m(D_y-b+W)u|^2\to0$ for any fixed continuous compactly supported $m$ on $[0,\infty)$.
+\end{lem}
+\begin{proof}
+Demodulate to nonnegative frequencies. For almost every fiber the Poisson extension $u_s=e^{-sD_y}u$, $s>0$, is analytic in the upper half-plane. With $P_s$ the Poisson kernel, $\theta=P_s*\one_A$ on each fiber, logarithmic submean gives
+\[
+             B^\theta |u_s|^2\le P_s*(B^{\one_A}|u|^2)\qquad(B>1).
+\]
+For finite frequency truncations this follows by applying submean to $\log(|u|^2+\varepsilon)$ followed by Jensen, then decreasing $\varepsilon$ to zero. The integrated inequalities pass by $L^2$ approximation. On $A\cap\{\theta\ge d\}$ the total cost is at most $B^{-d}(1+B\int_A |u|^2)$. The rest of $A$ meets any interval of length $s$ in measure at most $2\pi ds$ by testing at one point of that part. Thus its Poisson average is $O(d)$ uniformly by summing tails, and $|u_s|^2\le P_s*|u|^2$ gives total cost $O(d)$. Take the sequence limit, then $B\to\infty$ and $d\downarrow0$. Uniformly approximate $m(\nu)$ by polynomials in $e^{-\nu}$ on $[0,\infty]$ and use Plancherel.
+\end{proof}
+
+\begin{lem}[Separation on the same event]\label{sep}
+Let $u=\sum_A e^{i\xi_A y}g_A$ with $g_A$ of $y$ bandwidth $[-w,w]$ and $\sum_A\norm{g_A}_2^2\le1$. Suppose $\xi_A/H$ satisfy the hypotheses of Theorem~\ref{tones} uniformly and $w/H\to0$. Then
+\[
+             \int_E|u|^2\to0\quad\Longrightarrow\quad
+             \int_E\sum_A |g_A|^2\to0 .
+\]
+There is no assumption on the event, which can depend on the passive variables.
+\end{lem}
+\begin{proof}
+On each cell of length $1/H$ freeze the $g_A$ at their means. After rescaling to unit cells, the upper estimate by separation controls the squared error of the sum by a constant times the sum of the squared $L^2$ derivative norms of the rescaled envelopes on that cell. Indeed write the difference from the mean as the integral of the derivative against $\one_{t<x}-(1-t)$ in unit coordinates. Use Minkowski, the multiplier of modulus at most one common to all terms, and the interval upper estimate for each fixed $t$. Poincar\'e gives the separate errors. In original units both summed costs are $O((w/H)^2)$ by Plancherel. On cells of event fraction at least $\alpha$, apply Theorem~\ref{tones} to the constants. On other cells their separate squared integrals over the event sum to at most $\alpha$ by Jensen. Send $\alpha$ to zero.
+\end{proof}
+
+\paragraph{A local band estimate.}
+On a cell $Q$ of length $L$, a subset $F$ of measure at least $\beta L$ and any $g$ of frequencies in $[-R,R]$, for every $\epsilon>0$,
+\begin{equation}\label{local}
+ \int_Q |U_1(s)g|^2\le\epsilon\int(1+|y-y_Q|^2)^{-4}|g(y)|^2dy+
+             C_{\epsilon,R,L,\beta,T}\int_F |g|^2,\qquad |s|\le T .
+\end{equation}
+Here $y_Q$ is the center and $\beta>0$. To prove it normalize the weighted integral to one and translate $Q$ to the origin. Reproduction by a smooth compactly supported multiplier equal to one on the band gives normality on complex compact sets by Cauchy--Schwarz with the reciprocal weight. If $\int_F|g|^2\to0$, every limiting function vanishes by analytic uniqueness, since a nonzero limit has sublevel sets of arbitrarily small area on $Q$. The inverse transforms of the reproducing symbol times $e^{-is\xi^2}$ have uniform Schwartz decay. Truncate their convolutions at a fixed distance, using the normalization on the tails. Thus the left side tends to zero uniformly in $s$ and is uniformly bounded to begin with. This proves \eqref{local} by contradiction.
+
+\paragraph{Base cases.}
+For rank zero on the line sum \eqref{local} at $s=0$ after demodulation and absorb the error by bounded overlap of the weights. This also applies to arbitrary fixed bounded bands.
+
+In the plane first suppose the transverse spectrum lies in $[-R,R]$ with $R$ fixed. For each lattice $y$-cell $Q$ put $S_Q=\{x:|E_x\cap Q|\ge\eta L/2\}$ where $E_x$ denotes the $y$ section. By Fubini $S_Q$ occupies at least fraction $\eta/2$ on every $x$ interval of length $L$. Apply \eqref{local} to $g=U_2(t)f(x,\cdot)$ with $s=-t$ for $x\in S_Q$. Integrate in $x,t$, and sum in $Q$. The left side becomes
+\[
+      \sum_Q\int_Q\int_0^T\int_{S_Q}|U_x(t)f(x,y)|^2\,dx\,dt\,dy
+        \ \ge\ c(T,L,\eta)\norm f_2^2
+\]
+by the one-dimensional static theorem of Su, Sun and Yuan \cite[Theorem 1.2]{SSY}. The weighted errors sum to at most $C_L T\epsilon\norm f_2^2$. This gives the claim.
+
+For rank zero with $|b|\to\infty$ assume \eqref{cone}. Choose $\chi\in C_c^\infty(0,T)$ of norm one. Fourier transform $\chi(t)U_2(t)f$ in time and keep $|\sigma+\xi^2+\zeta^2|\le M$. The discarded squared norm is $\int_{|\nu|>M}|\widehat\chi(\nu)|^2d\nu$ for a unit input, by Plancherel. For fixed $M$ and sufficiently large $|b|$, the retained fiber at each $\sigma$ has $\zeta\in[b-W,b+W]$ and $\xi$ in at most two intervals of width bounded independently of $M,b,\sigma$. Indeed $|\xi|\ge (|b|-W)/C-1$, and the range of $\xi^2$ has width at most $2M+4|b|W$ for $|b|>W$. Divide by the lower bound for the sum of two absolute frequencies, taking $|b|\ge M$ and sufficiently large in terms of $C,W$.
+
+Each such fiber $v$ satisfies $\int_E|v|^2\ge c_*\norm v_2^2$ with $c_*$ independent of $M$. To see this, demodulate in $y$, apply \eqref{local} at $s=0$ on $S_Q$ and sum as before, now using the two-interval Logvinenko--Sereda bound \cite{Kov} in $x$ on each $S_Q$, uniform in the gap. Choose $M$ so the discarded norm is less than $\sqrt{c_*}/4$ with $c_*\le1$, then take $|b|$ sufficiently large. The triangle inequality and time Plancherel on the static set prove observation. Together the two cases handle any sequence of offsets. The same proof works with any fixed enlargement of $W$.
+
+\paragraph{Induction on the number of summands.}
+It suffices to work with finitely many bands by approximation and unitarity. Suppose either assertion fails at rank $r$ with unit inputs $f_n$ and measurements tending to zero. Use $u_n=f_n$ on the line, or $u_n=U_2(t)f_n$ with time measure $dt/T$ in the plane. Assign each frequency in an overlap to one representing set, for example the first in a fixed enumeration. These labels are retained under the evolution.
+
+For every fixed $R$, the input mass in $\zeta\le b+R$ tends to zero, using $\zeta$ also for the line frequency. Indeed in Lemma~\ref{edge} take $m$ equal to one through $R+W$. The multiplier commutes with free evolution. The resulting data have bounded width about $b$, still satisfy the cone condition when relevant, and have vanishing observation. Apply the base case. By a diagonal choice the mass with all digits at most $B_n$ tends to zero for some $B_n\to\infty$, since the underlying frequency is at most $b+rB_n+W$.
+
+Take $l_n\to\infty$ and $R_n\to\infty$ so slowly that $R_n^{l_n}\le B_n$. Among the $l_n$ disjoint ranges $[R_n^j,R_n^{j+1})$, $0\le j<l_n$, one has total mass of labels meeting it at most $r/l_n$, by counting digits. Write $A=R_n^j$, $H=R_n^{j+1}$. Discard those labels and the all-small part just described. This costs $o(1)$ in norm. The remaining sets have a nonempty high part $P$ of digits at least $H$, the others below $A$. Group by $P$. The centers $b+\sum_{j\in P}a_j$, divided by $H$, satisfy Theorem~\ref{tones} uniformly by \eqref{dom} and the reduced count following it. The residual bandwidth is at most $rA+W=o(H)$. Lemma~\ref{sep} gives vanishing summed measurements of the groups on the original event. Each group lies in a translate of $\Sigma_{r-1}(0,W)$, with its original cone restriction in the plane. The induction bound is uniform in that translate. Summation contradicts the retained squared norm tending to one, proving Theorem~\ref{main}.
+
+\section{Why the restrictions matter}
+Taking the carrier to infinity in the transverse direction alone cannot be justified by spatial modulation of initial data. That modulation shears a static mask in time. Indeed the traveling product $e^{iby}\phi(y)g(x)$ with $\phi$ of unit norm and bandwidth one gives, on the static set $\{(x,y): x\in E_{y/(2b)}\}$, the moving-line measurement in the limit $b\to\infty$. Here extend the moving detector by full slices off the trial. For each $z=y-2bt$ the detector time is shifted by $z/(2b)$. Transfer this shift to the wave and the time window by a change of variables. Norm continuity gives convergence on bounded $z$, and uniform $L^2$ tails of $U_1(t)\phi$ handle the rest. Fubini gives planar thickness. Thus removing the direction hypothesis even at rank zero, uniformly in $b$, would imply unrestricted moving-line observation.
+
+Also $S_r(2^j)$ exhausts nonnegative integers as $r$ grows. For $W=1$ and variable offset, every compact line spectrum is eventually covered. Constants uniform in $r$ in the line sampling statement are impossible by approximation of an input supported off a fixed thick set. The discrete obstruction can already be seen with the first $r$ binary digits starting at one. They yield all integers from zero through $2^r-1$. The normalized Dirichlet sum of those tones has squared modulus at most $2/2^r$ throughout $[\pi/2,3\pi/2]$. For the time-integrated problem the missing ingredient is an estimate using the evolution uniformly across arbitrarily many summands. We make no such claim.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{KK} G. A. Karagulyan and V. G. Karagulyan, \emph{On generalized lacunary series}, \href{https://arxiv.org/abs/2204.00927}{arXiv:2204.00927v1}, 2022.
+\bibitem{Kov} O. Kovrijkine, \emph{Some results related to the Logvinenko--Sereda theorem}, Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\bibitem{naz} F. L. Nazarov, \href{https://www.mathnet.ru/eng/aa397}{\emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}}, St. Petersburg Math. J. 5 (1994), 663--717.
+\bibitem{st} M. Saucedo and S. Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, \href{https://arxiv.org/abs/2603.21950}{arXiv:2603.21950v1}, 2026.
+\bibitem{SSY} P. Su, C. Sun and X. Yuan, \emph{Quantitative observability for one-dimensional Schr\"odinger equations with potentials}, \href{https://arxiv.org/abs/2309.00963}{arXiv:2309.00963v2}, Theorem 1.2.
+\bibitem{sparse} C. D. Long, \href{https://github.com/long-mathematics/schrodinger-observability/blob/main/papers/sparse-bands.tex}{\emph{Separating frequency bands on sparse observation intervals}}, project draft, 27 December 2026.
+\end{thebibliography}
+\noindent AI-generated research draft. The companion audit explains the checks and the limits of the priority search. No external review or formal verification is claimed.
+\end{document}

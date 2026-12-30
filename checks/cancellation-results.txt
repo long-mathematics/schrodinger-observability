@@ -1,0 +1,6 @@
+Direct paths, degrees zero to four: 177155
+Closed pairs of paths: 96697
+Positive pairs, ordinary and reduced multiplicity at one: (16770, 37, 1)
+Signed expansion and pair checks: 93534
+Projected width checks: 81
+Finite checks only. The limiting arguments require proof.

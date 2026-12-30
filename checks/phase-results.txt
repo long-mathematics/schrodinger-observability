@@ -1,0 +1,5 @@
+Exact third-order collision on consecutive frequencies verified.
+Repeated-gap multisets tested: 38759
+Phase averages and factorial bounds verified through order five.
+Cap derivatives and Poisson mass checked numerically.
+These checks do not prove the analytic estimates or the conjecture.
